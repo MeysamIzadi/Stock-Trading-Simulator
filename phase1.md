@@ -24,24 +24,42 @@ classDiagram
 class User{
 	- String name
 	- Strign lastName
-	- int id
+	- String id
 	- String postid
 	- String adress
 	+ setName(String name)
 	+ getName()  String
 	+ setLastName(String lastName)
 	+ getLastName()  String lastName
-	+ getId()  int
+	+ setId(String id)
+	+ getId()  String
 }
 class RegularUser{
 	- BigDecimal blance^[1]
-	+ depositToBalance(BigDeceimal amount)  boolean^[2]
-	+ withdrawaFromBalance(BigDecimal amount)  boolean^[2]
+	+ depositToBalance(BigDeceimal amount)  boolean
+	+ withdrawaFromBalance(BigDecimal amount)  boolean
 	+ createSellOrder(BigDecimal price, int volume)
 	+ createBuyOreder(BigDecimal price, int volume)
 }
 User <|-- RegularUser
+class BrokerUser{
+	+ addRegularUser(Name, lastName,postId, address) RegularUser
+	+ changeUserName(name)
+	+ changeUserLastName(lastName)
+	+ getUserLog(name, id)
+	+ banUser(name, id)
+	+ unbanUser(name, id)
+	+ getUserInfo(anem, id)
+}
+class AdminUser{
+	+ closeMarket()
+	+ openMarket()
+	+ setschedule(Date date, Time time)
+	+ getMarketlog()^[2]
+}
+User <|-- BrokerUser
+User <|-- AdminUser
 ```
 
-1: برای اینکه داده‌ها در تبدیل مبنایی دچار مشکل نشوند از BigDecimal استفاده میکنیم
-2: اگر به خویس سفارش ساخته شد True برگرداند.
+۱. برای اینکه به مشکل تبدیل مبنا نخوریم
+۲. توضیح درباره $\text{getMarketlog()}$ : خروجی این فایل باید ساخت یک فایل باشد که در آن اطلاعات نوشته میشود
