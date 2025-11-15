@@ -1,9 +1,9 @@
-## اولین افکار برای طراجی UML
+## اولین افکار برای طراحی UML
 ### کلاس‌های مورد نیاز
 رای پروژه حداقل به کلاس‌های زیر نیاز داریم:
 - کاربر
 	- کاربرد معمولی
-	- کاربرد بوکر (یا همون کارگزاری)
+	- کاربرد بروکر (یا همون کارگزاری)
 	- کاربرد ادمین سازمان بورس
 - سهم
 - بازار
@@ -55,8 +55,7 @@ class AdminUser{
 	+ closeMarket()
 	+ openMarket()
 	+ setschedule(Date date, Time time)
-	+ getMarketlog()^[2][StockUML.drawio](https://github.com/user-attachments/files/23563617/StockUML.drawio)
-
+	+ getMarketlog()^[2]
 }
 User <|-- BrokerUser
 User <|-- AdminUser
@@ -65,6 +64,7 @@ User <|-- AdminUser
 ۱. برای اینکه به مشکل تبدیل مبنا نخوریم
 ۲. توضیح درباره $\text{getMarketlog()}$ : خروجی این فایل باید ساخت یک فایل باشد که در آن اطلاعات نوشته میشود
 
+```drawio
 [Uploading StockUML.drawio…]()
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15" version="29.0.2">
   <diagram name="Page-1" id="8c0HgoWTywtQAoFVpUtX">
@@ -97,4 +97,4 @@ User <|-- AdminUser
     </mxGraphModel>
   </diagram>
 </mxfile>
-
+```
