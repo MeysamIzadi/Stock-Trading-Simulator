@@ -117,7 +117,7 @@ class OrderStatus {
     CANCELLED
 }
 
-RegularUser --> Order : "owns"
+Order --> RegularUser
 Order --> Stock
 Order --> OrderStatus
 Order --> OrderType
