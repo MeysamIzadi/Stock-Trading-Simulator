@@ -79,6 +79,48 @@ class Stock{
     + toString()String
 }
 AdminUser --> Stock
+
+%% -------------------- ORDER --------------------
+
+class Order {
+    - String orderId
+    - Stock stock
+    - double price
+    - Date timestamp
+    - OrderType type
+    - OrderStatus status
+    - RegularUser owner
+
+    + Order(orderId:String, stock:Stock, type:OrderType, owner:RegularUser)
+    + getOrderId() String
+    + getStock() Stock
+    + setPrice(price:double) void
+    + getQuantity() int
+    + setQuantity(qty:int) void
+    + getTimestamp() Date
+    + getType() OrderType
+    + getStatus() OrderStatus
+    + setStatus(status:OrderStatus) void
+    + toString() String
+}
+
+class OrderType {
+    <<enumeration>>
+    BUY
+    SELL
+}
+
+class OrderStatus {
+    <<enumeration>>
+    OPEN
+    FILLED
+    CANCELLED
+}
+
+RegularUser --> Order : "owns"
+Order --> Stock
+Order --> OrderStatus
+Order --> OrderType
 ```
 
 ۱. برای اینکه به مشکل تبدیل مبنا نخوریم
