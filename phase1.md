@@ -8,6 +8,8 @@
 - سهم
 - بازار
 - سفارش
+  	- وضعیت (enum)
+  	- نوع (enum)
 - تراکنش
 - پیش نویس (از سفارش میتواند ارث بری کند)
 - $\star$بانک (به صورت اضافی)
@@ -86,6 +88,7 @@ class Order {
     - String orderId
     - Stock stock
     - double price
+	- double volume
     - Date timestamp
     - OrderType type
     - OrderStatus status
@@ -95,8 +98,8 @@ class Order {
     + getOrderId() String
     + getStock() Stock
     + setPrice(price:double) void
-    + getQuantity() int
-    + setQuantity(qty:int) void
+    + getVolume() double
+    + setVolume(vol:double) void
     + getTimestamp() Date
     + getType() OrderType
     + getStatus() OrderStatus
@@ -112,6 +115,7 @@ class OrderType {
 
 class OrderStatus {
     <<enumeration>>
+	CREATING
     OPEN
     FILLED
     CANCELLED
