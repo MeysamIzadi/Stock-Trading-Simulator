@@ -121,7 +121,7 @@ Order --> RegularUser
 Order --> Stock
 Order --> OrderStatus
 Order --> OrderType
-```
+
 %% -------------------- MARKET --------------------
 
 ۱. برای اینکه به مشکل تبدیل مبنا نخوریم
