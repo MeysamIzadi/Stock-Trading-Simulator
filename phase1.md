@@ -122,6 +122,59 @@ Order --> Stock
 Order --> OrderStatus
 Order --> OrderType
 %% -------------------- MARKET --------------------
+class Market {
+        <<singleton>>
+        - boolean isOpen
+        - Date marketDate
+        - Time openingTime
+        - Time closingTime
+        - ArrayList~Stock~ stocks
+        - HashMap~String,OrderBook~ allOrderBooks
+        - ArrayList~Transaction~ transactionLog
+        + openMarket()
+        + closeMarket()
+        + addStock(Stock stock)
+        + removeStock(String symbol)
+        + getOrderBook(String symbol) OrderBook
+        + generateMarketLog() File
+        + exportTransactionsToJSON()
+        + isMarketOpen() boolean
+    }
+
+    class OrderBook {
+        - PriorityQueue~Order~ buyOrders   
+        - PriorityQueue~Order~ sellOrders  
+        - String stockSymbol
+        + addOrder(Order order)
+        + cancelOrder(String orderId)
+        + matchOrders() ArrayList~Transaction~
+        + getBestBuyPrice() double
+        + getBestSellPrice() double
+        + getMarketDepth() String
+        + toString() String
+    }
+
+    class Transaction {
+        - String transactionId
+        - String buyOrderId
+        - String sellOrderId
+        - double executedPrice
+        - int executedQuantity
+        - Date executionDate
+        - Time executionTime
+        - RegularUser buyer
+        - RegularUser seller
+        + toString() String
+    }
+
+Market "1" --> "*" Stock : contains
+Market "1" --> "*" OrderBook : manages
+Stock "1" --> "1" OrderBook : has
+OrderBook "1" --> "*" Order : contains
+OrderBook ..> Transaction : generates
+Market "1" --> "*" Transaction : records
+AdminUser --> Market : controls
+RegularUser --> Market : trades in
 ```
 
 ۱. برای اینکه به مشکل تبدیل مبنا نخوریم
