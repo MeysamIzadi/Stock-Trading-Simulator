@@ -343,8 +343,9 @@ I -- Yes --> K[Process Payment via Bank]
 K --> L[Deduct Amount from User Account]
 L --> M[Record Payment Transaction]
 M --> N([End])
+```
 
-
+```mermaid
 ---
 title: Activity Diagram - Add or Remove Stock
 ---
@@ -371,8 +372,9 @@ E -- Remove Stock --> M[Select Stock to Remove]
 M --> N[Delete Stock from System]
 N --> O[Update Market Records]
 O --> P([End])
+```
 
-
+```mermaid
 ---
 title: Activity Diagram - Register Stock Transaction
 ---
