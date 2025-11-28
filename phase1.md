@@ -338,11 +338,12 @@ E -- Online Gateway --> G[Redirect to Payment Gateway]
 F --> H[Validate Card Information]
 H --> I{Is Information Valid?}
 I -- No --> J[Show Error Message]
+J --> Z
 I -- Yes --> K[Process Payment via Bank]
 
 K --> L[Deduct Amount from User Account]
 L --> M[Record Payment Transaction]
-M --> N([End])
+M --> Z
 ```
 
 ```mermaid
@@ -363,15 +364,16 @@ E -- Add Stock --> F[Enter Stock Details]
 F --> G[Check If Stock Already Exists]
 G --> H{Already Exists?}
 H -- Yes --> I[Show Error Message]
+I --> F
 H -- No --> J[Add Stock to Market]
 J --> K[Save Stock in System]
-K --> L([End])
+K --> Z
 
 %% REMOVE STOCK
 E -- Remove Stock --> M[Select Stock to Remove]
 M --> N[Delete Stock from System]
 N --> O[Update Market Records]
-O --> P([End])
+O --> Z
 ```
 
 ```mermaid
@@ -396,7 +398,7 @@ H --> I[Record Date & Time]
 I --> J[Update Buyer/Seller Balances]
 J --> K[Log Transaction in transactionLog]
 K --> L[Set Orders Status to FILLED]
-L --> M([End])
+L --> Z
 ```
 
 ```mermaid
