@@ -317,3 +317,82 @@ flowchart TD
   نقش **BrokerUser** و Use Caseهای مربوط به آن (`افزودن کاربر عادی`, `تغییر اطلاعات کاربر` و ...) که در class diagram بود و فراتر از داک اولیه است، به طور کامل در دیاگرام آورده شده‌اند.
 - «برقراری ارتباط سوکتی» یعنی چی؟
   پروژه ما شبیه به یک سرور هست و ممکنه که بعدا بخواهند اپ‌های خارجی بهتش دسترسی پیدا کنند و باهاش داده رد و بدل کنند که برای این کار باید این ارتباط سوکتی را می‌گذاشتیم که در FR10 هم آمده است!
+
+## Activity Diagram
+
+```mermaid
+---
+title: Activity Diagram - Payment Transaction
+---
+flowchart TD
+
+A([Start]) --> B[User Login]
+B --> C{Authentication Successful?}
+C -- No --> Z([End])
+C -- Yes --> D[Select Payment Method]
+
+D --> E{Payment Method?}
+E -- Bank Card --> F[Enter Card Details]
+E -- Online Gateway --> G[Redirect to Payment Gateway]
+
+F --> H[Validate Card Information]
+H --> I{Is Information Valid?}
+I -- No --> J[Show Error Message]
+I -- Yes --> K[Process Payment via Bank]
+
+K --> L[Deduct Amount from User Account]
+L --> M[Record Payment Transaction]
+M --> N([End])
+
+
+---
+title: Activity Diagram - Add or Remove Stock
+---
+flowchart TD
+
+A([Start]) --> B[Login as AdminUser]
+B --> C{Authentication Successful?}
+C -- No --> Z([End])
+C -- Yes --> D[Select Market Management Operation]
+
+D --> E{Add or Remove Stock?}
+
+%% ADD STOCK
+E -- Add Stock --> F[Enter Stock Details]
+F --> G[Check If Stock Already Exists]
+G --> H{Already Exists?}
+H -- Yes --> I[Show Error Message]
+H -- No --> J[Add Stock to Market]
+J --> K[Save Stock in System]
+K --> L([End])
+
+%% REMOVE STOCK
+E -- Remove Stock --> M[Select Stock to Remove]
+M --> N[Delete Stock from System]
+N --> O[Update Market Records]
+O --> P([End])
+
+
+---
+title: Activity Diagram - Register Stock Transaction
+---
+flowchart TD
+
+A([Start]) --> B[Receive Match Signal from OrderBook]
+B --> C{Orders Matched?}
+
+C -- No --> D[Keep Orders in Waiting Queue]
+D --> Z([End])
+
+C -- Yes --> E[Create New Transaction]
+
+E --> F[Fill Transaction Details]
+F --> G[Assign Buyer & Seller]
+G --> H[Record Executed Price & Quantity]
+H --> I[Record Date & Time]
+
+I --> J[Update Buyer/Seller Balances]
+J --> K[Log Transaction in transactionLog]
+K --> L[Set Orders Status to FILLED]
+L --> M([End])
+```
