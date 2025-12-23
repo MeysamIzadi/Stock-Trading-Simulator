@@ -1,9 +1,9 @@
-import java.math.BigDecimal;
+import java.util.Scanner;
+import java.util.regex.*;
 
 public class Test {
     public static void main(String[] args) {
-        BigDecimal a = new BigDecimal(2.234);
-        BigDecimal b = a.subtract(a);
-        System.out.println(b);
+
     }
+
 }
