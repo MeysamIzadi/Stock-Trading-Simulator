@@ -37,6 +37,7 @@ public class Stock implements Asset {
 
     private final List<PriceRecord> priceHistory = new ArrayList<>();
     // this will store all price records (has time and price both)
+    // this is for each stock so should be for each instance
 
     // -------- Constructor --------
 

@@ -1,0 +1,60 @@
+import java.math.BigDecimal;
+
+public class RegualrUser extends User {
+    private BigDecimal balance;
+
+    public RegualrUser(String name, String lastName, String id,
+            String postId, String adress, BigDecimal balance) {
+        super(name, lastName, id, postId, adress);
+        this.balance = balance;
+    }
+
+    // -----setters
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
+
+    // ---------getters
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    // -------other methods
+    public boolean depositToBalance(BigDecimal amount) {
+        if (balance == null || this.balance == null || this.name == null ||
+                this.id == null) {
+            // TODO
+            // some exception should be throw here next time
+            System.out.println("Complete profile.");
+            return false;
+        } else {
+            balance = balance.add(amount);
+            return true;
+        }
+    }
+
+    public boolean withdrawFromBalance(BigDecimal amount) {
+        if (balance == null || this.balance == null || this.name == null ||
+                this.id == null) {
+            // TODO
+            // some exception should be throw here next time
+            System.out.println("Complete profile.");
+            return false;
+        } else if (balance.compareTo(amount) < 0) {
+            System.out.printf("Insufficient balance. %Your account balance:%,.2f",
+                    this.balance.doubleValue());
+            return false;
+        } else {
+            balance = balance.subtract(amount);
+            return true;
+        }
+    }
+
+    public void creatSellOrder(BigDecimal price, int quantity, String itemName) {
+
+    }
+
+    public void creatBuyOrder(BigDecimal price, int quantity, String itemName) {
+        // TODO
+    }
+}

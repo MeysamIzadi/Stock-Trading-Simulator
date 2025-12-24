@@ -1,9 +1,9 @@
 abstract class User {
-    private String name;
-    private String lastName;
-    private String id;
-    private String postId;
-    private String adress;
+    protected String name;
+    protected String lastName;
+    protected String id;
+    protected String postId;
+    protected String adress;
 
     public User(String name, String lastName, String id,
             String postId, String adress) {
