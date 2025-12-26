@@ -1,5 +1,8 @@
+import java.util.List;
+import java.util.Map;
 import java.util.regex.*;
 import java.math.BigDecimal;
+import java.time.Instant;
 
 public class BrokerUser extends User {
 
@@ -11,15 +14,15 @@ public class BrokerUser extends User {
     }
 
     // ---------add a regualar user by a Broker user
-    public RegularUser addRegualrUser(String name, String lastName, String id) {
+    public RegualrUser addRegualrUser(String name, String lastName, String id) {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
-        return new RegularUser(name, lastName, id, null, null, null);
+        return new RegualrUser(name, lastName, id, null, null, null);
     }
 
-    public RegularUser addRegulaUser(String name, String lastName, String id,
-                                     String postId, String adress, BigDecimal balance) throws IllegalArgumentException {
+    public RegualrUser addRegulaUser(String name, String lastName, String id,
+            String postId, String adress, BigDecimal balance) throws IllegalArgumentException {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
@@ -42,7 +45,7 @@ public class BrokerUser extends User {
             throw new IllegalArgumentException("Post ID should be numbers!");
         }
 
-        return new RegularUser(name, lastName, id, postId, adress, balance);
+        return new RegualrUser(name, lastName, id, postId, adress, balance);
     }
 
 }
