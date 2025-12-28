@@ -1,33 +1,40 @@
-import java.util.List;
-import java.util.Map;
+import java.util.HashMap;
 import java.util.regex.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 
 public class BrokerUser extends User {
 
-    HashMap<
+    private HashMap<Instant, HashMap<RegularUser, String>> brokerLog = new HashMap<>();
+
     // -------constructors
     public BrokerUser(String name, String lastName, String id,
             String postId, String adress) {
         super(name, lastName, id, postId, adress);
     }
 
+    // getter for broker log
+    public HashMap<Instant, HashMap<RegularUser, String>> getBrokerLog() {
+        return brokerLog;
+    }
+
     // ---------add a regualar user by a Broker user
-    public RegualrUser addRegualrUser(String name, String lastName, String id) {
+    public RegularUser addRegularUser(String name, String lastName, String id) {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
-        return new RegualrUser(name, lastName, id, null, null, null);
+        return new RegularUser(name, lastName, id, null, null, null);
     }
 
-    public RegualrUser addRegulaUser(String name, String lastName, String id,
+    public RegularUser addRegulaUser(String name, String lastName, String id,
             String postId, String adress, BigDecimal balance) throws IllegalArgumentException {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
         postId = postId.trim();
         adress = adress.trim();
+
+        // checking validity of inputs
         if (!Pattern.matches("^[A-Z][a-z]+$", name)) {
             throw new IllegalArgumentException(
                     "Name format is not correct!\nNote that the first letter of name sholud be capital.");
@@ -45,7 +52,14 @@ public class BrokerUser extends User {
             throw new IllegalArgumentException("Post ID should be numbers!");
         }
 
-        return new RegualrUser(name, lastName, id, postId, adress, balance);
+        RegularUser createdRegularUser = new RegularUser(name, lastName, id, postId, adress, balance);
+        Instant now = Instant.now();
+        // the following line for add to BrokerLog
+        HashMap<RegularUser, String> logDetails = new HashMap<>();
+        logDetails.put(createdRegularUser, "User created successfully.");
+        brokerLog.put(now, logDetails);
+        // end add to Brokerlog
+        return createdRegularUser;
     }
 
 }

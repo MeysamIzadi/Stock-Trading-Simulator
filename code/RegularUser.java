@@ -1,12 +1,15 @@
 import java.math.BigDecimal;
+import java.util.ArrayList;
 
-public class RegualrUser extends User {
+public class RegularUser extends User {
     private BigDecimal balance;
+    private ArrayList<RegularUser> regularUsers = new ArrayList<>();
 
-    public RegualrUser(String name, String lastName, String id,
+    public RegularUser(String name, String lastName, String id,
             String postId, String adress, BigDecimal balance) {
         super(name, lastName, id, postId, adress);
         this.balance = balance;
+        regularUsers.add(this);
     }
 
     // -----setters
