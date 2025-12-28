@@ -1,3 +1,5 @@
+package domain.order;
+
 import java.math.BigDecimal;
 
 public class OrderDraft {

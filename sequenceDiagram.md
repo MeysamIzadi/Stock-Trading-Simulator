@@ -1,6 +1,6 @@
 ```mermaid
 sequenceDiagram
-actor User
+actor domain.user.User
 participant socket
 participant backEnd
 participant DB@{"type":"database"}

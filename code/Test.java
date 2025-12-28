@@ -1,10 +1,5 @@
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
-import java.util.regex.*;
-import java.time.Instant;
+import domain.user.BrokerUser;
+import domain.user.RegularUser;
 
 public class Test {
     public static void main(String[] args) {

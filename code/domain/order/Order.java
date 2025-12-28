@@ -1,6 +1,10 @@
+package domain.order;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
+import domain.asset.*;
+import domain.user.*;
 
 public class Order {
 
@@ -126,7 +130,7 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order{" +
+        return "domain.order.Order{" +
                 "id='" + orderId + '\'' +
                 ", stock=" + stock.getSymbol() +
                 ", type=" + type +
