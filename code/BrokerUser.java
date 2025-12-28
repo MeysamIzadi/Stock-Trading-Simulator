@@ -23,6 +23,21 @@ public class BrokerUser extends User {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
+
+        // checking validity of inputs
+        if (!Pattern.matches("^[A-Z][a-z]+$", name)) {
+            throw new IllegalArgumentException(
+                    "Name format is not correct!\nNote that the first letter of name sholud be capital.");
+        }
+
+        if (!Pattern.matches("^[A-Z][a-z]+$", lastName)) {
+            throw new IllegalArgumentException(
+                    "LastName format is not correct!\nNote that the first letter of last name should be capital.");
+        }
+
+        if (!Pattern.matches("^\\d{10}$", id) || id == null) {
+            throw new IllegalArgumentException("National ID should be 10 digits number!");
+        }
         return new RegularUser(name, lastName, id, null, null, null);
     }
 
@@ -45,7 +60,7 @@ public class BrokerUser extends User {
                     "LastName format is not correct!\nNote that the first letter of last name should be capital.");
         }
 
-        if (!Pattern.matches("^\\d{10}$", id)) {
+        if (!Pattern.matches("^\\d{10}$", id) || id != null) {
             throw new IllegalArgumentException("National ID should be 10 digits number!");
         }
         if (!Pattern.matches("^\\d+$", postId)) {

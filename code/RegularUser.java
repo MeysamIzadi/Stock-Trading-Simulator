@@ -24,7 +24,7 @@ public class RegularUser extends User {
 
     // -------other methods
     public boolean depositToBalance(BigDecimal amount) {
-        if (balance == null || this.balance == null || this.name == null ||
+        if (amount == null || this.balance == null || this.name == null ||
                 this.id == null) {
             // TODO
             // some exception should be throw here next time
