@@ -329,7 +329,7 @@ flowchart TD
 - `addRegularUser -name <name> -id <id> -postId <postId> -adress "<adress>" -balance <balance>`
 	- `IllegalArgumentException` : if name or lastName or postId or adress balance has incorrect foramt!
 	  #TODO for balance (should be posetive)
-- `chagePass -currentPassword <pass> -newPassword <pass>`
+- `changePass -currentPassword <pass> -newPassword <pass>`
 	- `IlegalArgumentException` : if pass format is not ok
 	- `yout successfuly change.`
 	- `current password is incorrect.`
@@ -338,4 +338,7 @@ flowchart TD
 	- out2: User id is not fount (`key in hashmap is not founed`). here the `get` method return `null`
 - `changeUserLastName  -userId <id> userNewLastName <LastName>`
 	- `IllegalArgumentException` : if new last name has incorrect format 
-- 
+- `ban -userId <id>`
+	- out: user not fount
+- `unban -userId <id>`
+	- out: user not found
