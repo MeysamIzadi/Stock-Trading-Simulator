@@ -45,7 +45,7 @@ class domain.user.RegularUser{
 }
 domain.user.User <|-- domain.user.RegularUser
 class domain.user.BrokerUser{
-	+ addRegularUser(Name, lastName,postId, address) domain.user.RegularUser
+	+ addRegularUser(Name, lastName,postId, adress) domain.user.RegularUser
 	+ changeUserName(name)
 	+ changeUserLastName(lastName)
 	+ getUserLog(name, id)
@@ -58,6 +58,7 @@ class domain.user.AdminUser{
 	+ openMarket()
 	+ setschedule(Date date, Time time)
 	+ getMarketlog()^[2]
+	+ addBrokerUser(name, lastName, id, postID, adress) : boolean
 }
 domain.user.User <|-- domain.user.BrokerUser
 domain.user.User <|-- domain.user.AdminUser
