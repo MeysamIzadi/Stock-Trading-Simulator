@@ -327,8 +327,8 @@ flowchart TD
 	- note: here we should have a counter that count how many times someone want to login to system.
 - `logout`
 	- out: got to login page
-- `addRegularUser -name <name> -id <id> -postId <postId> -adress "<adress>" -balance <balance>`
-	- `IllegalArgumentException` : if name or lastName or postId or adress balance has incorrect foramt!
+- `addRegularUser -name <name> -id <id> -postId <postId> -address "<address>" -balance <balance>`
+	- `IllegalArgumentException` : if name or lastName or postId or address balance has incorrect foramt!
 	  #TODO for balance (should be posetive)
 - `changePass -currentPassword <pass> -newPassword <pass>`
 	- `IlegalArgumentException` : if pass format is not ok
