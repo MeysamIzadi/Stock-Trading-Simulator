@@ -1,3 +1,5 @@
+package domain.user;
+
 import java.util.regex.Pattern;
 
 abstract class User {

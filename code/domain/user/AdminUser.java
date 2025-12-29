@@ -1,3 +1,5 @@
+package domain.user;
+
 public class AdminUser extends User {
 
     public AdminUser(String name, String lastName, String id,

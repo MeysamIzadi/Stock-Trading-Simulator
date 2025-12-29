@@ -1,3 +1,5 @@
+package domain.asset;
+
 import java.math.BigDecimal;
 
 public interface Asset {

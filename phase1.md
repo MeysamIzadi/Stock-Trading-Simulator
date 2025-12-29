@@ -23,7 +23,7 @@ title: 1th eddition of class Diagram
 ---
 classDiagram
 %% -------------------- USER CLASSES --------------------
-class User{
+class domain.user.User{
 	- String name
 	- Strign lastName
 	- String id
@@ -36,16 +36,16 @@ class User{
 	+ setId(String id)
 	+ getId()  String
 }
-class RegularUser{
+class domain.user.RegularUser{
 	- BigDecimal balance^[1]
 	+ depositToBalance(BigDecimal amount)  boolean
 	+ withdrawaFromBalance(BigDecimal amount)  boolean
 	+ createSellOrder(BigDecimal price, int volume)
 	+ createBuyOreder(BigDecimal price, int volume)
 }
-User <|-- RegularUser
-class BrokerUser{
-	+ addRegularUser(Name, lastName,postId, address) RegularUser
+domain.user.User <|-- domain.user.RegularUser
+class domain.user.BrokerUser{
+	+ addRegularUser(Name, lastName,postId, address) domain.user.RegularUser
 	+ changeUserName(name)
 	+ changeUserLastName(lastName)
 	+ getUserLog(name, id)
@@ -53,22 +53,22 @@ class BrokerUser{
 	+ unbanUser(name, id)
 	+ getUserInfo(anem, id)
 }
-class AdminUser{
+class domain.user.AdminUser{
 	+ closeMarket()
 	+ openMarket()
 	+ setschedule(Date date, Time time)
 	+ getMarketlog()^[2]
 }
-User <|-- BrokerUser
-User <|-- AdminUser
+domain.user.User <|-- domain.user.BrokerUser
+domain.user.User <|-- domain.user.AdminUser
 %% -------------------- STOCK --------------------
-class Stock{
+class domain.asset.Stock{
     - String symbol
     - String name
     - double currentPrice
     - int availableQuantity
     - ArrayList~Double~ priceHistory
-    + Stock(symbol:String, name:String,currentPrice:double, availableQuantity:int)
+    + domain.asset.Stock(symbol:String, name:String,currentPrice:double, availableQuantity:int)
     + getName()String
     + getSymbol()String
     + getCurrentPrice()double
@@ -80,40 +80,40 @@ class Stock{
     + getAveragePrice()double
     + toString()String
 }
-AdminUser --> Stock
+domain.user.AdminUser --> domain.asset.Stock
 
 %% -------------------- ORDER --------------------
 
-class Order {
+class domain.order.Order {
     - String orderId
-    - Stock stock
+    - domain.asset.Stock stock
     - double price
 	- double volume
     - Date timestamp
-    - OrderType type
-    - OrderStatus status
-    - RegularUser owner
+    - domain.order.OrderType type
+    - domain.order.OrderStatus status
+    - domain.user.RegularUser owner
 
-    + Order(orderId:String, stock:Stock, type:OrderType, owner:RegularUser)
+    + domain.order.Order(orderId:String, stock:domain.asset.Stock, type:domain.order.OrderType, owner:domain.user.RegularUser)
     + getOrderId() String
-    + getStock() Stock
+    + getStock() domain.asset.Stock
     + setPrice(price:double) void
     + getVolume() double
     + setVolume(vol:double) void
     + getTimestamp() Date
-    + getType() OrderType
-    + getStatus() OrderStatus
-    + setStatus(status:OrderStatus) void
+    + getType() domain.order.OrderType
+    + getStatus() domain.order.OrderStatus
+    + setStatus(status:domain.order.OrderStatus) void
     + toString() String
 }
 
-class OrderType {
+class domain.order.OrderType {
     <<enumeration>>
     BUY
     SELL
 }
 
-class OrderStatus {
+class domain.order.OrderStatus {
     <<enumeration>>
 	CREATING
     OPEN
@@ -121,10 +121,10 @@ class OrderStatus {
     CANCELLED
 }
 
-Order --> RegularUser
-Order --> Stock
-Order --> OrderStatus
-Order --> OrderType
+domain.order.Order --> domain.user.RegularUser
+domain.order.Order --> domain.asset.Stock
+domain.order.Order --> domain.order.OrderStatus
+domain.order.Order --> domain.order.OrderType
 %% -------------------- MARKET --------------------
 class Market {
         <<singleton>>
@@ -132,12 +132,12 @@ class Market {
         - Date marketDate
         - Time openingTime
         - Time closingTime
-        - ArrayList~Stock~ stocks
+        - ArrayList~domain.asset.Stock~ stocks
         - HashMap~String,OrderBook~ allOrderBooks
         - ArrayList~Transaction~ transactionLog
         + openMarket()
         + closeMarket()
-        + addStock(Stock stock)
+        + addStock(domain.asset.Stock stock)
         + removeStock(String symbol)
         + getOrderBook(String symbol) OrderBook
         + generateMarketLog() File
@@ -146,10 +146,10 @@ class Market {
     }
 
     class OrderBook {
-        - PriorityQueue~Order~ buyOrders   
-        - PriorityQueue~Order~ sellOrders  
+        - PriorityQueue~domain.order.Order~ buyOrders   
+        - PriorityQueue~domain.order.Order~ sellOrders  
         - String stockSymbol
-        + addOrder(Order order)
+        + addOrder(domain.order.Order order)
         + cancelOrder(String orderId)
         + matchOrders() ArrayList~Transaction~
         + getBestBuyPrice() double
@@ -166,42 +166,42 @@ class Market {
         - int executedQuantity
         - Date executionDate
         - Time executionTime
-        - RegularUser buyer
-        - RegularUser seller
+        - domain.user.RegularUser buyer
+        - domain.user.RegularUser seller
         + toString() String
     }
 
-Market "1" --> "*" Stock : contains
+Market "1" --> "*" domain.asset.Stock : contains
 Market "1" --> "*" OrderBook : manages
-Stock "1" --> "1" OrderBook : has
-OrderBook "1" --> "*" Order : contains
+domain.asset.Stock "1" --> "1" OrderBook : has
+OrderBook "1" --> "*" domain.order.Order : contains
 OrderBook ..> Transaction : generates
 Market "1" --> "*" Transaction : records
-AdminUser --> Market : controls
-RegularUser --> Market : trades in
+domain.user.AdminUser --> Market : controls
+domain.user.RegularUser --> Market : trades in
 ```
 
 ۱. برای اینکه به مشکل تبدیل مبنا نخوریم
 ۲. توضیح درباره $\text{getMarketlog()}$ : خروجی این فایل باید ساخت یک فایل باشد که در آن اطلاعات نوشته میشود
 
-## User Case Diagram
+## domain.user.User Case Diagram
 نیازمندی‌های که در داک پروژه به آنها اشاره شده بودند به شرح زیر هستند! در اینجا لیستی این نیازمندی‌های کاربردی آورده شده است تا با آنچه دردیاگرام خود آورده‌ایم واضح تر باشد! (برای مشاهده بهتر باید همه چیز را Right To Left کنید!)
 
-*   **FR-01:** ثبت‌نام و ورود کاربر (User Registration & Login)
+*   **FR-01:** ثبت‌نام و ورود کاربر (domain.user.User Registration & Login)
 *   **FR-02:** نمایش لیست سهام موجود (View Available Stocks)
-*   **FR-03:** ایجاد سفارش خرید و فروش (Create Buy/Sell Order)
+*   **FR-03:** ایجاد سفارش خرید و فروش (Create Buy/Sell domain.order.Order)
 *   **FR-04:** مشاهده پرتفوی شخصی (View Personal Portfolio)
 *   **FR-05:** مشاهده لیست تراکنش‌ها (View Transaction History)
-*   **FR-06:** مشاهده تاریخچه معاملات سهام (View Stock Trade History) - این مورد ممکن است با FR-05 ادغام یا کمی متفاوت باشد. در اینجا آن را به عنوان مشاهده تاریخچه قیمت سهام (Price History) در نظر می‌گیرم.
+*   **FR-06:** مشاهده تاریخچه معاملات سهام (View domain.asset.Stock Trade History) - این مورد ممکن است با FR-05 ادغام یا کمی متفاوت باشد. در اینجا آن را به عنوان مشاهده تاریخچه قیمت سهام (Price History) در نظر می‌گیرم.
 *   **FR-07:** مشاهده تغییرات بازار (View Market Changes/Updates)
 *   **FR-08:** محاسبه و نمایش ارزش کل پرتفوی (Calculate & Display Total Portfolio Value)
 *   **FR-09:** مدیریت رویدادها و Logging (Manage Events & Logging) - این یک use case سیستمی/پشتیبان است.
 *   **FR-10:** اتصال کلاینت از طریق سوکت (Connect via Socket) - این نیز یک use case سیستمی است.
 
 نقش‌های زیر را نیز در Class Diagram در نظر گرفته بودیم.
-1.  **RegularUser** (کاربر عادی)
-2.  **BrokerUser** (کاربر کارگزاری) - این نقش در داک پروژه اشاره نشده بود ولی ما اضافه کردیم.
-3.  **AdminUser** (کاربر ادمین)
+1.  **domain.user.RegularUser** (کاربر عادی)
+2.  **domain.user.BrokerUser** (کاربر کارگزاری) - این نقش در داک پروژه اشاره نشده بود ولی ما اضافه کردیم.
+3.  **domain.user.AdminUser** (کاربر ادمین)
 4.  **ExternalClientSystem** (سیستم کلاینت خارجی - برای FR-10)
 5.  **System** (خود سیستم - برای use caseهای پشتیبان مانند Logging)
 
@@ -209,14 +209,14 @@ RegularUser --> Market : trades in
 
 ```mermaid
 ---
-title: Stock Trading Simulator - Use Case Diagram
+title: domain.asset.Stock Trading Simulator - Use Case Diagram
 ---
 flowchart TD
     subgraph A [Actors]
         direction TB
-        RU[Regular User]
-        BU[Broker User]
-        AU[Admin User]
+        RU[Regular domain.user.User]
+        BU[Broker domain.user.User]
+        AU[Admin domain.user.User]
         ECS[External Client System]
         SYS[System]
     end
@@ -268,7 +268,7 @@ flowchart TD
         end
     end
 
-    %% Regular User 
+    %% Regular domain.user.User 
     RU --> UC_Reg
     RU --> UC_Login
     RU --> UC_ViewStocks
@@ -279,7 +279,7 @@ flowchart TD
     RU --> UC_ViewValue
     RU --> UC_ViewTrans
 
-    %% Broker User 
+    %% Broker domain.user.User 
     BU --> UC_Login
     BU --> UC_ViewStocks
     BU --> UC_ViewMarket
@@ -289,7 +289,7 @@ flowchart TD
     BU --> UC_BanUser
 
 
-    %% Admin User 
+    %% Admin domain.user.User 
     AU --> UC_Login
     AU --> UC_OpenMarket
     AU --> UC_CloseMarket
@@ -314,7 +314,7 @@ flowchart TD
 در این دیاگرام همه نیازمندی‌های کاربردی که گفته شده بود برآورده شده اند. (تمام قسمت‌ها چک شده اگه خواستید چیزی را تغییر بدید درمیان بگذارید!)
 
 - **یکپارچه‌سازی ایده‌های جدید با داک اولیه:**
-  نقش **BrokerUser** و Use Caseهای مربوط به آن (`افزودن کاربر عادی`, `تغییر اطلاعات کاربر` و ...) که در class diagram بود و فراتر از داک اولیه است، به طور کامل در دیاگرام آورده شده‌اند.
+  نقش **domain.user.BrokerUser** و Use Caseهای مربوط به آن (`افزودن کاربر عادی`, `تغییر اطلاعات کاربر` و ...) که در class diagram بود و فراتر از داک اولیه است، به طور کامل در دیاگرام آورده شده‌اند.
 - «برقراری ارتباط سوکتی» یعنی چی؟
   پروژه ما شبیه به یک سرور هست و ممکنه که بعدا بخواهند اپ‌های خارجی بهتش دسترسی پیدا کنند و باهاش داده رد و بدل کنند که برای این کار باید این ارتباط سوکتی را می‌گذاشتیم که در FR10 هم آمده است!
 
@@ -326,7 +326,7 @@ title: Activity Diagram - Payment Transaction
 ---
 flowchart TD
 
-A([Start]) --> B[User Login]
+A([Start]) --> B[domain.user.User Login]
 B --> C{Authentication Successful?}
 C -- No --> Z([End])
 C -- Yes --> D[Select Payment Method]
@@ -341,44 +341,44 @@ I -- No --> J[Show Error Message]
 J --> Z
 I -- Yes --> K[Process Payment via Bank]
 
-K --> L[Deduct Amount from User Account]
+K --> L[Deduct Amount from domain.user.User Account]
 L --> M[Record Payment Transaction]
 M --> Z
 ```
 
 ```mermaid
 ---
-title: Activity Diagram - Add or Remove Stock
+title: Activity Diagram - Add or Remove domain.asset.Stock
 ---
 flowchart TD
 
-A([Start]) --> B[Login as AdminUser]
+A([Start]) --> B[Login as domain.user.AdminUser]
 B --> C{Authentication Successful?}
 C -- No --> Z([End])
 C -- Yes --> D[Select Market Management Operation]
 
-D --> E{Add or Remove Stock?}
+D --> E{Add or Remove domain.asset.Stock?}
 
 %% ADD STOCK
-E -- Add Stock --> F[Enter Stock Details]
-F --> G[Check If Stock Already Exists]
+E -- Add domain.asset.Stock --> F[Enter domain.asset.Stock Details]
+F --> G[Check If domain.asset.Stock Already Exists]
 G --> H{Already Exists?}
 H -- Yes --> I[Show Error Message]
 I --> F
-H -- No --> J[Add Stock to Market]
-J --> K[Save Stock in System]
+H -- No --> J[Add domain.asset.Stock to Market]
+J --> K[Save domain.asset.Stock in System]
 K --> Z
 
 %% REMOVE STOCK
-E -- Remove Stock --> M[Select Stock to Remove]
-M --> N[Delete Stock from System]
+E -- Remove domain.asset.Stock --> M[Select domain.asset.Stock to Remove]
+M --> N[Delete domain.asset.Stock from System]
 N --> O[Update Market Records]
 O --> Z
 ```
 
 ```mermaid
 ---
-title: Activity Diagram - Register Stock Transaction
+title: Activity Diagram - Register domain.asset.Stock Transaction
 ---
 flowchart TD
 
@@ -403,7 +403,7 @@ L --> Z
 
 ```mermaid
 ---
-title:  Activity Diagram - RegularUser Trading Flow
+title:  Activity Diagram - domain.user.RegularUser Trading Flow
 ---
 flowchart TD
 
@@ -418,7 +418,7 @@ E --> F["وارد کردن قیمت و تعداد"]
 F --> G{"سفارش معتبر است؟"}
 G -- خیر --> H["نمایش پیام خطا و درخواست اصلاح"]
 H --> F
-G -- بله --> I["Order ایجاد شیء"]
+G -- بله --> I["domain.order.Order ایجاد شیء"]
 
 I --> J["OrderBook ارسال سفارش به"]
 
@@ -444,7 +444,7 @@ V --> M([پایان])
 
 ```mermaid
 ---
-title: Activity Diagram - AdminUser Market Control
+title: Activity Diagram - domain.user.AdminUser Market Control
 ---
 flowchart TD
 
@@ -473,7 +473,7 @@ L --> Z
 
 ```mermaid
 ---
-title: Activity Diagram - Order Matching Engine
+title: Activity Diagram - domain.order.Order Matching Engine
 ---
 flowchart TD
 
@@ -498,7 +498,7 @@ K -- خیر --> L([پایان])
 
 ```mermaid
 ---
-title: Activity Diagram - Create User by Broker
+title: Activity Diagram - Create domain.user.User by Broker
 ---
 flowchart TD
 
@@ -507,7 +507,7 @@ B --> C{احراز هویت موفق؟}
 C -- خیر --> Z([پایان])
 C -- بله --> D[انتخاب نوع کاربر]
 D --> E{نوع کاربر چیست؟}
-E -- RegularUser --> F[وارد کردن اطلاعات کاربر]
+E -- domain.user.RegularUser --> F[وارد کردن اطلاعات کاربر]
 E --کاربر دیگر --> G[نمایش پیام خطا]--> B
 
 F --> H[ذخیره اطلاعات کاربر در سیستم]

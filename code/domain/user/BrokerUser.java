@@ -1,3 +1,5 @@
+package domain.user;
+
 import java.util.HashMap;
 import java.util.regex.*;
 import java.math.BigDecimal;
@@ -71,7 +73,7 @@ public class BrokerUser extends User {
         Instant now = Instant.now();
         // the following line for add to BrokerLog
         HashMap<RegularUser, String> logDetails = new HashMap<>();
-        logDetails.put(createdRegularUser, "User created successfully.");
+        logDetails.put(createdRegularUser, "domain.user.User created successfully.");
         brokerLog.put(now, logDetails);
         // end add to Brokerlog
         return createdRegularUser;

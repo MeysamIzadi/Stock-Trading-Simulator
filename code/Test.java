@@ -1,4 +1,5 @@
-import java.lang.Thread;
+import domain.user.BrokerUser;
+import domain.user.RegularUser;
 
 class MyThread implements Runnable {
     @Override

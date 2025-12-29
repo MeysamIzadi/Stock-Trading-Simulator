@@ -1,3 +1,6 @@
+package domain.asset;
+
+import java.math.MathContext;
 import java.util.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -36,8 +39,6 @@ public class Stock implements Asset {
     }
 
     private final List<PriceRecord> priceHistory = new ArrayList<>();
-    // this will store all price records (has time and price both)
-    // this is for each stock so should be for each instance
 
     // -------- Constructor --------
 
@@ -84,7 +85,7 @@ public class Stock implements Asset {
     // -------- Behavior Methods --------
 
     public void updatePrice(BigDecimal newPrice) {
-        if (newPrice.compareTo(new BigDecimal(0)) > 0)
+        if (newPrice.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price must be > 0");
 
         this.currentPrice = newPrice;
@@ -101,14 +102,14 @@ public class Stock implements Asset {
     }
 
     public BigDecimal getAveragePrice() {
-        if (priceHistory == null) {
-            return new BigDecimal(0);
-        }
-        BigDecimal sum = new BigDecimal(0);
+        if (priceHistory.isEmpty()) return BigDecimal.ZERO;
+
+        BigDecimal sum = BigDecimal.ZERO;
         for (PriceRecord record : priceHistory) {
             sum = sum.add(record.getPrice());
         }
-        return sum.divide(new BigDecimal(priceHistory.size()), 2, RoundingMode.HALF_UP);
+
+        return sum.divide(new BigDecimal(priceHistory.size()), MathContext.DECIMAL128);
     }
 
     @Override
