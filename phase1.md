@@ -59,6 +59,7 @@ class domain.user.AdminUser{
 	+ setschedule(Date date, Time time)
 	+ getMarketlog()^[2]
 	+ addBrokerUser(name, lastName, id, postID, adress) : boolean
+	+ removeBrokerUser(id)
 }
 domain.user.User <|-- domain.user.BrokerUser
 domain.user.User <|-- domain.user.AdminUser
@@ -328,7 +329,7 @@ flowchart TD
 - `logout`
 	- out: got to login page
 - `addRegularUser -name <name> -id <id> -postId <postId> -address "<address>" -balance <balance>`
-	- `IllegalArgumentException` : if name or lastName or postId or address balance has incorrect foramt!
+	- `IllegalArgumentException` : if name or lastName or postId or address balance has incorrect format!
 	  #TODO for balance (should be posetive)
 - `changePass -currentPassword <pass> -newPassword <pass>`
 	- `IlegalArgumentException` : if pass format is not ok
@@ -343,3 +344,14 @@ flowchart TD
 	- out: user not fount
 - `unban -userId <id>`
 	- out: user not found
+
+
+### AdminUser commands
+- `login -username <id> -pass <pass>`
+     - out1: `Welcome Mr/Ms/Mrs xxxxx .`
+     - out2: `Password or id incorrect.`
+     -note: we must set admins id and pass in a log and validate it from there.
+- `logout`
+	- out: got to login page
+- `addAdminUser -name <name> -id <id> -postId <postId> -address "<address>"`
+	- `IllegalArgumentException` : if name or lastName or postId or adress has incorrect format!
