@@ -5,6 +5,7 @@ import domain.user.RegularUser;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.HashMap;
 
 public class Transaction {
     private final String transactionId;
@@ -17,7 +18,7 @@ public class Transaction {
     private final RegularUser seller;
 
     public Transaction(String buyOrderId, String sellOrderId, BigDecimal executedPrice,
-                       BigDecimal executedVolume, RegularUser buyer, RegularUser seller) {
+            BigDecimal executedVolume, RegularUser buyer, RegularUser seller) {
         this.transactionId = UUID.randomUUID().toString();
         this.buyOrderId = buyOrderId;
         this.sellOrderId = sellOrderId;
@@ -29,14 +30,37 @@ public class Transaction {
     }
 
     // Getters
-    public String getTransactionId() { return transactionId; }
-    public String getBuyOrderId() { return buyOrderId; }
-    public String getSellOrderId() { return sellOrderId; }
-    public BigDecimal getExecutedPrice() { return executedPrice; }
-    public BigDecimal getExecutedVolume() { return executedVolume; }
-    public Instant getExecutionTime() { return executionTime; }
-    public RegularUser getBuyer() { return buyer; }
-    public RegularUser getSeller() { return seller; }
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public String getBuyOrderId() {
+        return buyOrderId;
+    }
+
+    public String getSellOrderId() {
+        return sellOrderId;
+    }
+
+    public BigDecimal getExecutedPrice() {
+        return executedPrice;
+    }
+
+    public BigDecimal getExecutedVolume() {
+        return executedVolume;
+    }
+
+    public Instant getExecutionTime() {
+        return executionTime;
+    }
+
+    public RegularUser getBuyer() {
+        return buyer;
+    }
+
+    public RegularUser getSeller() {
+        return seller;
+    }
 
     @Override
     public String toString() {

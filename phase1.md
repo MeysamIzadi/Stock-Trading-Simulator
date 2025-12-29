@@ -318,201 +318,24 @@ flowchart TD
 - «برقراری ارتباط سوکتی» یعنی چی؟
   پروژه ما شبیه به یک سرور هست و ممکنه که بعدا بخواهند اپ‌های خارجی بهتش دسترسی پیدا کنند و باهاش داده رد و بدل کنند که برای این کار باید این ارتباط سوکتی را می‌گذاشتیم که در FR10 هم آمده است!
 
-## Activity Diagram
-
-```mermaid
----
-title: Activity Diagram - Payment Transaction
----
-flowchart TD
-
-A([Start]) --> B[domain.user.User Login]
-B --> C{Authentication Successful?}
-C -- No --> Z([End])
-C -- Yes --> D[Select Payment Method]
-
-D --> E{Payment Method?}
-E -- Bank Card --> F[Enter Card Details]
-E -- Online Gateway --> G[Redirect to Payment Gateway]
-
-F --> H[Validate Card Information]
-H --> I{Is Information Valid?}
-I -- No --> J[Show Error Message]
-J --> Z
-I -- Yes --> K[Process Payment via Bank]
-
-K --> L[Deduct Amount from domain.user.User Account]
-L --> M[Record Payment Transaction]
-M --> Z
-```
-
-```mermaid
----
-title: Activity Diagram - Add or Remove domain.asset.Stock
----
-flowchart TD
-
-A([Start]) --> B[Login as domain.user.AdminUser]
-B --> C{Authentication Successful?}
-C -- No --> Z([End])
-C -- Yes --> D[Select Market Management Operation]
-
-D --> E{Add or Remove domain.asset.Stock?}
-
-%% ADD STOCK
-E -- Add domain.asset.Stock --> F[Enter domain.asset.Stock Details]
-F --> G[Check If domain.asset.Stock Already Exists]
-G --> H{Already Exists?}
-H -- Yes --> I[Show Error Message]
-I --> F
-H -- No --> J[Add domain.asset.Stock to Market]
-J --> K[Save domain.asset.Stock in System]
-K --> Z
-
-%% REMOVE STOCK
-E -- Remove domain.asset.Stock --> M[Select domain.asset.Stock to Remove]
-M --> N[Delete domain.asset.Stock from System]
-N --> O[Update Market Records]
-O --> Z
-```
-
-```mermaid
----
-title: Activity Diagram - Register domain.asset.Stock Transaction
----
-flowchart TD
-
-A([Start]) --> B[Receive Match Signal from OrderBook]
-B --> C{Orders Matched?}
-
-C -- No --> D[Keep Orders in Waiting Queue]
-D --> Z([End])
-
-C -- Yes --> E[Create New Transaction]
-
-E --> F[Fill Transaction Details]
-F --> G[Assign Buyer & Seller]
-G --> H[Record Executed Price & Quantity]
-H --> I[Record Date & Time]
-
-I --> J[Update Buyer/Seller Balances]
-J --> K[Log Transaction in transactionLog]
-K --> L[Set Orders Status to FILLED]
-L --> Z
-```
-
-```mermaid
----
-title:  Activity Diagram - domain.user.RegularUser Trading Flow
----
-flowchart TD
-
-A([شروع]) --> B["ورود کاربر به سیستم"]
-B --> C{"کاربر احراز هویت شد؟"}
-C -- خیر --> Z([پایان])
-C -- بله --> D["انتخاب نوع سفارش (خرید یا فروش)"]
-
-D --> E["انتخاب سهم"]
-E --> F["وارد کردن قیمت و تعداد"]
-
-F --> G{"سفارش معتبر است؟"}
-G -- خیر --> H["نمایش پیام خطا و درخواست اصلاح"]
-H --> F
-G -- بله --> I["domain.order.Order ایجاد شیء"]
-
-I --> J["OrderBook ارسال سفارش به"]
-
-J --> K{"بازار باز است؟"}
-K -- خیر --> L["CREATING ثبت سفارش با وضعیت"]
-L --> M([پایان])
-
-K -- بله --> N["OrderBook ثبت سفارش در"]
-
-N --> O["matchOrders() اجرای"]
-O --> P{"آیا مچ شد؟"}
-
-P -- خیر --> Q["قرار گرفتن در صف انتظار"]
-Q --> M([پایان])
-
-P -- بله --> R["ایجاد Transaction"]
-R --> S["به‌روزرسانی موجودی کاربران"]
-S --> T["به‌روزرسانی قیمت و تعداد سهم"]
-T --> U["transactionLog ثبت در"]
-U --> V["FILLED تغییر وضعیت سفارش به"]
-V --> M([پایان])
-```
-
-```mermaid
----
-title: Activity Diagram - domain.user.AdminUser Market Control
----
-flowchart TD
-
-A([شروع]) --> B["ورود مدیر سیستم"]
-B --> C{"احراز هویت شد؟"}
-C -- خیر --> Z([پایان])
-C -- بله --> D["انتخاب عملیات مدیریتی"]
-
-D --> E["باز کردن بازار"]
-D --> F["بستن بازار"]
-D --> G["تعیین زمان‌بندی بازار"]
-D --> H["مشاهده گزارش بازار"]
-
-E --> I["openMarket() به Market تغییر وضعیت"]
-I --> Z
-
-F --> J["closeMarket() به Market تغییر وضعیت"]
-J --> Z
-
-G --> K["تنظیمschedule  برای تاریخ و زمان"]
-K --> Z
-
-H --> L["تولید فایل گزارش بازار"]
-L --> Z
-```
-
-```mermaid
----
-title: Activity Diagram - domain.order.Order Matching Engine
----
-flowchart TD
-
-A([شروع]) --> B[دریافت سفارش جدید]
-B --> C[PriorityQueueگذاشتن در]
-
-C --> D{آیا بهترین قیمت خرید >= بهترین قیمت فروش؟}
-
-D -- خیر --> E([توقف: هنوز معامله انجام نمی‌شود])--> D
-
-D -- بله --> F[BUY و BEST SELL انتخاب بهترین]
-F --> G[محاسبه قیمت اجرا]
-G --> H[محاسبه تعداد اجرا]
-
-H --> I[Transaction ایجاد]
-I --> J[کاهش تعداد سفارش‌ها]
-
-J --> K{تعداد باقی‌مانده هست؟}
-K -- بله --> D
-K -- خیر --> L([پایان])
-```
-
-```mermaid
----
-title: Activity Diagram - Create domain.user.User by Broker
----
-flowchart TD
-
-A([شروع]) --> B[Broker ورود به سیستم به عنوان]
-B --> C{احراز هویت موفق؟}
-C -- خیر --> Z([پایان])
-C -- بله --> D[انتخاب نوع کاربر]
-D --> E{نوع کاربر چیست؟}
-E -- domain.user.RegularUser --> F[وارد کردن اطلاعات کاربر]
-E --کاربر دیگر --> G[نمایش پیام خطا]--> B
-
-F --> H[ذخیره اطلاعات کاربر در سیستم]
-H --> I[ایجاد حساب کاربری]
-I --> J[ثبت در سیستم]
-J --> K[ایجاد سفارش برای کاربر]
-K --> L[پایان]
-```
+## Design CLI interface
+### BrokerUser commands
+- `login -username <id> -pass <pass>`
+	- out1: `Successful login.`
+	- out2: `Password or id incorrect`
+	- note: here we should have a counter that count how many times someone want to login to system.
+- `logout`
+	- out: got to login page
+- `addRegularUser -name <name> -id <id> -postId <postId> -adress "<adress>" -balance <balance>`
+	- `IllegalArgumentException` : if name or lastName or postId or adress balance has incorrect foramt!
+	  #TODO for balance (should be posetive)
+- `chagePass -currentPassword <pass> -newPassword <pass>`
+	- `IlegalArgumentException` : if pass format is not ok
+	- `yout successfuly change.`
+	- `current password is incorrect.`
+- `changeUserName -userId <id> userNewName <new name>`
+	- `IllegalArgumentException`: if name format is incorrect
+	- out2: User id is not fount (`key in hashmap is not founed`). here the `get` method return `null`
+- `changeUserLastName  -userId <id> userNewLastName <LastName>`
+	- `IllegalArgumentException` : if new last name has incorrect format 
+- 
