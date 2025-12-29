@@ -1,6 +1,5 @@
 ```mermaid
 sequenceDiagram
-<<<<<<< HEAD
     autonumber
     actor U as Regular User
     participant C as Socket Client
@@ -9,12 +8,6 @@ sequenceDiagram
     participant OB as OrderBook (for Stock X)
     participant T as Transaction (Record)
     participant Portfolio/Balance@{"type":"database"}
-=======
-actor domain.user.User
-participant socket
-participant backEnd
-participant DB@{"type":"database"}
->>>>>>> d3d9c261a26be12013ee1c5fb5243bad51a5e7e7
 
     Note over U, C: لایه رابط کاربری و شبکه
     U->>C: ثبت سفارش خرید (Symbol, Price, Vol)
