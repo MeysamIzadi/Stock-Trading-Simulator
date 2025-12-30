@@ -19,7 +19,7 @@ public class ParsedCommand {
                 Matcher matcher = pattern.matcher(inputString);
                 matcher.find();
                 commandParameters.put("username", matcher.group());
-                pattern = pattern.compile("-pass (?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}");
+                pattern = Pattern.compile("-pass (?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}");
                 matcher = pattern.matcher(inputString);
                 matcher.find();
                 String passwordString = matcher.group();
