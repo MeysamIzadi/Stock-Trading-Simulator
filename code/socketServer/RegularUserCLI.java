@@ -6,11 +6,11 @@ import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.util.HashMap;
 
-public class ParsedCommandRegularUser {
+public class RegularUserCLI {
     String command;
     Map<String, String> commandParameters = new HashMap<>();
 
-    public Map<String, String> InputParser(String inputString) {
+    public Map<String, String> inputParser(String inputString) {
         inputString = inputString.trim();
         this.command = inputString.split("\\s+")[0];
         Pattern pattern;
