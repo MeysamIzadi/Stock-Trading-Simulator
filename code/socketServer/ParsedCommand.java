@@ -10,7 +10,7 @@ public class ParsedCommand {
     String commandName;
     Map<String, String> commandParameters = new HashMap<>();
 
-    public void InputParser(String inputString) {
+    public Map<String, String> InputParser(String inputString) {
         inputString = inputString.trim();
         this.commandName = inputString.split("\\s+")[0];
         switch (commandName) {
@@ -25,8 +25,7 @@ public class ParsedCommand {
                 String passwordString = matcher.group();
                 commandParameters.put("password", passwordString);
                 break;
-            default:
-                break;
         }
+        return commandParameters;
     }
 }
