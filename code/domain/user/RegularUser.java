@@ -8,15 +8,19 @@ public class RegularUser extends User {
     private ArrayList<RegularUser> regularUsers = new ArrayList<>();
 
     public RegularUser(String name, String lastName, String id,
-            String postId, String adress, BigDecimal balance) {
-        super(name, lastName, id, postId, adress);
+            String pass, String postId, String adress, BigDecimal balance) {
+        super(name, lastName, id, pass, postId, adress);
         this.balance = balance;
         regularUsers.add(this);
     }
 
     // -----setters
     public void setBalance(BigDecimal balance) {
-        this.balance = balance;
+        if (balance.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Balance can not be negative.");
+        } else {
+            this.balance = balance;
+        }
     }
 
     // ---------getters

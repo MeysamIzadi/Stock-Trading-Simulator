@@ -1,23 +1,25 @@
 package domain.user;
 
 import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 abstract class User {
     protected String name;
     protected String lastName;
     protected String id;
     protected String postId;
-    protected String adress;
+    protected String address;
+    protected String pass;
 
     public User(String name, String lastName, String id,
-            String postId, String adress) {
+            String pass, String postId, String address) {
         // this three following methods validate inputs
         setName(name);
         setLastName(lastName);
         setId(id);
-        // simple input
-        this.postId = postId.trim();
-        this.adress = adress.trim();
+        setPostId(postId);
+        setAddress(address);
+        setPass(pass);
     }
 
     // ---------setters
@@ -43,12 +45,24 @@ abstract class User {
         this.id = id.trim();
     }
 
+    public void setPass(String pass) {
+        Pattern pattern = Pattern.compile(
+                "(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}");
+        Matcher matcher = pattern.matcher(pass);
+        if (matcher.matches()) {
+            this.pass = pass;
+        } else {
+            throw new IllegalArgumentException(
+                    "The password should be at least 8 charcters and contains at least one letter, one digit and one special character.");
+        }
+    }
+
     public void setPostId(String postId) {
         this.postId = postId.trim();
     }
 
-    public void setAdress(String adress) {
-        this.adress = adress.trim();
+    public void setAddress(String address) {
+        this.address = address.trim();
     }
 
     // ------getters-------
@@ -68,8 +82,8 @@ abstract class User {
         return postId;
     }
 
-    public String getAdress() {
-        return adress;
+    public String getAddress() {
+        return address;
     }
 
 }

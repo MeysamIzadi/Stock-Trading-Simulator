@@ -5,14 +5,17 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.util.HashMap;
+import java.util.Scanner;
 
-public class RegularUserCLI {
-    String command;
-    Map<String, String> commandParameters = new HashMap<>();
+public class RegularUserCLI extends Thread {
 
-    public Map<String, String> inputParser(String inputString) {
+    public static Map<String, String> inputParser(String inputString) {
+        // two important variables that we need later
+        String command;
+        Map<String, String> commandParameters = new HashMap<>();
+        // ------------------------
         inputString = inputString.trim();
-        this.command = inputString.split("\\s+")[0];
+        command = inputString.split("\\s+")[0];
         Pattern pattern;
         Matcher matcher;
         commandParameters.put("command", command);
@@ -22,12 +25,12 @@ public class RegularUserCLI {
                 matcher = pattern.matcher(inputString);
                 matcher.find();
                 commandParameters.put("username", matcher.group());
-                pattern = Pattern.compile("-pass (?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}");
-                // new passwoird should be minimum eight characters, at least one letter and one
-                // number:
+                pattern = Pattern.compile("-pass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
+                // new password should be minimum eight characters, at least one letter and one
+                // digit and one special character
                 matcher = pattern.matcher(inputString);
                 matcher.find();
-                String passwordString = matcher.group();
+                String passwordString = matcher.group(1);
                 commandParameters.put("password", passwordString);
                 break;
             case "logout":
@@ -98,5 +101,31 @@ public class RegularUserCLI {
                 break;
         }
         return commandParameters;
+    }
+
+    // -------------------Thread--------------------
+    public void run() {
+        String inputString;
+        Map<String, String> parsedInput;
+        Scanner scanner = new Scanner(System.in);
+        // login -username 1234567890 -pass P@ssw0rd
+        int counter = 0;
+        while (counter < 5) {
+            System.out.println(
+                    "Enter login command to login \n the formmt is: \nlogin -username <username> -pass <pass>");
+            inputString = scanner.nextLine();
+            parsedInput = inputParser(inputString);
+            if (parsedInput.get("command").equals("login")) {
+
+            }
+
+        }
+        while (true) {
+            System.out.print("Enter command: ");
+            inputString = scanner.nextLine();
+            parsedInput = inputParser(inputString);
+            // Here you can handle the parsed input as needed
+            System.out.println("Parsed Command: " + parsedInput);
+        }
     }
 }
