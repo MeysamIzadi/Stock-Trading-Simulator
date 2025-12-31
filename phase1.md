@@ -341,7 +341,7 @@ flowchart TD
 - `changeUserLastName  -userId <id> userNewLastName <LastName>`
 	- `IllegalArgumentException` : if new last name has incorrect format 
 - `ban -userId <id>`
-	- out: user not fount
+	- out: user not found
 - `unban -userId <id>`
 	- out: user not found
 
@@ -353,5 +353,16 @@ flowchart TD
      -note: we must set admins id and pass in a log and validate it from there.
 - `logout`
 	- out: got to login page
-- `addAdminUser -name <name> -id <id> -postId <postId> -address "<address>"`
+- `addBrokerUser -name <name> -id <id> -postId <postId> -address "<address>"`
 	- `IllegalArgumentException` : if name or lastName or postId or adress has incorrect format!
+- `removeBrokerUser -id <id>`
+  - out: user not found
+- `close market`
+  - out: Market is closed
+- `open market`
+  - out: Market is open now
+- `getMarketlog`
+  - out: Here is the Market log.
+- `setschedule  -Date <date>  -Time  <time>`
+   - out1: Scheduled successfully!
+   - `IllegalArgumentException` : if the Date or Time has incorrect format!
