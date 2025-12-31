@@ -86,4 +86,8 @@ abstract class User {
         return address;
     }
 
+    public String getPass() {
+        return pass;
+    }
+
 }

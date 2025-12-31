@@ -5,8 +5,9 @@ import java.util.ArrayList;
 
 public class RegularUser extends User {
     private BigDecimal balance;
-    private ArrayList<RegularUser> regularUsers = new ArrayList<>();
+    private static ArrayList<RegularUser> regularUsers = new ArrayList<>();
 
+    // -------constructor
     public RegularUser(String name, String lastName, String id,
             String pass, String postId, String adress, BigDecimal balance) {
         super(name, lastName, id, pass, postId, adress);
@@ -26,6 +27,10 @@ public class RegularUser extends User {
     // ---------getters
     public BigDecimal getBalance() {
         return balance;
+    }
+
+    public static ArrayList<RegularUser> getRegularUsersList() {
+        return regularUsers;
     }
 
     // -------other methods

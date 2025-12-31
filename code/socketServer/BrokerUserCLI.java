@@ -3,6 +3,9 @@ package socketServer;
 // ----------imports
 import java.util.Map;
 import java.util.regex.Pattern;
+
+import domain.user.RegularUser;
+
 import java.util.regex.Matcher;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -108,6 +111,7 @@ public class BrokerUserCLI extends Thread {
         String inputString;
         Map<String, String> parsedInput;
         Scanner scanner = new Scanner(System.in);
+        boolean state = false;
         // login -username 1234567890 -pass P@ssw0rd
         int counter = 0;
         while (counter < 5) {
@@ -116,11 +120,16 @@ public class BrokerUserCLI extends Thread {
             inputString = scanner.nextLine();
             parsedInput = inputParser(inputString);
             if (parsedInput.get("command").equals("login")) {
-
+                for (RegularUser ru : RegularUser.getRegularUsersList()) {
+                    if (ru.getId().equals(parsedInput.get("username"))
+                            && ru.getPass().equals(parsedInput.get("pass"))) {
+                        state = true;
+                    }
+                }
             }
 
         }
-        while (true) {
+        while (state) {
             System.out.print("Enter command: ");
             inputString = scanner.nextLine();
             parsedInput = inputParser(inputString);
