@@ -6,6 +6,7 @@ import java.util.ArrayList;
 public class RegularUser extends User {
     private BigDecimal balance;
     private static ArrayList<RegularUser> regularUsers = new ArrayList<>();
+    private boolean isBanned = false;
 
     // -------constructor
     public RegularUser(String name, String lastName, String id,
@@ -31,6 +32,10 @@ public class RegularUser extends User {
 
     public static ArrayList<RegularUser> getRegularUsersList() {
         return regularUsers;
+    }
+
+    public boolean isBanned() {
+        return isBanned;
     }
 
     // -------other methods
@@ -71,4 +76,9 @@ public class RegularUser extends User {
     public void creatBuyOrder(BigDecimal price, int quantity, String itemName) {
         // TODO
     }
+
+    public void setBanned(boolean banned) {
+        this.isBanned = banned;
+    }
+
 }

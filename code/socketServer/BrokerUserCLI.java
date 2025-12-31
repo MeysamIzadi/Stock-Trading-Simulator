@@ -41,6 +41,7 @@ public class BrokerUserCLI extends Thread {
             case "logout":
                 // no parameters
                 break;
+
             case "addRegualrUser":
                 // detect name
                 pattern = Pattern.compile("-name (\"[\\w\\s]+\")");
@@ -74,6 +75,7 @@ public class BrokerUserCLI extends Thread {
                 matcher.find();
                 commandParameters.put("postId", matcher.group(1));
                 break;
+
             case "changePass":
                 pattern = Pattern.compile(
                         "-currentPass (\\S+) -newPass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
@@ -85,6 +87,7 @@ public class BrokerUserCLI extends Thread {
                 commandParameters.put("currentPass", matcher.group(1));
                 commandParameters.put("newPass", matcher.group(2));
                 break;
+
             case "changeUserName":
                 pattern = Pattern.compile("-id (\\d{10}) -userNewName ([\\w\\s]+)");
                 matcher = pattern.matcher(inputString);
@@ -92,18 +95,21 @@ public class BrokerUserCLI extends Thread {
                 commandParameters.put("id", matcher.group(1));
                 commandParameters.put("userNewName", matcher.group(2));
                 break;
+
             case "ban":
                 pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
                 matcher.find();
                 commandParameters.put("id", matcher.group(1));
                 break;
+
             case "unban":
                 pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
                 matcher.find();
                 commandParameters.put("id", matcher.group(1));
                 break;
+
         }
         return commandParameters;
     }
@@ -114,17 +120,18 @@ public class BrokerUserCLI extends Thread {
         Map<String, String> parsedInput;
         Scanner scanner = new Scanner(System.in);
         boolean state = false;
-        BrokerUser agentBroker;
+        BrokerUser agentBroker = null;
         // login -username 1234567890 -pass P@ssw0rd
         int counter = 0;
 
         // Login logic
-        outer:
-        while (counter < 5) {
+        outer: while (counter < 5) {
             System.out.println(
                     "Enter login command to login \n the formmt is: \nlogin -username <username> -pass <pass>");
             inputString = scanner.nextLine();
+
             parsedInput = inputParser(inputString);
+
             if (parsedInput.get("command").equals("login")) {
                 for (BrokerUser bu : BrokerUser.getBrokerUsers()) {
                     if (bu.getId().equals(parsedInput.get("username"))
@@ -134,14 +141,19 @@ public class BrokerUserCLI extends Thread {
                         break outer;
                     }
                 }
+            } else {
+                System.out.println("you should login first.");
             }
+
+            if (counter == 4) {
+                System.out.println("Too many incorrect attempts. Exiting..."); // TODO
+            }
+            counter++;
 
         }
 
-
         // listening to User
-        outer:
-        while (state) {
+        outer: while (state) {
             System.out.print("Enter command: ");
             inputString = scanner.nextLine();
             parsedInput = inputParser(inputString);
@@ -149,17 +161,34 @@ public class BrokerUserCLI extends Thread {
                 case "logout":
                     break outer;
                 case "addRegularUser":
-                    agentBroker.addRegulaUser(parsedInput.get("name"), inputString, inputString, inputString, inputString, inputString, null)
+                    agentBroker.addRegulaUser(parsedInput.get("name"), parsedInput.get("lastName"),
+                            parsedInput.get("id"), parsedInput.get("pass"), parsedInput.get("postId"),
+                            parsedInput.get("adress"), null);
                     break;
                 case "changePass":
+                    agentBroker.changePass(parsedInput.get("currentPass"), parsedInput.get("newPass"));
                     break;
                 case "changeUserName":
+                    agentBroker.changeUserName(parsedInput.get("id"), parsedInput.get("userNewName"));
                     break;
                 case "changeUserLastName":
+                    agentBroker.changeUserLastName(parsedInput.get("id"), parsedInput.get("newLastName"));
                     break;
                 case "ban":
+                    for (RegularUser ru : RegularUser.getRegularUsersList()) {
+                        if (ru.getId().equals(parsedInput.get("id"))) {
+                            ru.setBanned(true);
+                            break;
+                        }
+                    }
                     break;
                 case "unban":
+                    for (RegularUser ru : RegularUser.getRegularUsersList()) {
+                        if (ru.getId().equals(parsedInput.get("id"))) {
+                            ru.setBanned(false);
+                            break;
+                        }
+                    }
                     break;
                 default:
                     break;

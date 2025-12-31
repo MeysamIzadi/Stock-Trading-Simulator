@@ -86,4 +86,45 @@ public class BrokerUser extends User {
         return createdRegularUser;
     }
 
+    // change password method
+    public void changePass(String currentPass, String newPass) throws IllegalArgumentException {
+        if (!this.getPass().equals(currentPass)) {
+            throw new IllegalArgumentException("Current password is incorrect!");
+        }
+        // new password should be minimum eight characters, at least one letter and one
+        // digit and one special character
+        if (!Pattern.matches("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}$", newPass)) {
+            throw new IllegalArgumentException(
+                    "New password format is not correct!\nIt should be minimum eight characters, at least one letter and one digit and one special character.");
+        }
+        this.setPass(newPass);
+    }
+
+    // change username method
+    public void changeUserName(String id, String userNewName) throws IllegalArgumentException {
+        userNewName = userNewName.trim();
+        if (!Pattern.matches("^[A-Z][a-z]+$", userNewName)) {
+            throw new IllegalArgumentException(
+                    "Name format is not correct!\nNote that the first letter of name sholud be capital.");
+        }
+        if (!this.getId().equals(id)) {
+            throw new IllegalArgumentException("National ID is incorrect!");
+        }
+        this.setName(userNewName);
+    }
+
+    // change userLastName method
+    public void changeUserLastName(String id, String newLastName) throws IllegalArgumentException {
+        newLastName = newLastName.trim();
+        if (!Pattern.matches("^[A-Z][a-z]+$", newLastName)) {
+            throw new IllegalArgumentException(
+                    "LastName format is not correct!\nNote that the first letter of last name should be capital.");
+        }
+        if (!this.getId().equals(id)) {
+            throw new IllegalArgumentException("National ID is incorrect!");
+        }
+        this.setLastName(newLastName);
+    }
+    //
+
 }

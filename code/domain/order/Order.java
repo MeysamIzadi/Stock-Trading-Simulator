@@ -26,9 +26,9 @@ public class Order {
             OrderType type,
             RegularUser owner,
             BigDecimal price,
-            BigDecimal volume
-    ) {
+            BigDecimal volume) {
         if (orderId == null || orderId.isBlank())
+            // here you should check for non-reapeating IDs //TODO
             throw new IllegalArgumentException("orderId is invalid");
 
         if (price == null || price.signum() <= 0)
@@ -118,8 +118,10 @@ public class Order {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Order order)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Order order))
+            return false;
         return orderId.equals(order.orderId);
     }
 
