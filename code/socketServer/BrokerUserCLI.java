@@ -7,7 +7,7 @@ import java.util.regex.Matcher;
 import java.util.HashMap;
 import java.util.Scanner;
 
-public class RegularUserCLI extends Thread {
+public class BrokerUserCLI extends Thread {
 
     public static Map<String, String> inputParser(String inputString) {
         // two important variables that we need later

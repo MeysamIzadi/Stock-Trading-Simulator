@@ -11,8 +11,8 @@ public class BrokerUser extends User {
 
     // -------constructors
     public BrokerUser(String name, String lastName, String id,
-            String postId, String adress) {
-        super(name, lastName, id, postId, adress);
+            String pass, String postId, String adress) {
+        super(name, lastName, id, pass, postId, adress);
     }
 
     // getter for broker log
@@ -21,7 +21,7 @@ public class BrokerUser extends User {
     }
 
     // ---------add a regualar user by a Broker user
-    public RegularUser addRegularUser(String name, String lastName, String id) {
+    public RegularUser addRegularUser(String name, String lastName, String id, String pass) {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
@@ -40,10 +40,11 @@ public class BrokerUser extends User {
         if (!Pattern.matches("^\\d{10}$", id) || id == null) {
             throw new IllegalArgumentException("National ID should be 10 digits number!");
         }
-        return new RegularUser(name, lastName, id, null, null, null);
+        return new RegularUser(name, lastName, id, pass, null, null, null);
     }
+    // ---------add a regualar user by a Broker user with complete profile
 
-    public RegularUser addRegulaUser(String name, String lastName, String id,
+    public RegularUser addRegulaUser(String name, String lastName, String id, String pass,
             String postId, String adress, BigDecimal balance) throws IllegalArgumentException {
         name = name.trim();
         lastName = lastName.trim();
@@ -69,7 +70,7 @@ public class BrokerUser extends User {
             throw new IllegalArgumentException("Post ID should be numbers!");
         }
 
-        RegularUser createdRegularUser = new RegularUser(name, lastName, id, postId, adress, balance);
+        RegularUser createdRegularUser = new RegularUser(name, lastName, id, pass, postId, adress, balance);
         Instant now = Instant.now();
         // the following line for add to BrokerLog
         HashMap<RegularUser, String> logDetails = new HashMap<>();

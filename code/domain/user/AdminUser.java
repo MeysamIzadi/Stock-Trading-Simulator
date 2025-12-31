@@ -3,8 +3,8 @@ package domain.user;
 public class AdminUser extends User {
 
     public AdminUser(String name, String lastName, String id,
-            String postId, String adress) {
-        super(name, lastName, id, postId, adress);
+            String pass, String postId, String adress) {
+        super(name, lastName, id, pass, postId, adress);
     }
 
     public void closeMarket() {
