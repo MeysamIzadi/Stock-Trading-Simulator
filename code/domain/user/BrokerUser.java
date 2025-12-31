@@ -4,20 +4,26 @@ import java.util.HashMap;
 import java.util.regex.*;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
 
 public class BrokerUser extends User {
-
+    private static ArrayList<BrokerUser> brokerUsers = new ArrayList<>();
     private HashMap<Instant, HashMap<RegularUser, String>> brokerLog = new HashMap<>();
 
     // -------constructors
     public BrokerUser(String name, String lastName, String id,
             String pass, String postId, String adress) {
         super(name, lastName, id, pass, postId, adress);
+        brokerUsers.add(this);
     }
 
-    // getter for broker log
+    // getters for broker log and brokerUsers
     public HashMap<Instant, HashMap<RegularUser, String>> getBrokerLog() {
         return brokerLog;
+    }
+
+    public static ArrayList<BrokerUser> getBrokerUsers() {
+        return brokerUsers;
     }
 
     // ---------add a regualar user by a Broker user
