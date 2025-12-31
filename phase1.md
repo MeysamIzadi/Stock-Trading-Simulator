@@ -366,3 +366,10 @@ flowchart TD
 - `setschedule  -Date <date>  -Time  <time>`
    - out1: Scheduled successfully!
    - `IllegalArgumentException` : if the Date or Time has incorrect format!
+- `addStock -Name <name> -Symbol <symbol> -CurrentPrice  <price>  -AvailableQuantity <amount>`
+   - out1: Stock added successfully!
+   - `IllegalArgumentException` : if the CurrentPrice or AvailableQuantity has incorrect format!
+   - `IllegalArgumentException` : if the Stock already is in the Market!
+- `removeStock -Name <name> -Symbol <symbol>`
+   - out1: Stock removed successfully!
+   - `IllegalArgumentException` : if the Name or Symbol was incorrect!
