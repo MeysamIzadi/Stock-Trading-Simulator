@@ -373,3 +373,42 @@ flowchart TD
 - `removeStock -Name <name> -Symbol <symbol>`
    - out1: Stock removed successfully!
    - `IllegalArgumentException` : if the Name or Symbol was incorrect!
+
+
+### RegularUser commands
+- `login -username <id> -pass <pass>`
+	- out1: `Successful login.`
+ 	- out2: `Password or id incorrect.`
+	- out3: `Too many failed attempts. Try again later.`
+- `logout`
+	- out: `Logged out successfully. Returning to login page.`
+- `viewStocks`
+ 	- out: display all stocks in market: `Symbol: <symbol>    Price: <currentPrice>    Available Quantity: <availableQuantity>`
+- `marketStatus`
+  	- out1: `OPEN` : if Market.isMarketOpen() == true
+  	- out2: `CLOSE`
+- `buy -symbol <symbol> -price <price> -qty <quantity>`
+	- out1: `Buy order placed successfully`
+ 	- out2: `Market is closed.`
+  	- out3: `Insufficient balance.`
+  	- `IllegalArgumentException` : if symbol not found or price/quantity format is invalid
+- `sell -symbol <symbol> -price <price> -qty <quantity>`
+	- out1: `Sell order placed successfully`
+ 	- out2: `Market is closed.`
+  	- out3: `Not enough shares to sell.`
+  	- `IllegalArgumentException` : if symbol not found or price/quantity format is invalid
+- `portfolio`
+	- out: display user's portfolio:
+   	`SYMBOL    AVG PRICE    QTY    LAST PRICE    P/L`
+    `<symbol>    <avgPrice>    <quantity>    <currentPrice>    <p/l>`
+- `export -format <csv|json>`
+	- out: `Portfolio exported successfully`
+ 	- `IllegalArgumentException` : if format is not csv or json
+- `changePass -currentPass <pass> -newPass <pass>`
+	- out1: `Password changed successfully.`
+    - out2: `Current password is incorrect.`
+    - `IllegalArgumentException` : if new password format is invalid
+- `changeUserName -id <id> -userNewName <new name>`
+    - out1: `Username updated successfully.`
+    - out2: `User not found.`
+    - `IllegalArgumentException` : if new name format is invalid
