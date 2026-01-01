@@ -347,33 +347,44 @@ flowchart TD
 
 
 ### AdminUser commands
-- `login -username <id> -pass <pass>`
-     - out1: `Welcome Mr/Ms/Mrs xxxxx .`
-     - out2: `Password or id incorrect.`
-     -note: we must set admins id and pass in a log and validate it from there.
-- `logout`
-	- out: got to login page
-- `addBrokerUser -name <name> -id <id> -postId <postId> -address "<address>"`
-	- `IllegalArgumentException` : if name or lastName or postId or adress has incorrect format!
-- `removeBrokerUser -id <id>`
-  - out: user not found
-- `close market`
-  - out: Market is closed
-- `open market`
-  - out: Market is open now
-- `getMarketlog`
-  - out: Here is the Market log.
-- `setschedule  -Date <date>  -Time  <time>`
-   - out1: Scheduled successfully!
-   - `IllegalArgumentException` : if the Date or Time has incorrect format!
-- `addStock -Name <name> -Symbol <symbol> -CurrentPrice  <price>  -AvailableQuantity <amount>`
-   - out1: Stock added successfully!
-   - `IllegalArgumentException` : if the CurrentPrice or AvailableQuantity has incorrect format!
-   - `IllegalArgumentException` : if the Stock already is in the Market!
-- `removeStock -Name <name> -Symbol <symbol>`
-   - out1: Stock removed successfully!
-   - `IllegalArgumentException` : if the Name or Symbol was incorrect!
 
+- `login -username <id> -pass <pass>`
+  - out1: `Successful login.`
+  - out2: `Password or id incorrect.`
+  - out3: `Too many failed attempts. Try again later.`
+
+- `logout`
+  - out: `Logged out successfully. Returning to login page.`
+
+- `openmarket`
+  - out1: `Market is now OPEN.`
+  - out2: `Market is already open.`
+
+- `closemarket`
+  - out1: `Market is now CLOSED.`
+  - out2: `Market is already closed.`
+
+- `addstock -symbol <symbol> -name "<stock name>" -price <price> -qty <quantity>`
+  - out1: `Stock added successfully: <symbol>`
+  - out2: `Stock with symbol <symbol> already exists.`
+  - `IllegalArgumentException`: if symbol/name is missing, price ≤ 0, quantity < 0, or format is invalid
+
+- `removestock -symbol <symbol>`
+  - out1: `Stock removed successfully: <symbol>`
+  - out2: `Stock not found: <symbol>`
+  - `IllegalArgumentException`: if symbol is missing or invalid
+
+- `viewmarketlog`
+  - out: `Market log generated: market_log_<current_date>.txt`
+  - (Displays path to generated log file; actual content viewing can be extended later)
+
+- `changepass -currentpass <current> -newpass <new>`
+  - out1: `Password changed successfully.`
+  - out2: `Current password is incorrect.`
+  - `IllegalArgumentException`: if new password does not meet complexity requirements (min 8 characters, at least one letter, one digit, one special character)
+
+- `help`
+  - out: Displays complete list of available commands with usage examples
 
 ### RegularUser commands
 - `login -username <id> -pass <pass>`
