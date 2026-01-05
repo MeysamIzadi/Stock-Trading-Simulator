@@ -1,6 +1,7 @@
 package domain.user;
 
 import java.util.HashMap;
+import java.util.Scanner;
 import java.util.regex.*;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -124,6 +125,17 @@ public class BrokerUser extends User {
             throw new IllegalArgumentException("National ID is incorrect!");
         }
         this.setLastName(newLastName);
+    }
+
+    public static void main(String args[]) {
+        BrokerUser brokerUser = new BrokerUser("Meysam", "Izadi", "0025549871", "@IamMeysamIzadi1", "1171954563",
+                "Tehran");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println(getBrokerUsers());
+        for (BrokerUser bu : getBrokerUsers()) {
+            System.out.println(bu.name + " " + bu.lastName);
+        }
+        String str = scanner.nextLine();
     }
     //
 

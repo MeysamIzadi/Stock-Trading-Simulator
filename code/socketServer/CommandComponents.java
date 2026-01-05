@@ -1,0 +1,7 @@
+package socketServer;
+
+public enum CommandComponents {
+    COMMAND_TYPE, NAME, LASTNAME, USERNAME, PASS, ID, POST_ID, ADDRESS, BALANCE, NEW_PASS, NEW_USERNAME, NEW_LASTNAME,
+    UNKNOWN;
+
+}
