@@ -10,6 +10,12 @@ public class Packet<T> implements Serializable {
     private long timestamp;
     private String sender; // برای راحتی کار، فرستنده را اینجا هم نگه می‌داریم
 
+    /**
+     * @param sender
+     *               if you in loign packet the sender is the user name that client
+     *               write in cli!
+     * 
+     */
     public Packet(PacketType type, T payload, String sender) {
         this.type = type;
         this.payload = payload;

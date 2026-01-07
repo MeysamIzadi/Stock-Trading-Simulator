@@ -106,7 +106,9 @@ public class BrokerUserClient extends Thread {
                 commandParameters.put(CommandComponents.ID, matcher.group(1));
                 commandParameters.put(CommandComponents.NEW_USERNAME, matcher.group(2));
                 break;
-
+            case "changeName":
+                // TODO
+                break;
             case "ban":
                 pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
@@ -174,7 +176,29 @@ public class BrokerUserClient extends Thread {
             case "addRegualrUser":
                 p = new Packet<>(PacketType.ADD_REGULAR_USER_REQ, parsedCMP, agent.getId());
 
+            case "changePass":
+                p = new Packet<>(PacketType.CHANGE_PASS, parsedCMP, agent.getId());
+                sendPacket(p);
+                break;
+
+            case "changeUserName":
+                p = new Packet<>(PacketType.CHANGE_USERNAME, parsedCMP, agent.getId());
+                sendPacket(p);
+                break;
+            case "cahngeName":
+                p = new Packet<>(PacketType.CHANGE_NAME, parsedCMP, agent.getId());
+                sendPacket(p);
+                break;
+            case "ban":
+                p = new Packet<>(PacketType.BAN, parsedCMP, agent.getId());
+                sendPacket(p);
+                break;
+            case "unban":
+                p = new Packet<>(PacketType.UNBAN, parsedCMP, agent.getId());
+                sendPacket(p);
+                break;
             default:
+                System.out.println("something is wrong in your command! pleas try again.");
                 break;
         }
     }
@@ -203,8 +227,30 @@ public class BrokerUserClient extends Thread {
             case PacketType.ADD_REGULAR_USER_RES:
                 packet = (Packet<String>) packet;
                 System.out.println(packet.getPayload()); // The server say it added or not!
+                // for example in message syas that :succesfully User added!
+                // The Server should change whats need in files (for example CSV files) #TODO
+                //
+                break;
+            case PacketType.CHANGE_PASS_RES:
+                packet = (Packet<String>) packet;
+                System.out.println(packet.getPayload());
+                // the server respons that password changed succesfully or not! #TODO
+                break;
+            case PacketType.CHANGE_USERNAME_RES:
+                packet = (Packet<String>) packet;
+                System.out.println(packet.getPayload());
+                break;
 
+            case PacketType.BAN_RES:
+                packet = (Packet<String>) packet;
+                System.out.println(packet.getPayload());
+                break;
+            case PacketType.UNBAN_RES:
+                packet = (Packet<String>) packet;
+                System.out.println(packet.getSender());
+                break;
             default:
+
                 break;
         }
     }
