@@ -25,7 +25,7 @@ public class BrokerUserClient extends Thread {
     ObjectInputStream in;
     BrokerUser agent;
 
-    public static Map<CommandComponents, String> inputParser(String inputString) {
+    public static Map<CommandComponents, String> inputParser(String inputString) throws IllegalStateException {
         // two important variables that we need later
         String command;
         Map<CommandComponents, String> commandParameters = new HashMap<>();
@@ -107,7 +107,11 @@ public class BrokerUserClient extends Thread {
                 commandParameters.put(CommandComponents.NEW_USERNAME, matcher.group(2));
                 break;
             case "changeName":
-                // TODO
+                pattern = Pattern.compile("-id (\\d{10}) -newName (\"[\\w\\s]+\")");
+                matcher = pattern.matcher(inputString);
+                matcher.find();
+                commandParameters.put(CommandComponents.ID, matcher.group(1));
+                commandParameters.put(CommandComponents.NEW_NAME, matcher.group(2));
                 break;
             case "ban":
                 pattern = Pattern.compile("-id (\\d{10})");
@@ -154,15 +158,22 @@ public class BrokerUserClient extends Thread {
     }
 
     private void listneToUserInput() {
-        Scanner scanner = new Scanner(System.in);
-        String cmd = scanner.nextLine();
-        Map<CommandComponents, String> parsedCMD = inputParser(cmd);
-        if (parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("unknown")) {
-            System.out.println("Unknwon command!");
-        } else if (!parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("login") && isLoggedIn == false) {
-            System.out.println("you should first login!");
-        } else {
-            commandHandler(parsedCMD);
+        try {
+            Scanner scanner = new Scanner(System.in);
+            String cmd = scanner.nextLine();
+            Map<CommandComponents, String> parsedCMD = inputParser(cmd);
+            if (parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("unknown")) {
+                System.out.println("Unknwon command!");
+            } else if (!parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("login")
+                    && isLoggedIn == false) {
+                System.out.println("you should first login!");
+            } else {
+                commandHandler(parsedCMD);
+            }
+        } catch (IllegalStateException e) {
+            System.out.println("your command format is invalid! please try again.");
+        } catch (Exception exception) {
+            System.out.println(exception);
         }
     }
 
