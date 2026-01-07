@@ -37,7 +37,6 @@ public class RegularUserClient extends Thread {
                 matcher = pattern.matcher(inputString);
                 if (matcher.find()) params.put(CommandComponents.PASS, matcher.group(1));
                 break;
-
             case "buy":
             case "sell":
                 pattern = Pattern.compile("-symbol (\\w+)");
@@ -52,10 +51,18 @@ public class RegularUserClient extends Thread {
                 matcher = pattern.matcher(inputString);
                 if (matcher.find()) params.put(CommandComponents.QUANTITY, matcher.group(1));
                 break;
-
             case "portfolio":
             case "marketStatus":
             case "logout":
+                break;
+
+            case "changePass":
+                pattern = Pattern.compile("-currentPass (\\S+) -newPass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    params.put(CommandComponents.PASS, matcher.group(1));
+                    params.put(CommandComponents.NEW_PASS, matcher.group(2));
+                }
                 break;
         }
         return params;
@@ -118,6 +125,10 @@ public class RegularUserClient extends Thread {
                 isLoggedIn = false;
                 System.out.println("Logged out.");
                 break;
+            case "changePass":
+                p = new Packet<>(PacketType.CHANGE_PASS, parsed, user.getId());
+                sendPacket(p);
+                break;
         }
     }
 
@@ -143,7 +154,6 @@ public class RegularUserClient extends Thread {
                     System.out.println("Login failed: username or password is incorrect");
                 }
                 break;
-
             case BUY_RES:
             case SELL_RES:
             case VIEW_PORTFOLIO_RES:
