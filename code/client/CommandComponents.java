@@ -1,4 +1,4 @@
-package socketServer;
+package client;
 
 public enum CommandComponents {
     COMMAND_TYPE, NAME, LASTNAME, USERNAME, PASS, ID, POST_ID, ADDRESS, BALANCE,

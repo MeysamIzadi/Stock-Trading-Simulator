@@ -1,4 +1,4 @@
-package socketServer;
+package client;
 
 import domain.market.Market;
 import domain.asset.Stock;

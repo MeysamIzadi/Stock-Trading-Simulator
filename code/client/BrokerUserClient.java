@@ -1,4 +1,4 @@
-package socketServer;
+package client;
 
 // ----------imports
 import java.util.Map;
@@ -7,14 +7,13 @@ import java.util.regex.Pattern;
 import common.Packet;
 import common.PacketType;
 import domain.user.BrokerUser;
-import domain.user.RegularUser;
+
 import java.util.regex.Matcher;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.HashMap;
 import java.util.Scanner;
-import java.util.concurrent.BrokenBarrierException;
 
 public class BrokerUserClient extends Thread {
 

@@ -1,4 +1,4 @@
-package socketServer;
+package client;
 
 import common.Packet;
 import common.PacketType;
