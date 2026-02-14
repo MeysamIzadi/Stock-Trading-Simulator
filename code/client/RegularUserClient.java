@@ -29,13 +29,26 @@ public class RegularUserClient extends Thread {
 
         switch (command) {
             case "login":
-                pattern = Pattern.compile("-username (\\d{10})");
+                pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
-                if (matcher.find()) params.put(CommandComponents.USERNAME, matcher.group(1));
+                if (matcher.find())
+                    params.put(CommandComponents.ID, matcher.group(1));
 
-                pattern = Pattern.compile("-pass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
+                pattern = Pattern.compile("-name (\\w+)");
                 matcher = pattern.matcher(inputString);
-                if (matcher.find()) params.put(CommandComponents.PASS, matcher.group(1));
+                if (matcher.find())
+                    params.put(CommandComponents.NAME, matcher.group(1));
+
+                pattern = Pattern.compile("-lastname (\\w+)");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find())
+                    params.put(CommandComponents.LASTNAME, matcher.group(1));
+
+                pattern = Pattern.compile("-pass (\\S+)");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find())
+                    params.put(CommandComponents.PASS, matcher.group(1));
+
                 break;
             case "buy":
             case "sell":
@@ -80,7 +93,6 @@ public class RegularUserClient extends Thread {
             while (true) {
                 if (!isLoggedIn) System.out.println("Please login: login -username <id> -pass <pass>");
                 else System.out.print(user.getId() + "> ");
-
                 String cmd = scanner.nextLine();
                 try {
                     Map<CommandComponents, String> parsed = inputParser(cmd);
@@ -97,7 +109,6 @@ public class RegularUserClient extends Thread {
     private void processLocalCommand(Map<CommandComponents, String> parsed) {
         String type = parsed.get(CommandComponents.COMMAND_TYPE);
         if (type == null) return;
-
         if (!isLoggedIn && !type.equals("login")) {
             System.out.println("You must login first!");
             return;
@@ -106,7 +117,7 @@ public class RegularUserClient extends Thread {
         Packet<Map<CommandComponents, String>> p;
         switch (type) {
             case "login":
-                p = new Packet<>(PacketType.LOGIN_REQ, parsed, parsed.get(CommandComponents.USERNAME));
+                p = new Packet<>(PacketType.LOGIN_REQ, parsed, parsed.get(CommandComponents.ID));
                 sendPacket(p);
                 break;
             case "buy":
@@ -129,6 +140,15 @@ public class RegularUserClient extends Thread {
                 p = new Packet<>(PacketType.CHANGE_PASS, parsed, user.getId());
                 sendPacket(p);
                 break;
+            case "market":
+                p = new Packet<>(PacketType.VIEW_MARKET_REQ, null, user.getId());
+                sendPacket(p);
+                break;
+            case "history":
+                p = new Packet<>(PacketType.HISTORY_REQ, null, user.getId());
+                sendPacket(p);
+                break;
+
         }
     }
 
