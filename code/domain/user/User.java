@@ -3,7 +3,7 @@ package domain.user;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 
-abstract class User {
+public abstract class User {
     protected String name;
     protected String lastName;
     protected String id;
