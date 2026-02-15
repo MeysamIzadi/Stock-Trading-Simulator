@@ -141,6 +141,10 @@ public class RegularUserClient extends Thread {
 
         System.out.println("=== Regular User Console ===");
 
+        // Show login help before first attempt
+        System.out.println("\nAvailable command for login:");
+        System.out.println("login -id <national-id> -pass <password>\n");
+
         while (!isLoggedIn && loginAttempts < 5) {
             System.out.println("Please login (attempt " + (loginAttempts + 1) + "/5)");
             System.out.print("Command: ");

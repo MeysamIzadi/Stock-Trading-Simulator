@@ -15,7 +15,8 @@ import java.util.regex.Pattern;
 
 public class BrokerUserClient extends Thread {
 
-    private boolean isLoggedIn = false;
+    // volatile ensures visibility across threads
+    private volatile boolean isLoggedIn = false;
     private Socket socket;
     private ObjectOutputStream out;
     private ObjectInputStream in;
@@ -43,7 +44,7 @@ public class BrokerUserClient extends Thread {
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.USERNAME, matcher.group(1));
                 } else {
-                    commandParameters.put(CommandComponents.ERROR, "Missing or invalid username");
+                    commandParameters.put(CommandComponents.ERROR, "Missing or invalid username (10 digits)");
                     return commandParameters;
                 }
 
@@ -52,7 +53,7 @@ public class BrokerUserClient extends Thread {
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.PASS, matcher.group(1));
                 } else {
-                    commandParameters.put(CommandComponents.ERROR, "Invalid password format");
+                    commandParameters.put(CommandComponents.ERROR, "Invalid password format (min 8 chars, at least one letter, one digit, one special character)");
                     return commandParameters;
                 }
                 break;
@@ -191,6 +192,10 @@ public class BrokerUserClient extends Thread {
 
         System.out.println("=== Broker User Console ===");
 
+        // Show login help before first attempt
+        System.out.println("\nAvailable command for login:");
+        System.out.println("login -username <national-id> -pass <password>\n");
+
         while (!isLoggedIn && loginAttempts < 5) {
             System.out.println("Please login (attempt " + (loginAttempts + 1) + "/5)");
             System.out.print("Command: ");
@@ -208,7 +213,7 @@ public class BrokerUserClient extends Thread {
 
                 sendPacket(loginPacket);
 
-                // Wait for login response
+                // Wait for login response (listener will set isLoggedIn)
                 try { Thread.sleep(500); } catch (InterruptedException ignored) {}
 
             } else {
@@ -222,14 +227,14 @@ public class BrokerUserClient extends Thread {
             return;
         }
 
-        System.out.println("\nWelcome, Broker " + agent.getName() + ". Type 'help' for available commands.\n");
+        System.out.println("\nWelcome, Broker " + agent.getName() + ". Type 'help' for a detailed guide.\n");
 
         while (isLoggedIn) {
             System.out.print("Broker> ");
             input = scanner.nextLine();
 
             if (input.trim().equalsIgnoreCase("help")) {
-                printHelp();
+                printDetailedHelp();
                 continue;
             }
 
@@ -365,16 +370,64 @@ public class BrokerUserClient extends Thread {
         }
     }
 
-    private void printHelp() {
-        System.out.println("\n--- Available Broker Commands ---");
-        System.out.println("login -username <id> -pass <password>");
-        System.out.println("addregularuser -name \"First\" -lastname \"Last\" -id 1234567890 [-balance 1000] [-postid 12345] [-address \"Address\"]");
-        System.out.println("changepass -currentpass old -newpass New@1234");
-        System.out.println("changeusername -id 1234567890 -newname \"NewName\"");
-        System.out.println("changeuserlastname -id 1234567890 -newlastname \"NewLast\"");
-        System.out.println("ban -id 1234567890");
-        System.out.println("unban -id 1234567890");
-        System.out.println("logout");
-        System.out.println("help\n");
+    /**
+     * Detailed help guide for Broker users.
+     */
+    private void printDetailedHelp() {
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("                   BROKER USER COMMAND GUIDE");
+        System.out.println("=".repeat(60));
+        System.out.println("As a broker, you can manage regular users and perform account maintenance.");
+        System.out.println("All commands must be entered exactly as shown (case‑insensitive).");
+        System.out.println("\n" + "-".repeat(60));
+        System.out.println("1. LOGIN (only before authentication)");
+        System.out.println("   Format:  login -username <national-id> -pass <password>");
+        System.out.println("   Purpose: Authenticate yourself to the system.");
+        System.out.println("   Example: login -username 1111111111 -pass Nn@123456");
+        System.out.println("   Note:    You must login before any other command.\n");
+
+        System.out.println("2. ADDREGULARUSER – Create a new regular user account");
+        System.out.println("   Format:  addregularuser -name \"<firstname>\" -lastname \"<lastname>\" -id <10-digit-id>");
+        System.out.println("             [-balance <amount>] [-postid <postal-code>] [-address \"<address>\"]");
+        System.out.println("   Purpose: Register a new regular user. All text in quotes.");
+        System.out.println("   Example: addregularuser -name \"Ali\" -lastname \"Rezaei\" -id 1234567890 -balance 5000 -postid 12345 -address \"Tehran, Iran\"\n");
+
+        System.out.println("3. CHANGEPASS – Change your own broker password");
+        System.out.println("   Format:  changepass -currentpass <old-password> -newpass <new-password>");
+        System.out.println("   Purpose: Update your login password.");
+        System.out.println("   Password rules: minimum 8 characters, at least one letter, one digit, one special character.");
+        System.out.println("   Example: changepass -currentpass Nn@123456 -newpass NewPass@789\n");
+
+        System.out.println("4. CHANGEUSERNAME – Change the first name of an existing regular user");
+        System.out.println("   Format:  changeusername -id <user-id> -newname \"<new-firstname>\"");
+        System.out.println("   Purpose: Update a regular user's first name.");
+        System.out.println("   Example: changeusername -id 1234567890 -newname \"Mohammad\"\n");
+
+        System.out.println("5. CHANGEUSERLASTNAME – Change the last name of an existing regular user");
+        System.out.println("   Format:  changeuserlastname -id <user-id> -newlastname \"<new-lastname>\"");
+        System.out.println("   Purpose: Update a regular user's last name.");
+        System.out.println("   Example: changeuserlastname -id 1234567890 -newlastname \"Karimi\"\n");
+
+        System.out.println("6. BAN – Ban a regular user (prevents them from trading)");
+        System.out.println("   Format:  ban -id <user-id>");
+        System.out.println("   Purpose: Temporarily disable a user's account.");
+        System.out.println("   Example: ban -id 1234567890\n");
+
+        System.out.println("7. UNBAN – Unban a previously banned regular user");
+        System.out.println("   Format:  unban -id <user-id>");
+        System.out.println("   Purpose: Restore trading rights to a user.");
+        System.out.println("   Example: unban -id 1234567890\n");
+
+        System.out.println("8. LOGOUT – End your broker session");
+        System.out.println("   Format:  logout");
+        System.out.println("   Purpose: Disconnect from the server and exit the command loop.\n");
+
+        System.out.println("9. HELP – Display this detailed guide");
+        System.out.println("   Format:  help\n");
+
+        System.out.println("=".repeat(60));
+        System.out.println("Note: Commands marked with optional parameters (inside [ ]) may be omitted.");
+        System.out.println("All IDs must be exactly 10 digits. Names must start with a capital letter.");
+        System.out.println("=".repeat(60) + "\n");
     }
 }

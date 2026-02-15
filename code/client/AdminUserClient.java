@@ -157,6 +157,10 @@ public class AdminUserClient extends Thread {
 
         System.out.println("=== Admin User Console ===");
 
+        // Show login help before first attempt
+        System.out.println("\nAvailable command for login:");
+        System.out.println("login -username <national-id> -pass <password>\n");
+
         while (!isLoggedIn && loginAttempts < 5) {
             System.out.println("Please login (attempt " + (loginAttempts + 1) + "/5)");
             System.out.print("Command: ");
@@ -165,11 +169,12 @@ public class AdminUserClient extends Thread {
             parsed = inputParser(input);
 
             if ("login".equals(parsed.get("command")) && !parsed.containsKey("error")) {
-                Map<String, String> loginParams = new HashMap<>();
-                loginParams.put("id", parsed.get("username"));
-                loginParams.put("pass", parsed.get("password"));
+                // Use CommandComponents enum for keys to match server expectations
+                Map<CommandComponents, String> loginParams = new HashMap<>();
+                loginParams.put(CommandComponents.USERNAME, parsed.get("username"));
+                loginParams.put(CommandComponents.PASS, parsed.get("password"));
 
-                Packet<Map<String, String>> loginPacket =
+                Packet<Map<CommandComponents, String>> loginPacket =
                         new Packet<>(PacketType.LOGIN_REQ, loginParams, parsed.get("username"));
 
                 sendPacket(loginPacket);
