@@ -28,7 +28,7 @@ public class BrokerUser extends User {
     }
 
     // ---------add a regualar user by a Broker user
-    public RegularUser addRegularUser(String name, String lastName, String id, String pass) {
+    public RegularUser addRegularUser(String name, String lastName, String id, String pass, String postId, String address, BigDecimal balance) {
         name = name.trim();
         lastName = lastName.trim();
         id = id.trim();
@@ -47,7 +47,7 @@ public class BrokerUser extends User {
         if (!Pattern.matches("^\\d{10}$", id) || id == null) {
             throw new IllegalArgumentException("National ID should be 10 digits number!");
         }
-        return new RegularUser(name, lastName, id, pass, null, null, null);
+        return new RegularUser(name, lastName, id, pass, postId, address, balance);
     }
     // ---------add a regualar user by a Broker user with complete profile
 

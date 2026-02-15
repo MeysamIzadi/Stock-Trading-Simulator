@@ -2,6 +2,7 @@ package domain.market;
 
 import domain.asset.Stock;
 import domain.order.Transaction;
+import server.DatabaseManager;
 
 import java.io.File;
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ public class Market {
     private final List<Stock> stocks;
     private final Map<String, OrderBook> orderBooks; // key: stock symbol
     private final List<Transaction> transactionLog;
+    private DatabaseManager db = DatabaseManager.getInstance();
 
     private Market() {
         this.isOpen = false;
@@ -22,6 +24,15 @@ public class Market {
         this.stocks = new ArrayList<>();
         this.orderBooks = new HashMap<>();
         this.transactionLog = new ArrayList<>();
+        loadStocksFromDB();
+    }
+
+    private void loadStocksFromDB() {
+        List<Stock> dbStocks = db.getAllStocks();
+        stocks.addAll(dbStocks);
+        for (Stock s : dbStocks) {
+            orderBooks.put(s.getSymbol(), new OrderBook(s.getSymbol()));
+        }
     }
 
     public static synchronized Market getInstance() {
@@ -87,12 +98,16 @@ public class Market {
         return Collections.unmodifiableList(transactionLog);
     }
 
-    // Internal method called by OrderBook to record completed trades
     void recordTransaction(Transaction transaction) {
         transactionLog.add(transaction);
+        db.addTransaction(transaction);
     }
 
     public List<Stock> getAllStocks() {
         return Collections.unmodifiableList(stocks);
+    }
+
+    public Stock getStockBySymbol(String symbol) {
+        return stocks.stream().filter(s -> s.getSymbol().equals(symbol)).findFirst().orElse(null);
     }
 }

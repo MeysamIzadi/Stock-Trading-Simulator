@@ -1,277 +1,380 @@
 package client;
 
-// ----------imports
-import java.util.Map;
-import java.util.regex.Pattern;
-
 import common.Packet;
 import common.PacketType;
 import domain.user.BrokerUser;
 
-import java.util.regex.Matcher;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class BrokerUserClient extends Thread {
 
-    // class variables
-    boolean isLoggedIn = false;
-    Socket socket;
-    ObjectOutputStream out;
-    ObjectInputStream in;
-    BrokerUser agent;
+    private boolean isLoggedIn = false;
+    private Socket socket;
+    private ObjectOutputStream out;
+    private ObjectInputStream in;
+    private BrokerUser agent;
 
-    public static Map<CommandComponents, String> inputParser(String inputString) throws IllegalStateException {
-        // two important variables that we need later
-        String command;
+    public static Map<CommandComponents, String> inputParser(String inputString) {
         Map<CommandComponents, String> commandParameters = new HashMap<>();
-        // login -username <username> -pass <pass>
-        // ------------------------
         inputString = inputString.trim();
-        command = inputString.split("\\s+")[0];
+
+        if (inputString.isEmpty()) {
+            commandParameters.put(CommandComponents.COMMAND_TYPE, "unknown");
+            return commandParameters;
+        }
+
+        String command = inputString.split("\\s+")[0].toLowerCase();
+        commandParameters.put(CommandComponents.COMMAND_TYPE, command);
+
         Pattern pattern;
         Matcher matcher;
-        commandParameters.put(CommandComponents.COMMAND_TYPE, command);
+
         switch (command) {
             case "login":
-                pattern = Pattern.compile("-username \\d{10}");
+                pattern = Pattern.compile("-username (\\d{10})");
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.USERNAME, matcher.group());
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.USERNAME, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Missing or invalid username");
+                    return commandParameters;
+                }
+
                 pattern = Pattern.compile("-pass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
-                // new password should be minimum eight characters, at least one letter and one
-                // digit and one special character
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                String passwordString = matcher.group(1);
-                commandParameters.put(CommandComponents.PASS, passwordString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.PASS, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Invalid password format");
+                    return commandParameters;
+                }
                 break;
+
             case "logout":
                 break;
 
-            case "addRegualrUser":
-                // detect name
-                pattern = Pattern.compile("-name (\"[\\w\\s]+\")");
+            case "addregularuser":
+                pattern = Pattern.compile("-name \"([^\"]+)\"");
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.NAME, matcher.group(1));
-                // detect lastName
-                pattern = Pattern.compile("-lsatName (\"[\\w\\s]+\")");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                String lastName = matcher.group(1);
-                commandParameters.put(CommandComponents.LASTNAME, lastName);
-                // detect id
-                pattern = Pattern.compile("-id (\\d{10})");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.ID, matcher.group(1));
-                // detect balance
-                pattern = Pattern.compile("-balance ([\\d\\w]+)");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                String balance = matcher.group(1);
-                // leter we should check that the balance should be a number
-                if (balance == "null") {
-                    balance = null;
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.NAME, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Missing name (use quotes)");
+                    return commandParameters;
                 }
-                commandParameters.put(CommandComponents.BALANCE, balance);
-                // detect postId
-                pattern = Pattern.compile("-postId (\\d+)");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.POST_ID, matcher.group(1));
-                break;
 
-            case "changePass":
-                pattern = Pattern.compile(
-                        "-currentPass (\\S+) -newPass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
-                // password can be everything except space
-                // new passwoird should be minimum eight characters, at least one letter and one
-                // number
+                pattern = Pattern.compile("-lastname \"([^\"]+)\"");
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.PASS, matcher.group(1));
-                commandParameters.put(CommandComponents.NEW_PASS, matcher.group(2));
-                break;
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.LASTNAME, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Missing lastname (use quotes)");
+                    return commandParameters;
+                }
 
-            case "changeUserName":
-                pattern = Pattern.compile("-id (\\d{10}) -userNewName ([\\w\\s]+)");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.ID, matcher.group(1));
-                commandParameters.put(CommandComponents.NEW_USERNAME, matcher.group(2));
-                break;
-            case "changeName":
-                pattern = Pattern.compile("-id (\\d{10}) -newName (\"[\\w\\s]+\")");
-                matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.ID, matcher.group(1));
-                commandParameters.put(CommandComponents.NEW_NAME, matcher.group(2));
-                break;
-            case "ban":
                 pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.ID, matcher.group(1));
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.ID, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Missing or invalid ID (10 digits)");
+                    return commandParameters;
+                }
+
+                pattern = Pattern.compile("-balance (\\d+(\\.\\d+)?)");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.BALANCE, matcher.group(1));
+                }
+
+                pattern = Pattern.compile("-postid (\\d+)");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.POST_ID, matcher.group(1));
+                }
+
+                pattern = Pattern.compile("-address \"([^\"]+)\"");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.ADDRESS, matcher.group(1));
+                }
                 break;
 
+            case "changepass":
+                pattern = Pattern.compile("-currentpass (\\S+) -newpass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.PASS, matcher.group(1));
+                    commandParameters.put(CommandComponents.NEW_PASS, matcher.group(2));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Invalid change password format");
+                }
+                break;
+
+            case "changeusername":
+                pattern = Pattern.compile("-id (\\d{10}) -newname \"([^\"]+)\"");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.ID, matcher.group(1));
+                    commandParameters.put(CommandComponents.NEW_NAME, matcher.group(2));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Invalid change username format");
+                }
+                break;
+
+            case "changeuserlastname":
+                pattern = Pattern.compile("-id (\\d{10}) -newlastname \"([^\"]+)\"");
+                matcher = pattern.matcher(inputString);
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.ID, matcher.group(1));
+                    commandParameters.put(CommandComponents.NEW_LASTNAME, matcher.group(2));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Invalid change lastname format");
+                }
+                break;
+
+            case "ban":
             case "unban":
                 pattern = Pattern.compile("-id (\\d{10})");
                 matcher = pattern.matcher(inputString);
-                matcher.find();
-                commandParameters.put(CommandComponents.ID, matcher.group(1));
-                break;
-            default:
-                commandParameters.remove(CommandComponents.COMMAND_TYPE);
-                commandParameters.put(CommandComponents.COMMAND_TYPE, "unknown");
+                if (matcher.find()) {
+                    commandParameters.put(CommandComponents.ID, matcher.group(1));
+                } else {
+                    commandParameters.put(CommandComponents.ERROR, "Missing user ID");
+                }
                 break;
 
+            case "help":
+                break;
+
+            default:
+                commandParameters.put(CommandComponents.COMMAND_TYPE, "unknown");
+                break;
         }
         return commandParameters;
     }
 
-    // -------------------Thread--------------------
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         new BrokerUserClient().start();
     }
 
-    public void start() {
+    @Override
+    public void run() {
         try {
             socket = new Socket("localhost", 1234);
-
             out = new ObjectOutputStream(socket.getOutputStream());
             in = new ObjectInputStream(socket.getInputStream());
 
-            // listen to server
+            // Start server listener thread
             new Thread(this::listenToServer).start();
 
-            // input form user
-            listneToUserInput();
+            // Handle user input in main thread
+            handleUserInput();
+
         } catch (Exception e) {
-            // TODO: handle exception
+            System.out.println("Cannot connect to server: " + e.getMessage());
         }
     }
 
-    private void listneToUserInput() {
-        try {
-            Scanner scanner = new Scanner(System.in);
-            String cmd = scanner.nextLine();
-            Map<CommandComponents, String> parsedCMD = inputParser(cmd);
-            if (parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("unknown")) {
-                System.out.println("Unknwon command!");
-            } else if (!parsedCMD.get(CommandComponents.COMMAND_TYPE).equalsIgnoreCase("login")
-                    && isLoggedIn == false) {
-                System.out.println("you should first login!");
+    private void handleUserInput() {
+        Scanner scanner = new Scanner(System.in);
+        String input;
+        Map<CommandComponents, String> parsed;
+        int loginAttempts = 0;
+
+        System.out.println("=== Broker User Console ===");
+
+        while (!isLoggedIn && loginAttempts < 5) {
+            System.out.println("Please login (attempt " + (loginAttempts + 1) + "/5)");
+            System.out.print("Command: ");
+            input = scanner.nextLine();
+
+            parsed = inputParser(input);
+
+            if ("login".equals(parsed.get(CommandComponents.COMMAND_TYPE)) && !parsed.containsKey(CommandComponents.ERROR)) {
+                Map<CommandComponents, String> loginParams = new HashMap<>();
+                loginParams.put(CommandComponents.USERNAME, parsed.get(CommandComponents.USERNAME));
+                loginParams.put(CommandComponents.PASS, parsed.get(CommandComponents.PASS));
+
+                Packet<Map<CommandComponents, String>> loginPacket =
+                        new Packet<>(PacketType.LOGIN_REQ, loginParams, parsed.get(CommandComponents.USERNAME));
+
+                sendPacket(loginPacket);
+
+                // Wait for login response
+                try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+
             } else {
-                commandHandler(parsedCMD);
+                System.out.println("Login failed: " + parsed.getOrDefault(CommandComponents.ERROR, "Invalid credentials"));
+                loginAttempts++;
             }
-        } catch (IllegalStateException e) {
-            System.out.println("your command format is invalid! please try again.");
-        } catch (Exception exception) {
-            System.out.println(exception);
         }
+
+        if (!isLoggedIn) {
+            System.out.println("Maximum login attempts reached. Exiting...");
+            return;
+        }
+
+        System.out.println("\nWelcome, Broker " + agent.getName() + ". Type 'help' for available commands.\n");
+
+        while (isLoggedIn) {
+            System.out.print("Broker> ");
+            input = scanner.nextLine();
+
+            if (input.trim().equalsIgnoreCase("help")) {
+                printHelp();
+                continue;
+            }
+
+            parsed = inputParser(input);
+
+            if (parsed.containsKey(CommandComponents.ERROR)) {
+                System.out.println("Error: " + parsed.get(CommandComponents.ERROR));
+                continue;
+            }
+
+            String cmd = parsed.get(CommandComponents.COMMAND_TYPE);
+            if ("unknown".equals(cmd)) {
+                System.out.println("Unknown command. Type 'help' for list.");
+                continue;
+            }
+
+            processCommand(parsed);
+        }
+
+        scanner.close();
     }
 
-    private void commandHandler(Map<CommandComponents, String> parsedCMP) {
-        Packet<Map<CommandComponents, String>> p;
-        switch (parsedCMP.get(CommandComponents.COMMAND_TYPE)) {
-            case "login":
-                p = new Packet<>(PacketType.LOGIN_REQ, parsedCMP, parsedCMP.get(CommandComponents.USERNAME));
-                sendPacket(p);
-                break;
-            case "addRegualrUser":
-                p = new Packet<>(PacketType.ADD_REGULAR_USER_REQ, parsedCMP, agent.getId());
+    private void processCommand(Map<CommandComponents, String> parsed) {
+        String cmd = parsed.get(CommandComponents.COMMAND_TYPE);
+        Packet<Map<CommandComponents, String>> packet = null;
 
-            case "changePass":
-                p = new Packet<>(PacketType.CHANGE_PASS, parsedCMP, agent.getId());
-                sendPacket(p);
+        switch (cmd) {
+            case "logout":
+                isLoggedIn = false;
+                System.out.println("Logged out successfully.");
+                return;
+
+            case "addregularuser":
+                packet = new Packet<>(PacketType.ADD_REGULAR_USER_REQ, parsed, agent.getId());
                 break;
 
-            case "changeUserName":
-                p = new Packet<>(PacketType.CHANGE_USERNAME, parsedCMP, agent.getId());
-                sendPacket(p);
+            case "changepass":
+                packet = new Packet<>(PacketType.CHANGE_PASS, parsed, agent.getId());
                 break;
-            case "cahngeName":
-                p = new Packet<>(PacketType.CHANGE_NAME, parsedCMP, agent.getId());
-                sendPacket(p);
+
+            case "changeusername":
+                packet = new Packet<>(PacketType.CHANGE_USERNAME, parsed, agent.getId());
                 break;
+
+            case "changeuserlastname":
+                packet = new Packet<>(PacketType.CHANGE_NAME, parsed, agent.getId());
+                break;
+
             case "ban":
-                p = new Packet<>(PacketType.BAN, parsedCMP, agent.getId());
-                sendPacket(p);
+                packet = new Packet<>(PacketType.BAN, parsed, agent.getId());
                 break;
+
             case "unban":
-                p = new Packet<>(PacketType.UNBAN, parsedCMP, agent.getId());
-                sendPacket(p);
+                packet = new Packet<>(PacketType.UNBAN, parsed, agent.getId());
                 break;
+
             default:
-                System.out.println("something is wrong in your command! pleas try again.");
-                break;
+                System.out.println("Command not implemented yet.");
+                return;
+        }
+
+        if (packet != null) {
+            sendPacket(packet);
         }
     }
 
     private void listenToServer() {
         try {
-            Packet<?> packet = (Packet<?>) in.readObject();
-
-            processServerPacket(packet);
+            while (true) {
+                Packet<?> packet = (Packet<?>) in.readObject();
+                processServerPacket(packet);
+            }
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("\nDisconnected from server.");
         }
     }
 
     private void processServerPacket(Packet<?> packet) {
         switch (packet.getType()) {
-            case PacketType.LOGIN_RES:
-                packet = (Packet<BrokerUser>) packet;
+            case LOGIN_RES:
                 if (packet.getPayload() != null) {
                     isLoggedIn = true;
                     agent = (BrokerUser) packet.getPayload();
+                    System.out.println("\n✓ Login successful! Welcome " + agent.getName());
                 } else {
-                    System.out.println("username or password in incorrect");
+                    System.out.println("\n✗ Login failed: username or password is incorrect");
                 }
                 break;
-            case PacketType.ADD_REGULAR_USER_RES:
-                packet = (Packet<String>) packet;
-                System.out.println(packet.getPayload()); // The server say it added or not!
-                // for example in message syas that :succesfully User added!
-                // The Server should change whats need in files (for example CSV files) #TODO
-                //
-                break;
-            case PacketType.CHANGE_PASS_RES:
-                packet = (Packet<String>) packet;
-                System.out.println(packet.getPayload());
-                // the server respons that password changed succesfully or not! #TODO
-                break;
-            case PacketType.CHANGE_USERNAME_RES:
-                packet = (Packet<String>) packet;
-                System.out.println(packet.getPayload());
+
+            case ADD_REGULAR_USER_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
                 break;
 
-            case PacketType.BAN_RES:
-                packet = (Packet<String>) packet;
-                System.out.println(packet.getPayload());
+            case CHANGE_PASS_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
                 break;
-            case PacketType.UNBAN_RES:
-                packet = (Packet<String>) packet;
-                System.out.println(packet.getSender());
+
+            case CHANGE_USERNAME_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
                 break;
+
+            case CHANGE_NAME_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
+                break;
+
+            case BAN_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
+                break;
+
+            case UNBAN_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
+                break;
+
+            case ERROR:
+                System.out.println("\n[Error] " + packet.getPayload());
+                break;
+
             default:
+                System.out.println("\n[Unknown] Packet received: " + packet.getType());
+        }
 
-                break;
+        if (isLoggedIn) {
+            System.out.print("Broker> ");
         }
     }
 
-    private void sendPacket(Packet<?> p) {
+    private void sendPacket(Packet<?> packet) {
         try {
-            out.writeObject(p);
+            out.writeObject(packet);
             out.flush();
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Failed to send packet: " + e.getMessage());
         }
     }
 
+    private void printHelp() {
+        System.out.println("\n--- Available Broker Commands ---");
+        System.out.println("login -username <id> -pass <password>");
+        System.out.println("addregularuser -name \"First\" -lastname \"Last\" -id 1234567890 [-balance 1000] [-postid 12345] [-address \"Address\"]");
+        System.out.println("changepass -currentpass old -newpass New@1234");
+        System.out.println("changeusername -id 1234567890 -newname \"NewName\"");
+        System.out.println("changeuserlastname -id 1234567890 -newlastname \"NewLast\"");
+        System.out.println("ban -id 1234567890");
+        System.out.println("unban -id 1234567890");
+        System.out.println("logout");
+        System.out.println("help\n");
+    }
 }

@@ -12,7 +12,7 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class AdminUserCLI extends Thread {
+public class AdminUserClient extends Thread {
 
     private boolean isLoggedIn = false;
     private Socket socket;
@@ -118,6 +118,9 @@ public class AdminUserCLI extends Thread {
                 params.put("newPass", matcher.group(2));
                 break;
 
+            case "help":
+                break;
+
             default:
                 params.put("error", "Unknown command: " + command);
                 break;
@@ -127,7 +130,7 @@ public class AdminUserCLI extends Thread {
     }
 
     public static void main(String[] args) {
-        new AdminUserCLI().start();
+        new AdminUserClient().start();
     }
 
     @Override
@@ -171,6 +174,7 @@ public class AdminUserCLI extends Thread {
 
                 sendPacket(loginPacket);
 
+                // Wait a bit for login response
                 try { Thread.sleep(500); } catch (Exception e) {}
 
             } else {
