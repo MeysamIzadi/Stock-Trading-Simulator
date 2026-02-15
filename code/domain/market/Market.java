@@ -2,9 +2,9 @@ package domain.market;
 
 import domain.asset.Stock;
 import domain.order.Transaction;
-import server.DatabaseManager;
+import server.*;
 
-import java.io.File;
+import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -83,9 +83,22 @@ public class Market {
     }
 
     public File generateMarketLog() {
-        File logFile = new File("market_log_" + LocalDate.now() + ".txt");
-        // TODO: Implement actual log writing to file
-        System.out.println("Market log generated: " + logFile.getAbsolutePath());
+        File logFile = new File("market_summary_" + LocalDate.now() + ".txt");
+        try (PrintWriter writer = new PrintWriter(new FileWriter(logFile))) {
+            writer.println("=== Market Summary Report ===");
+            writer.println("Date: " + marketDate);
+            writer.println("Status: " + (isOpen ? "OPEN" : "CLOSED"));
+            writer.println("\n--- Stocks ---");
+            for (Stock s : stocks) {
+                writer.println(s.getSymbol() + " | Price: " + s.getCurrentPrice());
+            }
+            writer.println("\n--- Recent Transactions ---");
+            for (Transaction t : transactionLog) {
+                writer.println(t.toString());
+            }
+        } catch (IOException e) {
+            FileLogger.getInstance().log("ERROR", "Failed to generate market report");
+        }
         return logFile;
     }
 
@@ -101,6 +114,8 @@ public class Market {
     void recordTransaction(Transaction transaction) {
         transactionLog.add(transaction);
         db.addTransaction(transaction);
+
+        FileLogger.getInstance().log("INFO", "TRADE EXECUTED: " + transaction.toString());
     }
 
     public List<Stock> getAllStocks() {

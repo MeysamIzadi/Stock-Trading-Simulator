@@ -142,6 +142,12 @@ public class ClientHandler implements Runnable {
                 sendPacket(new Packet<>(PacketType.LOGIN_RES, null, id));
             }
         }
+
+        if (user != null) {
+            FileLogger.getInstance().log("INFO", "User logged in: " + user.getId());
+        } else {
+            FileLogger.getInstance().log("WARN", "Failed login attempt for ID: " + packet.getSender());
+        }
     }
 
     // ================= CHANGE PASSWORD =================
