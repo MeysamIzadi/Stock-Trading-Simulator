@@ -1,9 +1,11 @@
 package client;
 
-import domain.market.Market;
-import domain.asset.Stock;
+import common.Packet;
+import common.PacketType;
 
-import java.math.BigDecimal;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -11,6 +13,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class AdminUserCLI extends Thread {
+
+    private boolean isLoggedIn = false;
+    private Socket socket;
+    private ObjectOutputStream out;
+    private ObjectInputStream in;
+    private String adminId;
 
     public static Map<String, String> inputParser(String inputString) {
         String command;
@@ -51,9 +59,8 @@ public class AdminUserCLI extends Thread {
                 break;
 
             case "openmarket":
-                break;
-
             case "closemarket":
+            case "viewmarketlog":
                 break;
 
             case "addstock":
@@ -100,9 +107,6 @@ public class AdminUserCLI extends Thread {
                 params.put("symbol", matcher.group(1));
                 break;
 
-            case "viewmarketlog":
-                break;
-
             case "changepass":
                 pattern = Pattern.compile("-currentpass (\\S+) -newpass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
                 matcher = pattern.matcher(inputString);
@@ -122,12 +126,30 @@ public class AdminUserCLI extends Thread {
         return params;
     }
 
+    public static void main(String[] args) {
+        new AdminUserCLI().start();
+    }
+
     @Override
     public void run() {
+        try {
+            socket = new Socket("localhost", 1234);
+            out = new ObjectOutputStream(socket.getOutputStream());
+            in = new ObjectInputStream(socket.getInputStream());
+
+            new Thread(this::listenToServer).start();
+
+            handleUserInput();
+
+        } catch (Exception e) {
+            System.out.println("Cannot connect to server: " + e.getMessage());
+        }
+    }
+
+    private void handleUserInput() {
         Scanner scanner = new Scanner(System.in);
         String input;
         Map<String, String> parsed;
-        boolean isLoggedIn = false;
         int loginAttempts = 0;
 
         System.out.println("=== Admin User Console ===");
@@ -140,9 +162,17 @@ public class AdminUserCLI extends Thread {
             parsed = inputParser(input);
 
             if ("login".equals(parsed.get("command")) && !parsed.containsKey("error")) {
-                // TODO: Implement real admin authentication
-                System.out.println("Admin logged in successfully: ID " + parsed.get("username"));
-                isLoggedIn = true;
+                Map<String, String> loginParams = new HashMap<>();
+                loginParams.put("id", parsed.get("username"));
+                loginParams.put("pass", parsed.get("password"));
+
+                Packet<Map<String, String>> loginPacket =
+                        new Packet<>(PacketType.LOGIN_REQ, loginParams, parsed.get("username"));
+
+                sendPacket(loginPacket);
+
+                try { Thread.sleep(500); } catch (Exception e) {}
+
             } else {
                 System.out.println("Login failed: " + parsed.getOrDefault("error", "Invalid credentials"));
                 loginAttempts++;
@@ -155,8 +185,6 @@ public class AdminUserCLI extends Thread {
         }
 
         System.out.println("\nWelcome to Admin Panel. Type 'help' for available commands.\n");
-
-        Market market = Market.getInstance();
 
         while (isLoggedIn) {
             System.out.print("Admin> ");
@@ -175,55 +203,115 @@ public class AdminUserCLI extends Thread {
             }
 
             String cmd = parsed.get("command");
-
-            switch (cmd) {
-                case "openmarket":
-                    market.openMarket();
-                    break;
-
-                case "closemarket":
-                    market.closeMarket();
-                    break;
-
-                case "addstock":
-                    try {
-                        String symbol = parsed.get("symbol");
-                        String name = parsed.get("name");
-                        BigDecimal price = new BigDecimal(parsed.get("price"));
-                        int qty = Integer.parseInt(parsed.get("qty"));
-
-                        Stock newStock = new Stock(symbol, name, price, qty);
-                        market.addStock(newStock);
-                        System.out.println("Stock added successfully: " + symbol);
-                    } catch (Exception e) {
-                        System.out.println("Failed to add stock: " + e.getMessage());
-                    }
-                    break;
-
-                case "removestock":
-                    market.removeStock(parsed.get("symbol"));
-                    break;
-
-                case "viewmarketlog":
-                    System.out.println("Generating market log...");
-                    market.generateMarketLog();
-                    break;
-
-                case "logout":
-                    System.out.println("Admin logged out successfully.");
-                    isLoggedIn = false;
-                    break;
-
-                case "changepass":
-                    System.out.println("Change password feature not yet implemented.");
-                    break;
-
-                default:
-                    System.out.println("Unknown command. Type 'help' for list of commands.");
-            }
+            processCommand(cmd, parsed);
         }
 
         scanner.close();
+    }
+
+    private void processCommand(String cmd, Map<String, String> parsed) {
+        Map<String, String> commandParams = new HashMap<>();
+        commandParams.put("adminCommand", cmd);
+
+        switch (cmd) {
+            case "openmarket":
+                commandParams.put("action", "open");
+                sendPacket(new Packet<>(PacketType.VIEW_MARKET_REQ, commandParams, adminId));
+                break;
+
+            case "closemarket":
+                commandParams.put("action", "close");
+                sendPacket(new Packet<>(PacketType.VIEW_MARKET_REQ, commandParams, adminId));
+                break;
+
+            case "addstock":
+                commandParams.put("symbol", parsed.get("symbol"));
+                commandParams.put("name", parsed.get("name"));
+                commandParams.put("price", parsed.get("price"));
+                commandParams.put("qty", parsed.get("qty"));
+                commandParams.put("action", "add");
+                sendPacket(new Packet<>(PacketType.VIEW_MARKET_REQ, commandParams, adminId));
+                break;
+
+            case "removestock":
+                commandParams.put("symbol", parsed.get("symbol"));
+                commandParams.put("action", "remove");
+                sendPacket(new Packet<>(PacketType.VIEW_MARKET_REQ, commandParams, adminId));
+                break;
+
+            case "viewmarketlog":
+                commandParams.put("action", "log");
+                sendPacket(new Packet<>(PacketType.VIEW_MARKET_REQ, commandParams, adminId));
+                break;
+
+            case "changepass":
+                commandParams.put("currentPass", parsed.get("currentPass"));
+                commandParams.put("newPass", parsed.get("newPass"));
+                commandParams.put("action", "changePass");
+                sendPacket(new Packet<>(PacketType.CHANGE_PASS, commandParams, adminId));
+                break;
+
+            case "logout":
+                isLoggedIn = false;
+                System.out.println("Logged out successfully.");
+                break;
+
+            default:
+                System.out.println("Unknown command. Type 'help' for list of commands.");
+        }
+    }
+
+    private void listenToServer() {
+        try {
+            while (true) {
+                Packet<?> packet = (Packet<?>) in.readObject();
+                processServerPacket(packet);
+            }
+        } catch (Exception e) {
+            System.out.println("\nDisconnected from server.");
+        }
+    }
+
+    private void processServerPacket(Packet<?> packet) {
+        switch (packet.getType()) {
+            case LOGIN_RES:
+                if (packet.getPayload() != null) {
+                    isLoggedIn = true;
+                    adminId = packet.getSender();
+                    System.out.println("\n✓ Login successful! Welcome Admin " + adminId);
+                } else {
+                    System.out.println("\n✗ Login failed: username or password is incorrect");
+                }
+                break;
+
+            case VIEW_MARKET_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
+                break;
+
+            case CHANGE_PASS_RES:
+                System.out.println("\n[Server] " + packet.getPayload());
+                break;
+
+            case ERROR:
+                System.out.println("\n[Error] " + packet.getPayload());
+                break;
+
+            default:
+                System.out.println("\n[Unknown] Packet received: " + packet.getType());
+        }
+
+        if (isLoggedIn) {
+            System.out.print("Admin> ");
+        }
+    }
+
+    private void sendPacket(Packet<?> packet) {
+        try {
+            out.writeObject(packet);
+            out.flush();
+        } catch (Exception e) {
+            System.out.println("Failed to send packet: " + e.getMessage());
+        }
     }
 
     private void printHelp() {
