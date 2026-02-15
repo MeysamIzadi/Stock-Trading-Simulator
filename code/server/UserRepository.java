@@ -47,4 +47,7 @@ public class UserRepository {
     public static Map<String,User> getAllUsers(){
         return users;
     }
+    public static User findById(String id) {
+        return users.get(id);
+    }
 }

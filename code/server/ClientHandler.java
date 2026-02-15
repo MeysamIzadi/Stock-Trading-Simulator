@@ -63,7 +63,6 @@ public class ClientHandler implements Runnable {
 
     // ================= LOGIN =================
     private void handleLogin(Packet<Map<?, ?>> packet) {
-
         Map<?, ?> map = packet.getPayload();
 
         String id = (String) map.get(CommandComponents.ID);
@@ -71,16 +70,23 @@ public class ClientHandler implements Runnable {
         String lastname = (String) map.get(CommandComponents.LASTNAME);
         String pass = (String) map.get(CommandComponents.PASS);
 
-        User user = UserRepository.findUser(id, name, lastname, pass);
-
-
-        if (user == null || !user.getPass().equals(pass)) {
-            sendPacket(new Packet<>(PacketType.LOGIN_RES, null, id));
-            return;
+        if (name == null || lastname == null) {
+            User user = UserRepository.findById(id);
+            if (user != null && user.getPass().equals(pass)) {
+                loggedUser = user;
+                sendPacket(new Packet<>(PacketType.LOGIN_RES, loggedUser, id));
+                return;
+            }
+        } else {
+            User user = UserRepository.findUser(id, name, lastname, pass);
+            if (user != null && user.getPass().equals(pass)) {
+                loggedUser = user;
+                sendPacket(new Packet<>(PacketType.LOGIN_RES, loggedUser, id));
+                return;
+            }
         }
 
-        loggedUser = user;
-        sendPacket(new Packet<>(PacketType.LOGIN_RES, loggedUser, id));
+        sendPacket(new Packet<>(PacketType.LOGIN_RES, null, id));
     }
 
     // ================= BUY =================
