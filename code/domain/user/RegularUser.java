@@ -5,6 +5,7 @@ import domain.market.Market;
 import domain.market.OrderBook;
 import domain.order.Order;
 import domain.order.OrderType;
+import server.FileLogger;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -67,6 +68,8 @@ public class RegularUser extends User implements Serializable {
             return false;
         }
         this.balance = this.balance.add(amount);
+        FileLogger.getInstance().log("INFO", this.id,
+                "Deposit: " + amount + " | New Balance: " + balance);
         return true;
     }
 

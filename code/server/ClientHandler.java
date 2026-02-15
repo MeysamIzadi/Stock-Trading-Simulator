@@ -35,6 +35,8 @@ public class ClientHandler implements Runnable {
     @Override
     public void run() {
         try {
+            FileLogger.getInstance().log("INFO", "GUEST",
+                    "New connection from: " + socket.getInetAddress());
             out = new ObjectOutputStream(socket.getOutputStream());
             in = new ObjectInputStream(socket.getInputStream());
 
@@ -43,10 +45,11 @@ public class ClientHandler implements Runnable {
                 handlePacket(packet);
             }
         } catch (EOFException e) {
-            System.out.println("Client disconnected: " + socket.getInetAddress());
+            FileLogger.getInstance().log("INFO", (loggedUser != null ? loggedUser.getId() : "GUEST"),
+                    "Client disconnected gracefully.");
         } catch (Exception e) {
-            System.out.println("Error handling client: " + e.getMessage());
-            e.printStackTrace();
+            FileLogger.getInstance().log("ERROR", (loggedUser != null ? loggedUser.getId() : "GUEST"),
+                    "Connection crashed: " + e.getMessage());
         } finally {
             close();
         }
@@ -97,7 +100,6 @@ public class ClientHandler implements Runnable {
             }
         } catch (Exception e) {
             sendError("Server error: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -106,8 +108,7 @@ public class ClientHandler implements Runnable {
         Map<CommandComponents, String> map = packet.getPayload();
         String id = map.get(CommandComponents.ID) != null ? map.get(CommandComponents.ID) : map.get(CommandComponents.USERNAME);
         String pass = map.get(CommandComponents.PASS);
-        String name = map.get(CommandComponents.NAME);
-        String lastname = map.get(CommandComponents.LASTNAME);
+        User user = UserRepository.findById(id);
 
         if (id == null || pass == null) {
             sendPacket(new Packet<>(PacketType.LOGIN_RES, null, packet.getSender()));
@@ -115,38 +116,29 @@ public class ClientHandler implements Runnable {
         }
 
         // Check if user is banned
-        User user = UserRepository.findById(id);
         if (user instanceof RegularUser && ((RegularUser) user).isBanned()) {
             sendError("Your account is banned. Contact broker.");
             return;
         }
 
         // Authenticate
-        if (name != null && lastname != null) {
-            user = UserRepository.findUser(id, name, lastname, pass);
-        } else {
-            user = UserRepository.findByIdAndPass(id, pass);
-        }
+        user = UserRepository.findByIdAndPass(id, pass);
 
         if (user != null) {
             loggedUser = user;
             failedLoginAttempts = 0;
+            FileLogger.getInstance().log("INFO", user.getId(), "Successful login.");
             sendPacket(new Packet<>(PacketType.LOGIN_RES, user, id));
-            System.out.println("User logged in: " + id);
         } else {
             failedLoginAttempts++;
+            FileLogger.getInstance().log("WARN", "GUEST",
+                    "Failed login attempt #" + failedLoginAttempts + " for ID: " + id);
             if (failedLoginAttempts >= 5) {
                 sendError("Too many failed attempts. Disconnecting.");
                 close();
             } else {
                 sendPacket(new Packet<>(PacketType.LOGIN_RES, null, id));
             }
-        }
-
-        if (user != null) {
-            FileLogger.getInstance().log("INFO", "User logged in: " + user.getId());
-        } else {
-            FileLogger.getInstance().log("WARN", "Failed login attempt for ID: " + packet.getSender());
         }
     }
 
@@ -258,6 +250,8 @@ public class ClientHandler implements Runnable {
 
         ((RegularUser) target).setBanned(true);
         UserRepository.updateUser(target);
+        FileLogger.getInstance().log("WARN", loggedUser.getId(), "BANNED user: " + targetId);
+
         sendPacket(new Packet<>(PacketType.BAN_RES, "User banned", loggedUser.getId()));
     }
 
@@ -276,6 +270,8 @@ public class ClientHandler implements Runnable {
 
         ((RegularUser) target).setBanned(false);
         UserRepository.updateUser(target);
+        FileLogger.getInstance().log("INFO", loggedUser.getId(), "UNBANNED user: " + targetId);
+
         sendPacket(new Packet<>(PacketType.UNBAN_RES, "User unbanned", loggedUser.getId()));
     }
 
@@ -324,7 +320,11 @@ public class ClientHandler implements Runnable {
         OrderBook book = market.getOrderBook(symbol);
         book.addOrder(order);
 
-        sendPacket(new Packet<>(PacketType.BUY_RES, "Buy order placed (ID: " + order.getOrderId() + ")", buyer.getId()));
+        FileLogger.getInstance().log("INFO", buyer.getId(),
+                "Placed BUY order: " + qty + " shares of " + symbol + " at " + price);
+
+        sendPacket(new Packet<>(PacketType.BUY_RES,
+                "Buy order placed (ID: " + order.getOrderId() + ")", buyer.getId()));
     }
 
     // ================= SELL =================
@@ -367,8 +367,11 @@ public class ClientHandler implements Runnable {
 
         OrderBook book = market.getOrderBook(symbol);
         book.addOrder(order);
+        FileLogger.getInstance().log("INFO", seller.getId(),
+                "Placed SELL order: " + qty + " shares of " + symbol);
 
-        sendPacket(new Packet<>(PacketType.SELL_RES, "Sell order placed (ID: " + order.getOrderId() + ")", seller.getId()));
+        sendPacket(new Packet<>(PacketType.SELL_RES,
+                "Sell order placed (ID: " + order.getOrderId() + ")", seller.getId()));
     }
 
     // ================= VIEW PORTFOLIO =================
@@ -395,10 +398,12 @@ public class ClientHandler implements Runnable {
         switch (adminCommand) {
             case "openmarket":
                 market.openMarket();
+                FileLogger.getInstance().log("INFO", loggedUser.getId(), "ADMIN opened the market.");
                 sendPacket(new Packet<>(PacketType.VIEW_MARKET_RES, "Market opened", loggedUser.getId()));
                 break;
             case "closemarket":
                 market.closeMarket();
+                FileLogger.getInstance().log("INFO", loggedUser.getId(), "ADMIN closed the market.");
                 sendPacket(new Packet<>(PacketType.VIEW_MARKET_RES, "Market closed", loggedUser.getId()));
                 break;
             case "addstock":
@@ -411,6 +416,8 @@ public class ClientHandler implements Runnable {
                     market.addStock(stock);
                     // Persist stock to DB
                     DatabaseManager.getInstance().addStock(stock);
+                    FileLogger.getInstance().log("INFO", loggedUser.getId(),
+                            "ADMIN added stock: " + symbol);
                     sendPacket(new Packet<>(PacketType.VIEW_MARKET_RES, "Stock added", loggedUser.getId()));
                 } catch (Exception e) {
                     sendError("Error adding stock: " + e.getMessage());
@@ -492,6 +499,8 @@ public class ClientHandler implements Runnable {
     }
 
     private void sendError(String msg) {
+        FileLogger.getInstance().log("ERROR", (loggedUser != null ? loggedUser.getId() : "GUEST"),
+                "Sent Error to client: " + msg);
         sendPacket(new Packet<>(PacketType.ERROR, msg, "server"));
     }
 

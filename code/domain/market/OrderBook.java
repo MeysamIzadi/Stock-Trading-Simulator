@@ -2,6 +2,7 @@ package domain.market;
 
 import domain.order.*;
 import domain.user.RegularUser;
+import server.FileLogger;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -88,10 +89,11 @@ public class OrderBook {
             boolean sellerReceived = seller.depositToBalance(totalAmount);
 
             if (buyerPaid && sellerReceived) {
-                System.out.println("Trade executed: " + executedVolume + " shares at " + executedPrice +
-                        " | Buyer: " + buyer.getName() + " | Seller: " + seller.getName());
+                FileLogger.getInstance().log("INFO", "MATCHER",
+                        "Successfully matched: " + executedVolume + " shares at " + stockSymbol);
             } else {
-                System.out.println("Trade failed due to insufficient balance.");
+                FileLogger.getInstance().log("WARN", "MATCHER",
+                        "Trade failed: Insufficient funds for buyer " + buyer.getId());
                 continue;
             }
 

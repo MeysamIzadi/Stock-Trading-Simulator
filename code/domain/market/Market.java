@@ -33,6 +33,8 @@ public class Market {
         for (Stock s : dbStocks) {
             orderBooks.put(s.getSymbol(), new OrderBook(s.getSymbol()));
         }
+        FileLogger.getInstance().log("INFO", "SYSTEM",
+                "Loaded " + dbStocks.size() + " stocks from database.");
     }
 
     public static synchronized Market getInstance() {
@@ -45,11 +47,13 @@ public class Market {
     public void openMarket() {
         this.isOpen = true;
         System.out.println("Market is now OPEN on " + marketDate);
+        FileLogger.getInstance().log("INFO", "ADMIN", "Market is now OPEN.");
     }
 
     public void closeMarket() {
         this.isOpen = false;
         System.out.println("Market is now CLOSED.");
+        server.FileLogger.getInstance().log("INFO", "MARKET", "Market is now CLOSED.");
     }
 
     public void addStock(Stock stock) {
@@ -59,12 +63,16 @@ public class Market {
         stocks.add(stock);
         orderBooks.put(stock.getSymbol(), new OrderBook(stock.getSymbol()));
         System.out.println("Stock added successfully: " + stock.getSymbol());
+        server.FileLogger.getInstance().log("INFO", "ADMIN",
+                "New stock added to market: " + stock.getSymbol());
     }
 
     public void removeStock(String symbol) {
         if (stocks.removeIf(s -> s.getSymbol().equals(symbol))) {
             orderBooks.remove(symbol);
             System.out.println("Stock removed successfully: " + symbol);
+            FileLogger.getInstance().log("WARN", "ADMIN",
+                    "Stock removed from market: " + symbol);
         } else {
             System.out.println("Stock not found: " + symbol);
         }
@@ -97,8 +105,11 @@ public class Market {
                 writer.println(t.toString());
             }
         } catch (IOException e) {
-            FileLogger.getInstance().log("ERROR", "Failed to generate market report");
+            server.FileLogger.getInstance().log("ERROR", "SYSTEM",
+                    "Failed to generate market report: " + e.getMessage());
         }
+        FileLogger.getInstance().log("INFO", "SYSTEM",
+                "Market summary report generated: " + logFile.getName());
         return logFile;
     }
 
@@ -115,7 +126,8 @@ public class Market {
         transactionLog.add(transaction);
         db.addTransaction(transaction);
 
-        FileLogger.getInstance().log("INFO", "TRADE EXECUTED: " + transaction.toString());
+        FileLogger.getInstance().log("INFO", "MARKET",
+                            "TRADE EXECUTED: " + transaction.toString());
     }
 
     public List<Stock> getAllStocks() {
