@@ -69,11 +69,11 @@ public class RegularUser extends User {
         }
     }
 
-    public void creatSellOrder(BigDecimal price, int quantity, String itemName) {
+    public void createSellOrder(BigDecimal price, int quantity, String itemName) {
 
     }
 
-    public void creatBuyOrder(BigDecimal price, int quantity, String itemName) {
+    public void createBuyOrder(BigDecimal price, int quantity, String itemName) {
         // TODO
     }
 
