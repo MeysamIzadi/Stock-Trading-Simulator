@@ -9,27 +9,22 @@ import server.FileLogger;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class RegularUser extends User implements Serializable {
     private BigDecimal balance;
     private boolean isBanned = false;
     
     // Tracks the quantity of stocks owned by this user (Symbol -> Quantity)
-    private final Map<String, Integer> portfolio; 
-    
-    private static ArrayList<RegularUser> regularUsers = new ArrayList<>();
+    private final Map<String, Integer> portfolio = new HashMap<>();
 
     // -------constructor
     public RegularUser(String name, String lastName, String id,
-                       String pass, String postId, String adress, BigDecimal balance) {
-        super(name, lastName, id, pass, postId, adress);
-        this.balance = balance;
-        this.portfolio = new HashMap<>();
-        regularUsers.add(this);
+                       String pass, String postId, String address, BigDecimal balance) {
+        super(name, lastName, id, pass, postId, address);
+        this.balance = (balance == null) ? BigDecimal.ZERO : balance;
+        if (this.balance.compareTo(BigDecimal.ZERO) < 0)
+            throw new IllegalArgumentException("Balance cannot be negative");
     }
 
     // -----setters
@@ -54,11 +49,7 @@ public class RegularUser extends User implements Serializable {
     }
     
     public Map<String, Integer> getPortfolio() {
-        return new HashMap<>(portfolio); // Return copy to protect encapsulation
-    }
-
-    public static ArrayList<RegularUser> getRegularUsersList() {
-        return regularUsers;
+        return Collections.unmodifiableMap(new HashMap<>(portfolio)); // Return copy to protect encapsulation
     }
 
     // ------- Financial Methods
@@ -67,7 +58,7 @@ public class RegularUser extends User implements Serializable {
             System.out.println("Error: Deposit amount must be positive.");
             return false;
         }
-        this.balance = this.balance.add(amount);
+        balance = balance.add(amount);
         FileLogger.getInstance().log("INFO", this.id,
                 "Deposit: " + amount + " | New Balance: " + balance);
         return true;
@@ -82,17 +73,22 @@ public class RegularUser extends User implements Serializable {
             System.out.printf("Insufficient balance. Account balance: %,.2f%n", this.balance);
             return false;
         }
-        this.balance = this.balance.subtract(amount);
+        balance = balance.subtract(amount);
+        FileLogger.getInstance().log("INFO", id, "Withdraw: " + amount + " | New Balance: " + balance);
         return true;
     }
 
     // ------- Portfolio Management Methods (Used by OrderBook/Market)
     public void addShares(String symbol, int quantity) {
+        symbol = symbol == null ? "" : symbol.trim().toUpperCase();
+        if (quantity <= 0) return;
         portfolio.put(symbol, portfolio.getOrDefault(symbol, 0) + quantity);
     }
 
     public void removeShares(String symbol, int quantity) {
+        symbol = symbol == null ? "" : symbol.trim().toUpperCase();
         int current = portfolio.getOrDefault(symbol, 0);
+        if (quantity <= 0) return;
         if (current < quantity) {
             throw new IllegalStateException("Cannot remove more shares than owned.");
         }

@@ -2,18 +2,20 @@ package domain.market;
 
 import domain.asset.Stock;
 import domain.order.Transaction;
+import domain.user.RegularUser;
 import server.*;
 
 import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Market {
     private static Market instance;
 
     private boolean isOpen;
     private LocalDate marketDate;
-    private final List<Stock> stocks;
+    private final Map<String, Stock> stocks;         // symbol -> stock
     private final Map<String, OrderBook> orderBooks; // key: stock symbol
     private final List<Transaction> transactionLog;
     private DatabaseManager db = DatabaseManager.getInstance();
@@ -21,16 +23,16 @@ public class Market {
     private Market() {
         this.isOpen = false;
         this.marketDate = LocalDate.now();
-        this.stocks = new ArrayList<>();
+        this.stocks = new ConcurrentHashMap<>();
         this.orderBooks = new HashMap<>();
-        this.transactionLog = new ArrayList<>();
+        this.transactionLog = Collections.synchronizedList(new ArrayList<>());
         loadStocksFromDB();
     }
 
     private void loadStocksFromDB() {
         List<Stock> dbStocks = db.getAllStocks();
-        stocks.addAll(dbStocks);
         for (Stock s : dbStocks) {
+            stocks.put(s.getSymbol(), s);
             orderBooks.put(s.getSymbol(), new OrderBook(s.getSymbol()));
         }
         FileLogger.getInstance().log("INFO", "SYSTEM",
@@ -39,13 +41,16 @@ public class Market {
 
     public static synchronized Market getInstance() {
         if (instance == null) {
-            instance = new Market();
+            synchronized (Market.class) {
+                if (instance == null) instance = new Market();
+            }
         }
         return instance;
     }
 
     public void openMarket() {
         this.isOpen = true;
+        marketDate = LocalDate.now();
         System.out.println("Market is now OPEN on " + marketDate);
         FileLogger.getInstance().log("INFO", "ADMIN", "Market is now OPEN.");
     }
@@ -56,30 +61,31 @@ public class Market {
         server.FileLogger.getInstance().log("INFO", "MARKET", "Market is now CLOSED.");
     }
 
-    public void addStock(Stock stock) {
-        if (stocks.stream().anyMatch(s -> s.getSymbol().equals(stock.getSymbol()))) {
-            throw new IllegalArgumentException("Stock with symbol '" + stock.getSymbol() + "' already exists.");
-        }
-        stocks.add(stock);
+    public synchronized void addStock(Stock stock) {
+        if (stock == null) throw new IllegalArgumentException("stock is null");
+        if (stocks.containsKey(stock.getSymbol())) throw new IllegalArgumentException("Stock already exists");
+        stocks.put(stock.getSymbol(), stock);
         orderBooks.put(stock.getSymbol(), new OrderBook(stock.getSymbol()));
         System.out.println("Stock added successfully: " + stock.getSymbol());
         server.FileLogger.getInstance().log("INFO", "ADMIN",
                 "New stock added to market: " + stock.getSymbol());
     }
 
-    public void removeStock(String symbol) {
-        if (stocks.removeIf(s -> s.getSymbol().equals(symbol))) {
-            orderBooks.remove(symbol);
-            System.out.println("Stock removed successfully: " + symbol);
-            FileLogger.getInstance().log("WARN", "ADMIN",
-                    "Stock removed from market: " + symbol);
-        } else {
-            System.out.println("Stock not found: " + symbol);
-        }
+    public synchronized void removeStock(String symbol) {
+        if (symbol == null) throw new IllegalArgumentException("symbol is null");
+        symbol = symbol.trim().toUpperCase();
+        if (!stocks.containsKey(symbol)) throw new IllegalArgumentException("Stock not found");
+        stocks.remove(symbol);
+        orderBooks.remove(symbol);
+        db.removeStock(symbol);
+        System.out.println("Stock removed successfully: " + symbol);
+        FileLogger.getInstance().log("WARN", "ADMIN",
+                "Stock removed from market: " + symbol);
     }
 
     public OrderBook getOrderBook(String symbol) {
-        OrderBook book = orderBooks.get(symbol);
+        if (symbol == null) throw new IllegalArgumentException("symbol is null");
+        OrderBook book = orderBooks.get(symbol.trim().toUpperCase());
         if (book == null) {
             throw new IllegalArgumentException("No order book found for symbol: " + symbol);
         }
@@ -91,21 +97,21 @@ public class Market {
     }
 
     public File generateMarketLog() {
-        File logFile = new File("market_summary_" + LocalDate.now() + ".txt");
+        File logFile = new File("market_summary_" + marketDate + ".txt");
         try (PrintWriter writer = new PrintWriter(new FileWriter(logFile))) {
             writer.println("=== Market Summary Report ===");
             writer.println("Date: " + marketDate);
             writer.println("Status: " + (isOpen ? "OPEN" : "CLOSED"));
             writer.println("\n--- Stocks ---");
-            for (Stock s : stocks) {
-                writer.println(s.getSymbol() + " | Price: " + s.getCurrentPrice());
-            }
+            for (Stock s : stocks.values()) writer.println(s);
             writer.println("\n--- Recent Transactions ---");
-            for (Transaction t : transactionLog) {
-                writer.println(t.toString());
+            synchronized (transactionLog) {
+                for (Transaction t : transactionLog) {
+                    writer.println(t.toString());
+                }
             }
         } catch (IOException e) {
-            server.FileLogger.getInstance().log("ERROR", "SYSTEM",
+            FileLogger.getInstance().log("ERROR", "SYSTEM",
                     "Failed to generate market report: " + e.getMessage());
         }
         FileLogger.getInstance().log("INFO", "SYSTEM",
@@ -123,18 +129,37 @@ public class Market {
     }
 
     void recordTransaction(Transaction transaction) {
+        if (transaction == null) return;
         transactionLog.add(transaction);
         db.addTransaction(transaction);
-
+        updatePortfolio(transaction);
         FileLogger.getInstance().log("INFO", "MARKET",
                             "TRADE EXECUTED: " + transaction.toString());
     }
 
-    public List<Stock> getAllStocks() {
-        return Collections.unmodifiableList(stocks);
+    public Collection<Stock> getAllStocks() {
+        return Collections.unmodifiableCollection(stocks.values());
     }
 
     public Stock getStockBySymbol(String symbol) {
-        return stocks.stream().filter(s -> s.getSymbol().equals(symbol)).findFirst().orElse(null);
+        if (symbol == null) return null;
+        return stocks.get(symbol.trim().toUpperCase());
+    }
+
+    private void updatePortfolio(Transaction tx) {
+        RegularUser buyer = tx.getBuyer();
+        RegularUser seller = tx.getSeller();
+        int qty = tx.getExecutedVolume().intValue();
+        String symbol = tx.getStockSymbol();
+        if (buyer != null) buyer.addShares(symbol, qty);
+        if (seller != null) seller.removeShares(symbol, qty);
+    }
+
+    public String getMarketDepth() {
+        StringBuilder sb = new StringBuilder();
+        for (String symbol : orderBooks.keySet()) {
+            sb.append(orderBooks.get(symbol).getMarketDepth()).append("\n");
+        }
+        return sb.toString();
     }
 }

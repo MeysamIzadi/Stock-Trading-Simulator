@@ -24,7 +24,7 @@ public class OrderBook {
         this.stockSymbol = stockSymbol;
     }
 
-    public void addOrder(Order order) {
+    public synchronized void addOrder(Order order) {
         if (!order.getStock().getSymbol().equals(stockSymbol)) {
             throw new IllegalArgumentException("Order stock symbol does not match this order book.");
         }
@@ -66,36 +66,34 @@ public class OrderBook {
             BigDecimal executedVolume = bestBuy.getRemainingVolume()
                     .min(bestSell.getRemainingVolume());
 
-            // Create transaction
-            Transaction transaction = new Transaction(
-                    bestBuy.getOrderId(),
-                    bestSell.getOrderId(),
-                    executedPrice,
-                    executedVolume,
-                    bestBuy.getOwner(),
-                    bestSell.getOwner()
-            );
-
-            // Update orders
-            bestBuy.fill(executedVolume);
-            bestSell.fill(executedVolume);
-
             // Transfer funds
             RegularUser buyer = bestBuy.getOwner();
             RegularUser seller = bestSell.getOwner();
             BigDecimal totalAmount = executedPrice.multiply(executedVolume);
 
-            boolean buyerPaid = buyer.withdrawFromBalance(totalAmount);
-            boolean sellerReceived = seller.depositToBalance(totalAmount);
-
-            if (buyerPaid && sellerReceived) {
-                FileLogger.getInstance().log("INFO", "MATCHER",
-                        "Successfully matched: " + executedVolume + " shares at " + stockSymbol);
-            } else {
-                FileLogger.getInstance().log("WARN", "MATCHER",
-                        "Trade failed: Insufficient funds for buyer " + buyer.getId());
+            if (!buyer.withdrawFromBalance(totalAmount)) {
+                FileLogger.getInstance().log("WARN", buyer.getId(),
+                        "Insufficient funds for BUY order " + bestBuy.getOrderId());
+                buyOrders.poll();
                 continue;
             }
+
+            seller.depositToBalance(totalAmount);
+
+            // Create transaction
+            Transaction transaction = new Transaction(
+                    bestBuy.getOrderId(),
+                    bestSell.getOrderId(),
+                    stockSymbol,
+                    executedPrice,
+                    executedVolume,
+                    buyer,
+                    seller
+            );
+
+            // Update orders
+            bestBuy.fill(executedVolume);
+            bestSell.fill(executedVolume);
 
             market.recordTransaction(transaction);
 
