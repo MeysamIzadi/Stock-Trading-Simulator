@@ -1,12 +1,13 @@
 package domain.order;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 import domain.asset.*;
 import domain.user.*;
 
-public class Order {
+public class Order implements Serializable {
 
     private final String orderId;
     private final Stock stock;
@@ -28,7 +29,6 @@ public class Order {
             BigDecimal price,
             BigDecimal volume) {
         if (orderId == null || orderId.isBlank())
-            // here you should check for non-reapeating IDs //TODO
             throw new IllegalArgumentException("orderId is invalid");
 
         if (price == null || price.signum() <= 0)

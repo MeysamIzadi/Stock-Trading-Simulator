@@ -23,12 +23,9 @@ class OrderTest {
                 new BigDecimal("100"),
                 50);
 
-        user = new RegularUser("Sisi",
-                "Gama",
-                "0123456789",
-                "12345",
-                "Tehran",
-                new BigDecimal("10000"));
+        user = new RegularUser("Sisi", "Gama",
+                "0123456789", "12345", "12345678",
+                "Tehran", new BigDecimal("10000"));
     }
 
     // ---------- Constructor tests ----------

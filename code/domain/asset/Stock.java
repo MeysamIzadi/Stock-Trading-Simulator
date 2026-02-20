@@ -1,5 +1,6 @@
 package domain.asset;
 
+import java.io.Serializable;
 import java.math.MathContext;
 import java.util.*;
 import java.math.BigDecimal;
@@ -7,14 +8,14 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Stock implements Asset {
+public class Stock implements Asset, Serializable {
 
     private final String symbol;
     private final String name;
     private BigDecimal currentPrice;
     private int availableQuantity;
 
-    public static class PriceRecord {
+    public static class PriceRecord implements Serializable {
         private final BigDecimal price;
         private final LocalDateTime timestamp;
 
@@ -43,13 +44,15 @@ public class Stock implements Asset {
     // -------- Constructor --------
 
     public Stock(String symbol, String name, BigDecimal currentPrice, int availableQuantity) {
-        if (currentPrice.compareTo(new BigDecimal(0)) <= 0)
+        if (symbol == null || symbol.isBlank()) throw new IllegalArgumentException("symbol is required");
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("name is required");
+        if (currentPrice == null || currentPrice.signum() <= 0)
             throw new IllegalArgumentException("Price must be positive");
         if (availableQuantity < 0)
             throw new IllegalArgumentException("Initial quantity cannot be negative");
 
-        this.symbol = symbol;
-        this.name = name;
+        this.symbol = symbol.trim().toUpperCase();
+        this.name = name.trim();
         this.currentPrice = currentPrice;
         this.availableQuantity = availableQuantity;
 
@@ -85,7 +88,7 @@ public class Stock implements Asset {
     // -------- Behavior Methods --------
 
     public void updatePrice(BigDecimal newPrice) {
-        if (newPrice.compareTo(BigDecimal.ZERO) <= 0)
+        if (newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price must be > 0");
 
         this.currentPrice = newPrice;

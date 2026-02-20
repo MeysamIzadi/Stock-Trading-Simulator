@@ -11,17 +11,19 @@ public class Transaction {
     private final String transactionId;
     private final String buyOrderId;
     private final String sellOrderId;
+    private final String stockSymbol;
     private final BigDecimal executedPrice;
     private final BigDecimal executedVolume;
     private final Instant executionTime;
     private final RegularUser buyer;
     private final RegularUser seller;
 
-    public Transaction(String buyOrderId, String sellOrderId, BigDecimal executedPrice,
+    public Transaction(String buyOrderId, String sellOrderId, String stockSymbol, BigDecimal executedPrice,
             BigDecimal executedVolume, RegularUser buyer, RegularUser seller) {
         this.transactionId = UUID.randomUUID().toString();
         this.buyOrderId = buyOrderId;
         this.sellOrderId = sellOrderId;
+        this.stockSymbol = stockSymbol == null ? "" : stockSymbol.trim().toUpperCase();
         this.executedPrice = executedPrice;
         this.executedVolume = executedVolume;
         this.executionTime = Instant.now();
@@ -41,6 +43,8 @@ public class Transaction {
     public String getSellOrderId() {
         return sellOrderId;
     }
+
+    public String getStockSymbol() { return stockSymbol; }
 
     public BigDecimal getExecutedPrice() {
         return executedPrice;
