@@ -2,7 +2,7 @@ package common;
 
 import java.io.Serializable;
 
-public class Packet<T> implements Serializable {
+public class Packet<T extends Serializable> implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private PacketType type;
