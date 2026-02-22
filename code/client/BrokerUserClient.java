@@ -8,7 +8,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,25 +21,24 @@ public class BrokerUserClient extends Thread {
     private ObjectInputStream in;
     private BrokerUser agent;
 
-    public static Map<CommandComponents, String> inputParser(String inputString) {
-        Map<CommandComponents, String> commandParameters = new HashMap<>();
-        inputString = inputString.trim();
+    public static HashMap<CommandComponents, String> inputParser(String inputString) {
+
+        HashMap<CommandComponents, String> commandParameters = new HashMap<>();
+        inputString = (inputString == null) ? "" : inputString.trim();
 
         if (inputString.isEmpty()) {
-            commandParameters.put(CommandComponents.COMMAND_TYPE, "unknown");
+            commandParameters.put(CommandComponents.ERROR, "Empty command");
             return commandParameters;
         }
 
         String command = inputString.split("\\s+")[0].toLowerCase();
         commandParameters.put(CommandComponents.COMMAND_TYPE, command);
 
-        Pattern pattern;
         Matcher matcher;
 
         switch (command) {
             case "login":
-                pattern = Pattern.compile("-username (\\d{10})");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-username (\\d{10})").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.USERNAME, matcher.group(1));
                 } else {
@@ -48,8 +46,7 @@ public class BrokerUserClient extends Thread {
                     return commandParameters;
                 }
 
-                pattern = Pattern.compile("-pass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-pass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.PASS, matcher.group(1));
                 } else {
@@ -58,12 +55,8 @@ public class BrokerUserClient extends Thread {
                 }
                 break;
 
-            case "logout":
-                break;
-
             case "addregularuser":
-                pattern = Pattern.compile("-name \"([^\"]+)\"");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-name \"([^\"]+)\"").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.NAME, matcher.group(1));
                 } else {
@@ -71,8 +64,7 @@ public class BrokerUserClient extends Thread {
                     return commandParameters;
                 }
 
-                pattern = Pattern.compile("-lastname \"([^\"]+)\"");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-lastname \"([^\"]+)\"").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.LASTNAME, matcher.group(1));
                 } else {
@@ -80,8 +72,7 @@ public class BrokerUserClient extends Thread {
                     return commandParameters;
                 }
 
-                pattern = Pattern.compile("-id (\\d{10})");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-id (\\d{10})").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.ID, matcher.group(1));
                 } else {
@@ -89,28 +80,24 @@ public class BrokerUserClient extends Thread {
                     return commandParameters;
                 }
 
-                pattern = Pattern.compile("-balance (\\d+(\\.\\d+)?)");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-balance (\\d+(\\.\\d+)?)").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.BALANCE, matcher.group(1));
                 }
 
-                pattern = Pattern.compile("-postid (\\d+)");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-postid (\\d+)").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.POST_ID, matcher.group(1));
                 }
 
-                pattern = Pattern.compile("-address \"([^\"]+)\"");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-address \"([^\"]+)\"").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.ADDRESS, matcher.group(1));
                 }
                 break;
 
             case "changepass":
-                pattern = Pattern.compile("-currentpass (\\S+) -newpass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-currentpass (\\S+) -newpass ((?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,})").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.PASS, matcher.group(1));
                     commandParameters.put(CommandComponents.NEW_PASS, matcher.group(2));
@@ -120,8 +107,7 @@ public class BrokerUserClient extends Thread {
                 break;
 
             case "changeusername":
-                pattern = Pattern.compile("-id (\\d{10}) -newname \"([^\"]+)\"");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-id (\\d{10}) -newname \"([^\"]+)\"").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.ID, matcher.group(1));
                     commandParameters.put(CommandComponents.NEW_NAME, matcher.group(2));
@@ -131,8 +117,7 @@ public class BrokerUserClient extends Thread {
                 break;
 
             case "changeuserlastname":
-                pattern = Pattern.compile("-id (\\d{10}) -newlastname \"([^\"]+)\"");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-id (\\d{10}) -newlastname \"([^\"]+)\"").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.ID, matcher.group(1));
                     commandParameters.put(CommandComponents.NEW_LASTNAME, matcher.group(2));
@@ -143,8 +128,7 @@ public class BrokerUserClient extends Thread {
 
             case "ban":
             case "unban":
-                pattern = Pattern.compile("-id (\\d{10})");
-                matcher = pattern.matcher(inputString);
+                matcher = Pattern.compile("-id (\\d{10})").matcher(inputString);
                 if (matcher.find()) {
                     commandParameters.put(CommandComponents.ID, matcher.group(1));
                 } else {
@@ -152,11 +136,12 @@ public class BrokerUserClient extends Thread {
                 }
                 break;
 
+            case "logout":
             case "help":
                 break;
 
             default:
-                commandParameters.put(CommandComponents.COMMAND_TYPE, "unknown");
+                commandParameters.put(CommandComponents.COMMAND_TYPE, "Unknown command");
                 break;
         }
         return commandParameters;
@@ -186,35 +171,23 @@ public class BrokerUserClient extends Thread {
 
     private void handleUserInput() {
         Scanner scanner = new Scanner(System.in);
-        String input;
-        Map<CommandComponents, String> parsed;
         int loginAttempts = 0;
 
         System.out.println("=== Broker User Console ===");
-
-        // Show login help before first attempt
-        System.out.println("\nAvailable command for login:");
         System.out.println("login -username <national-id> -pass <password>\n");
 
         while (!isLoggedIn && loginAttempts < 5) {
+
             System.out.println("Please login (attempt " + (loginAttempts + 1) + "/5)");
             System.out.print("Command: ");
-            input = scanner.nextLine();
+            HashMap<CommandComponents, String> parsed = inputParser(scanner.nextLine());
 
-            parsed = inputParser(input);
+            if ("login".equals(parsed.get(CommandComponents.COMMAND_TYPE))
+                    && !parsed.containsKey(CommandComponents.ERROR)) {
 
-            if ("login".equals(parsed.get(CommandComponents.COMMAND_TYPE)) && !parsed.containsKey(CommandComponents.ERROR)) {
-                Map<CommandComponents, String> loginParams = new HashMap<>();
-                loginParams.put(CommandComponents.USERNAME, parsed.get(CommandComponents.USERNAME));
-                loginParams.put(CommandComponents.PASS, parsed.get(CommandComponents.PASS));
+                sendPacket(new Packet<>(PacketType.LOGIN_REQ, parsed, parsed.get(CommandComponents.USERNAME)));
 
-                Packet<Map<CommandComponents, String>> loginPacket =
-                        new Packet<>(PacketType.LOGIN_REQ, loginParams, parsed.get(CommandComponents.USERNAME));
-
-                sendPacket(loginPacket);
-
-                // Wait for login response (listener will set isLoggedIn)
-                try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+                pause(300);
 
             } else {
                 System.out.println("Login failed: " + parsed.getOrDefault(CommandComponents.ERROR, "Invalid credentials"));
@@ -231,40 +204,31 @@ public class BrokerUserClient extends Thread {
 
         while (isLoggedIn) {
             System.out.print("Broker> ");
-            input = scanner.nextLine();
+            HashMap<CommandComponents, String> parsed = inputParser(scanner.nextLine());
 
-            if (input.trim().equalsIgnoreCase("help")) {
+            /*if (input.trim().equalsIgnoreCase("help")) {
                 printDetailedHelp();
                 continue;
-            }
-
-            parsed = inputParser(input);
+            }*/
 
             if (parsed.containsKey(CommandComponents.ERROR)) {
                 System.out.println("Error: " + parsed.get(CommandComponents.ERROR));
                 continue;
             }
-
-            String cmd = parsed.get(CommandComponents.COMMAND_TYPE);
-            if ("unknown".equals(cmd)) {
-                System.out.println("Unknown command. Type 'help' for list.");
-                continue;
-            }
-
             processCommand(parsed);
         }
-
-        scanner.close();
     }
 
-    private void processCommand(Map<CommandComponents, String> parsed) {
+    private void processCommand(HashMap<CommandComponents, String> parsed) {
+
         String cmd = parsed.get(CommandComponents.COMMAND_TYPE);
-        Packet<Map<CommandComponents, String>> packet = null;
+        Packet<?> packet = null;
 
         switch (cmd) {
+
             case "logout":
                 isLoggedIn = false;
-                System.out.println("Logged out successfully.");
+                System.out.println("Logged out");
                 return;
 
             case "addregularuser":
@@ -291,14 +255,16 @@ public class BrokerUserClient extends Thread {
                 packet = new Packet<>(PacketType.UNBAN, parsed, agent.getId());
                 break;
 
+            case "help":
+                printHelp();
+                return;
+
             default:
-                System.out.println("Command not implemented yet.");
+                System.out.println("Unknown command");
                 return;
         }
 
-        if (packet != null) {
-            sendPacket(packet);
-        }
+        sendPacket(packet);
     }
 
     private void listenToServer() {
@@ -366,14 +332,15 @@ public class BrokerUserClient extends Thread {
             out.writeObject(packet);
             out.flush();
         } catch (Exception e) {
-            System.out.println("Failed to send packet: " + e.getMessage());
+            System.out.println("Send failed: " + e.getMessage());
         }
     }
 
+    private void pause(long ms) { try { Thread.sleep(ms); } catch (Exception ignored) {} }
     /**
      * Detailed help guide for Broker users.
      */
-    private void printDetailedHelp() {
+    private void printHelp() {
         System.out.println("\n" + "=".repeat(60));
         System.out.println("                   BROKER USER COMMAND GUIDE");
         System.out.println("=".repeat(60));

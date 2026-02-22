@@ -14,14 +14,13 @@ import java.util.regex.Pattern;
 
 public class AdminUserClient extends Thread {
 
-    private boolean isLoggedIn = false;
+    private volatile boolean isLoggedIn = false;
     private Socket socket;
     private ObjectOutputStream out;
     private ObjectInputStream in;
     private String adminId;
 
     public static Map<String, String> inputParser(String inputString) {
-        String command;
         Map<String, String> params = new HashMap<>();
         inputString = inputString.trim();
 
@@ -30,7 +29,7 @@ public class AdminUserClient extends Thread {
             return params;
         }
 
-        command = inputString.split("\\s+")[0].toLowerCase();
+        String command = inputString.split("\\s+")[0].toLowerCase();
         params.put("command", command);
 
         Pattern pattern;
@@ -56,8 +55,6 @@ public class AdminUserClient extends Thread {
                 break;
 
             case "logout":
-                break;
-
             case "openmarket":
             case "closemarket":
             case "viewmarketlog":
@@ -141,7 +138,6 @@ public class AdminUserClient extends Thread {
             in = new ObjectInputStream(socket.getInputStream());
 
             new Thread(this::listenToServer).start();
-
             handleUserInput();
 
         } catch (Exception e) {
@@ -156,9 +152,7 @@ public class AdminUserClient extends Thread {
         int loginAttempts = 0;
 
         System.out.println("=== Admin User Console ===");
-
-        // Show login help before first attempt
-        System.out.println("\nAvailable command for login:");
+        System.out.println("\nLogin command:");
         System.out.println("login -username <national-id> -pass <password>\n");
 
         while (!isLoggedIn && loginAttempts < 5) {
@@ -170,17 +164,16 @@ public class AdminUserClient extends Thread {
 
             if ("login".equals(parsed.get("command")) && !parsed.containsKey("error")) {
                 // Use CommandComponents enum for keys to match server expectations
-                Map<CommandComponents, String> loginParams = new HashMap<>();
+                HashMap<CommandComponents, String> loginParams = new HashMap<>();
                 loginParams.put(CommandComponents.USERNAME, parsed.get("username"));
                 loginParams.put(CommandComponents.PASS, parsed.get("password"));
 
-                Packet<Map<CommandComponents, String>> loginPacket =
+                Packet<HashMap<CommandComponents, String>> loginPacket =
                         new Packet<>(PacketType.LOGIN_REQ, loginParams, parsed.get("username"));
 
                 sendPacket(loginPacket);
 
-                // Wait a bit for login response
-                try { Thread.sleep(500); } catch (Exception e) {}
+                pause(300);
 
             } else {
                 System.out.println("Login failed: " + parsed.getOrDefault("error", "Invalid credentials"));
@@ -211,15 +204,12 @@ public class AdminUserClient extends Thread {
                 continue;
             }
 
-            String cmd = parsed.get("command");
-            processCommand(cmd, parsed);
+            processCommand(parsed.get("command"), parsed);
         }
-
-        scanner.close();
     }
 
     private void processCommand(String cmd, Map<String, String> parsed) {
-        Map<String, String> commandParams = new HashMap<>();
+        HashMap<String, String> commandParams = new HashMap<>();
         commandParams.put("adminCommand", cmd);
 
         switch (cmd) {
@@ -256,7 +246,6 @@ public class AdminUserClient extends Thread {
             case "changepass":
                 commandParams.put("currentPass", parsed.get("currentPass"));
                 commandParams.put("newPass", parsed.get("newPass"));
-                commandParams.put("action", "changePass");
                 sendPacket(new Packet<>(PacketType.CHANGE_PASS, commandParams, adminId));
                 break;
 
@@ -294,9 +283,6 @@ public class AdminUserClient extends Thread {
                 break;
 
             case VIEW_MARKET_RES:
-                System.out.println("\n[Server] " + packet.getPayload());
-                break;
-
             case CHANGE_PASS_RES:
                 System.out.println("\n[Server] " + packet.getPayload());
                 break;
@@ -309,9 +295,7 @@ public class AdminUserClient extends Thread {
                 System.out.println("\n[Unknown] Packet received: " + packet.getType());
         }
 
-        if (isLoggedIn) {
-            System.out.print("Admin> ");
-        }
+        if (isLoggedIn) System.out.print("Admin> ");
     }
 
     private void sendPacket(Packet<?> packet) {
@@ -333,5 +317,9 @@ public class AdminUserClient extends Thread {
         System.out.println("changepass -currentpass old -newpass new → Change admin password");
         System.out.println("logout                                  → Exit admin session");
         System.out.println("help                                    → Show this help message\n");
+    }
+
+    private void pause(long ms) {
+        try { Thread.sleep(ms); } catch (Exception ignored) {}
     }
 }
