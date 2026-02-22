@@ -1,5 +1,6 @@
 package server;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -11,10 +12,14 @@ public class MarketServer {
     private static final ExecutorService pool = Executors.newCachedThreadPool();
 
     public static void main(String[] args) {
-        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
-            System.out.println("Market Server is running on port " + PORT + "...");
-            System.out.println("Waiting for clients (Regular, Broker, Admin)...");
+        DatabaseManager.getInstance();
 
+        System.out.println("Database path: "
+                + new File("database.db").getAbsolutePath());
+
+        System.out.println("Market Server running on port " + PORT + "...");
+
+        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("New connection from: " + clientSocket.getInetAddress());
