@@ -1,4 +1,4 @@
-package server;
+package server.model;
 
 import domain.asset.Stock;
 import domain.order.Transaction;
@@ -23,7 +23,8 @@ public class DatabaseManager {
     public static DatabaseManager getInstance() {
         if (instance == null) {
             synchronized (DatabaseManager.class) {
-                if (instance == null) instance = new DatabaseManager();
+                if (instance == null)
+                    instance = new DatabaseManager();
             }
         }
         return instance;
@@ -35,58 +36,60 @@ public class DatabaseManager {
 
     private void createTables() {
         String createUsersTable = """
-            CREATE TABLE IF NOT EXISTS users (
-                id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                lastname TEXT NOT NULL,
-                pass TEXT NOT NULL,
-                postId TEXT,
-                address TEXT,
-                balance DECIMAL(15,2),
-                type TEXT NOT NULL,
-                banned INTEGER DEFAULT 0
-            )
-        """;
+                    CREATE TABLE IF NOT EXISTS users (
+                        id TEXT PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        lastname TEXT NOT NULL,
+                        pass TEXT NOT NULL,
+                        postId TEXT,
+                        address TEXT,
+                        balance DECIMAL(15,2),
+                        type TEXT NOT NULL,
+                        banned INTEGER DEFAULT 0
+                    )
+                """;
         String createStocksTable = """
-            CREATE TABLE IF NOT EXISTS stocks (
-                symbol TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                currentPrice DECIMAL(15,2) NOT NULL,
-                availableQuantity INTEGER NOT NULL
-            )
-        """;
-        /* String createOrdersTable = """
-            CREATE TABLE IF NOT EXISTS orders (
-                orderId TEXT PRIMARY KEY,
-                stockSymbol TEXT NOT NULL,
-                type TEXT NOT NULL,
-                ownerId TEXT NOT NULL,
-                price DECIMAL(15,2) NOT NULL,
-                originalVolume INTEGER NOT NULL,
-                remainingVolume INTEGER NOT NULL,
-                status TEXT NOT NULL,
-                timestamp INTEGER NOT NULL,
-                FOREIGN KEY(stockSymbol) REFERENCES stocks(symbol),
-                FOREIGN KEY(ownerId) REFERENCES users(id)
-            )
-        """; */
+                    CREATE TABLE IF NOT EXISTS stocks (
+                        symbol TEXT PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        currentPrice DECIMAL(15,2) NOT NULL,
+                        availableQuantity INTEGER NOT NULL
+                    )
+                """;
+        /*
+         * String createOrdersTable = """
+         * CREATE TABLE IF NOT EXISTS orders (
+         * orderId TEXT PRIMARY KEY,
+         * stockSymbol TEXT NOT NULL,
+         * type TEXT NOT NULL,
+         * ownerId TEXT NOT NULL,
+         * price DECIMAL(15,2) NOT NULL,
+         * originalVolume INTEGER NOT NULL,
+         * remainingVolume INTEGER NOT NULL,
+         * status TEXT NOT NULL,
+         * timestamp INTEGER NOT NULL,
+         * FOREIGN KEY(stockSymbol) REFERENCES stocks(symbol),
+         * FOREIGN KEY(ownerId) REFERENCES users(id)
+         * )
+         * """;
+         */
         String createTransactionsTable = """
-            CREATE TABLE IF NOT EXISTS transactions (
-                transactionId TEXT PRIMARY KEY,
-                buyOrderId TEXT NOT NULL,
-                sellOrderId TEXT NOT NULL,
-                stockSymbol TEXT NOT NULL,
-                executedPrice DECIMAL(15,2) NOT NULL,
-                executedVolume DECIMAL(15,2) NOT NULL,
-                executionTime INTEGER NOT NULL,
-                buyerId TEXT,
-                sellerId TEXT
-            )
-        """;
+                    CREATE TABLE IF NOT EXISTS transactions (
+                        transactionId TEXT PRIMARY KEY,
+                        buyOrderId TEXT NOT NULL,
+                        sellOrderId TEXT NOT NULL,
+                        stockSymbol TEXT NOT NULL,
+                        executedPrice DECIMAL(15,2) NOT NULL,
+                        executedVolume DECIMAL(15,2) NOT NULL,
+                        executionTime INTEGER NOT NULL,
+                        buyerId TEXT,
+                        sellerId TEXT
+                    )
+                """;
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
             stmt.execute(createUsersTable);
             stmt.execute(createStocksTable);
-//            stmt.execute(createOrdersTable);
+            // stmt.execute(createOrdersTable);
             stmt.execute(createTransactionsTable);
         } catch (SQLException e) {
             // If driver not present at runtime, ignore gracefully
@@ -146,7 +149,8 @@ public class DatabaseManager {
         try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, id);
             ResultSet rs = pstmt.executeQuery();
-            if (!rs.next()) return null;
+            if (!rs.next())
+                return null;
 
             String type = rs.getString("type");
             String name = rs.getString("name");
@@ -224,7 +228,9 @@ public class DatabaseManager {
     public List<Stock> getAllStocks() {
         List<Stock> stocks = new ArrayList<>();
         String sql = "SELECT * FROM stocks";
-        try (Connection conn = getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = getConnection();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 String symbol = rs.getString("symbol");
                 String name = rs.getString("name");
@@ -276,7 +282,8 @@ public class DatabaseManager {
                 RegularUser buyer = buyerId == null ? null : (RegularUser) findUserById(buyerId);
                 RegularUser seller = sellerId == null ? null : (RegularUser) findUserById(sellerId);
                 list.add(new Transaction(buyId, sellId, symbol, price, volume, buyer, seller));
-                // Need to set transactionId and executionTime via reflection or add setter? We'll assume Transaction has appropriate setters or constructor.
+                // Need to set transactionId and executionTime via reflection or add setter?
+                // We'll assume Transaction has appropriate setters or constructor.
                 // For simplicity, we'll not reconstruct full objects here.
             }
         } catch (SQLException e) {
