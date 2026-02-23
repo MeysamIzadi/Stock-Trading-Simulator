@@ -7,6 +7,8 @@ import common.dto.CancelOrderDTO;
 import server.model.MarketStatus;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import server.service.RegularUserService;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RegularUserServiceTest {

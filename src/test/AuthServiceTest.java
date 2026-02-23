@@ -6,6 +6,8 @@ import common.dto.AuthDTO;
 import org.junit.jupiter.api.Test;
 import server.service.AuthService;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class AuthServiceTest {
 
     @Test
