@@ -47,7 +47,7 @@ public class BrokerUserApp {
         String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
 
         if (!nationalId.matches(nationalIdRegex)) {
-            System.out.println("Invalid Broker ID. Must be 10 digits.");
+            System.out.println("|| Invalid Broker ID. Must be 10 digits.");
             authenticateBroker();
             return;
         }
@@ -82,14 +82,14 @@ public class BrokerUserApp {
         Packet<?> response;
 
         System.out.println("=====================Broker Requests======================");
-        System.out.println("1. Add Regular User");
-        System.out.println("2. Update Regular User");
-        System.out.println("3. Ban Regular User");
-        System.out.println("4. Unban Regular User");
-        System.out.println("5. Change My Password");
-        System.out.println("6. Deposit to an User Wallet");
-        System.out.println("7. Monitor User Transactions");
-        System.out.println("8. Logout");
+        System.out.println("|| 1. Add Regular User");
+        System.out.println("|| 2. Update Regular User");
+        System.out.println("|| 3. Ban Regular User");
+        System.out.println("|| 4. Unban Regular User");
+        System.out.println("|| 5. Change My Password");
+        System.out.println("|| 6. Deposit to an User Wallet");
+        System.out.println("|| 7. Monitor User Transactions");
+        System.out.println("|| 8. Logout");
 
         String choice = getUserInput("|| Enter your choice: ");
         try {
@@ -105,7 +105,7 @@ public class BrokerUserApp {
                     while (true) {
                         regId = getUserInput("|| Enter Regular User ID (10 digits): ");
                         if (!regId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid User ID. Must be 10 digits.");
+                            System.out.println("|| Invalid User ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -113,7 +113,7 @@ public class BrokerUserApp {
                     while (true) {
                         regName = getUserInput("|| Enter user name: ");
                         if (regName.trim().isEmpty()) {
-                            System.out.println("Name cannot be empty.");
+                            System.out.println("|| Name cannot be empty.");
                             continue;
                         }
                         break;
@@ -121,7 +121,7 @@ public class BrokerUserApp {
                     while (true) {
                         regLastName = getUserInput("|| Enter user last name: ");
                         if (regLastName.trim().isEmpty()) {
-                            System.out.println("Last name cannot be empty.");
+                            System.out.println("|| Last name cannot be empty.");
                             continue;
                         }
                         break;
@@ -129,7 +129,7 @@ public class BrokerUserApp {
                     while (true) {
                         postId = getUserInput("|| Enter post ID (10 digits): ");
                         if (!postId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid post ID. Must be 10 digits.");
+                            System.out.println("|| Invalid post ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -139,7 +139,7 @@ public class BrokerUserApp {
                         if (!regPassword
                                 .matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$")) {
                             System.out.println(
-                                    "Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
+                                    "|| Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
                             continue;
                         }
                         break;
@@ -148,7 +148,8 @@ public class BrokerUserApp {
                     while (true) {
                         initialDepositStr = getUserInput("|| Enter initial deposit amount: ");
                         if (!initialDepositStr.matches("^\\d+(\\.\\d{1,2})?$")) {
-                            System.out.println("Invalid amount. Must be a valid number with up to 2 decimal places.");
+                            System.out
+                                    .println("|| Invalid amount. Must be a valid number with up to 2 decimal places.");
                             continue;
                         }
                         break;
@@ -165,7 +166,7 @@ public class BrokerUserApp {
                     while (true) {
                         regId = getUserInput("|| Enter Regular User ID to update: ");
                         if (!regId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid User ID. Must be 10 digits.");
+                            System.out.println("|| Invalid User ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -173,7 +174,7 @@ public class BrokerUserApp {
                     while (true) {
                         regName = getUserInput("|| Enter new user name: ");
                         if (regName.trim().isEmpty()) {
-                            System.out.println("Name cannot be empty.");
+                            System.out.println("|| Name cannot be empty.");
                             continue;
                         }
                         break;
@@ -181,7 +182,7 @@ public class BrokerUserApp {
                     while (true) {
                         regLastName = getUserInput("|| Enter new user last name: ");
                         if (regLastName.trim().isEmpty()) {
-                            System.out.println("Last name cannot be empty.");
+                            System.out.println("|| Last name cannot be empty.");
                             continue;
                         }
                         break;
@@ -189,7 +190,7 @@ public class BrokerUserApp {
                     while (true) {
                         postId = getUserInput("|| Enter new post ID (10 digits): ");
                         if (!postId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid post ID. Must be 10 digits.");
+                            System.out.println("|| Invalid post ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -199,7 +200,7 @@ public class BrokerUserApp {
                         if (!regPassword
                                 .matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$")) {
                             System.out.println(
-                                    "Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
+                                    "|| Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
                             continue;
                         }
                         break;
@@ -215,7 +216,7 @@ public class BrokerUserApp {
                     while (true) {
                         regId = getUserInput("|| Enter Regular User ID to BAN: ");
                         if (!regId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid User ID. Must be 10 digits.");
+                            System.out.println("|| Invalid User ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -230,7 +231,7 @@ public class BrokerUserApp {
                     while (true) {
                         regId = getUserInput("|| Enter Regular User ID to UNBAN: ");
                         if (!regId.matches("^\\d{10}$")) {
-                            System.out.println("Invalid User ID. Must be 10 digits.");
+                            System.out.println("|| Invalid User ID. Must be 10 digits.");
                             continue;
                         }
                         break;
@@ -248,7 +249,7 @@ public class BrokerUserApp {
                         if (!newPassword
                                 .matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$")) {
                             System.out.println(
-                                    "Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
+                                    "|| Invalid password. Must contain at least 8 characters, uppercase, lowercase, digit, and special character.");
                             continue;
                         }
                         break;
@@ -306,7 +307,7 @@ public class BrokerUserApp {
                     break;
             }
         } catch (NumberFormatException e) {
-            System.out.println("Invalid choice. Please enter a number between 1 and 6.");
+            System.out.println("|| Invalid choice. Please enter a number between 1 and 14.");
             getRequest();
             return;
         }
@@ -325,7 +326,7 @@ public class BrokerUserApp {
     }
 
     public String getUserInput(String prompt) {
-        System.out.printf("%-25s", prompt);
+        System.out.printf("|| %-25s", prompt);
         return scanner.nextLine();
     }
 
