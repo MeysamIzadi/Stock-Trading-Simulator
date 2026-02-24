@@ -605,18 +605,46 @@ public class RegularUserService {
 
     private static Packet<?> viewStocks() {
         ArrayList<StockDTO> stocksList = new ArrayList<>();
-        String sql = "SELECT symbol, name, price, quantity FROM stocks";
+
+        // کوئری ترکیبی برای استخراج کمترین قیمت و مجموع سهام موجود (عرضه اولیه + صف
+        // فروش کاربران)
+        String sql = "SELECT " +
+                "s.symbol, s.name, s.price AS ipo_price, s.quantity AS ipo_qty, " +
+                "MIN(o.price) AS lowest_ask, SUM(o.quantity) AS secondary_qty " +
+                "FROM stocks s " +
+                "LEFT JOIN orders o ON s.symbol = o.stock_symbol AND o.type = 'SELL' AND o.quantity > 0 " +
+                "GROUP BY s.symbol, s.name, s.price, s.quantity";
 
         try (Connection conn = DatabaseManager.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql);
                 ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
-                StockDTO stock = new StockDTO(
-                        rs.getString("symbol"),
-                        rs.getString("name"),
-                        rs.getBigDecimal("price"),
-                        rs.getInt("quantity"));
+                String symbol = rs.getString("symbol");
+                String name = rs.getString("name");
+                double ipoPrice = rs.getDouble("ipo_price");
+                int ipoQty = rs.getInt("ipo_qty");
+
+                // خواندن کمترین قیمت از سفارشات فروش ثانویه
+                double lowestAsk = rs.getDouble("lowest_ask");
+                boolean hasSecondaryOrders = !rs.wasNull(); // بررسی اینکه آیا اصلا سفارش فروشی در بازار هست؟
+                int secondaryQty = rs.getInt("secondary_qty");
+
+                double finalPrice = ipoPrice;
+                // محاسبه کل سهم‌های موجود در بازار برای این نماد
+                int totalQty = ipoQty + (hasSecondaryOrders ? secondaryQty : 0);
+
+                // منطق پیدا کردن کمترین قیمت واقعی
+                if (ipoQty > 0 && hasSecondaryOrders) {
+                    finalPrice = Math.min(ipoPrice, lowestAsk); // اگر هم عرضه اولیه هست هم کاربری می‌فروشد، ارزان‌ترین
+                                                                // را انتخاب کن
+                } else if (ipoQty == 0 && hasSecondaryOrders) {
+                    finalPrice = lowestAsk; // اگر عرضه اولیه تمام شده، فقط قیمت فروشنده ثانویه را نشان بده
+                }
+                // اگر (ipoQty == 0) و کسی هم فروشنده نبود، همان قیمت ipoPrice به عنوان تاریخچه
+                // نمایش داده می‌شود ولی تعداد 0 خواهد بود.
+
+                StockDTO stock = new StockDTO(symbol, name, finalPrice, totalQty);
                 stocksList.add(stock);
             }
 

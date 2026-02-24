@@ -103,7 +103,7 @@ public class RegularUserApp {
         try {
             int choiceNum = Integer.parseInt(choice);
             if (choiceNum < 1 || choiceNum > 14) {
-                System.out.println("Invalid choice. Please enter a number between 1 and 14.");
+                System.out.println("|| Invalid choice. Please enter a number between 1 and 14.");
                 getRequest();
                 return;
             }
@@ -115,7 +115,7 @@ public class RegularUserApp {
                     response = (Packet<String>) receivePacket();
                     if (response != null && response.getPayload() instanceof String) {
                         response = (Packet<String>) response;
-                        System.out.println("Market Status: " + response.getPayload());
+                        System.out.println("|| Market Status: " + response.getPayload());
                     }
                     break;
 
@@ -197,8 +197,8 @@ public class RegularUserApp {
                     break;
 
                 case SELL_STOCK:
-                    String sellStockSymbol = getUserInput("Enter stock name to sell: ");
-                    int sellQuantity = Integer.parseInt(getUserInput("Enter quantity to sell: "));
+                    String sellStockSymbol = getUserInput("|| Enter stock symbol to sell: ");
+                    int sellQuantity = Integer.parseInt(getUserInput("|| Enter quantity to sell: "));
                     BigDecimal sellPrice = new BigDecimal(getUserInput("|| Enter your proposed price ($): "));
                     sendPacket(new Packet(PacketType.SELL_STOCK,
                             new BuySellDTO(sellStockSymbol, sellQuantity, sellPrice), userId,
@@ -206,9 +206,9 @@ public class RegularUserApp {
                     response = receivePacket();
                     if (response != null && response.getPayload() instanceof String) {
                         response = (Packet<String>) response;
-                        System.out.println(response.getPayload());
+                        System.out.println("|| " + response.getPayload());
                     } else {
-                        System.out.println("Recived no response or unexpected form server");
+                        System.out.println("|| Received no response or unexpected form server");
                     }
                     break;
 
@@ -298,7 +298,7 @@ public class RegularUserApp {
                     sendPacket(new Packet(PacketType.CHANGE_PASSWORD, new ChangePasswordDTO(oldPassword, newPassword),
                             userId, token));
                     response = (Packet<String>) receivePacket();
-                    System.out.println(response.getPayload());
+                    System.out.println("|| " + response.getPayload());
                     break;
                 //
                 case VIEW_ORDERS:
@@ -381,7 +381,7 @@ public class RegularUserApp {
                         response = (Packet<String>) response;
                         System.out.println(response.getPayload());
                     } else {
-                        System.out.println("Recived no response or unexpected form server");
+                        System.out.println("|| Recived no response or unexpected form server");
                     }
                     break;
 
@@ -389,7 +389,7 @@ public class RegularUserApp {
                     break;
             }
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter a number between 1 and 9.");
+            System.out.println("|| Invalid input. Please enter a number between 1 and 14.");
             getRequest();
             return;
         }
@@ -398,7 +398,7 @@ public class RegularUserApp {
             getRequest();
             return;
         } else {
-            System.out.println("The program terminated");
+            System.out.println("|| The program terminated");
             try {
                 if (socket != null && !socket.isClosed())
                     socket.close();

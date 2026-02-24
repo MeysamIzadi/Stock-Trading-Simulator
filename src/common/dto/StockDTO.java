@@ -1,31 +1,17 @@
 package common.dto;
 
-import java.math.BigDecimal;
-
+// ارث‌بری از کلاس Asset
 public class StockDTO extends Asset {
-    private static final long serialVersionUID = 1L;
-
-    private String symbol;
-    private String name;
-    private BigDecimal price;
+    private double price;
     private int quantity;
 
-    public StockDTO(String symbol, String name, BigDecimal price, int quantity) {
-        super(symbol, name);
+    public StockDTO(String symbol, String name, double price, int quantity) {
+        super(symbol, name); // ارسال نماد و نام به کلاس پدر
         this.price = price;
         this.quantity = quantity;
     }
 
-    // Getters
-    // public String getSymbol() {
-    // return symbol;
-    // }
-
-    // public String getName() {
-    // return name;
-    // }
-
-    public BigDecimal getPrice() {
+    public double getPrice() {
         return price;
     }
 
