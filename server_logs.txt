@@ -824,3 +824,121 @@ Feb 24, 2026 3:21:32 PM server.util.ServerLogger info
 INFO: RegularUserService processing: SELL_STOCK for user: 3333333333
 Feb 24, 2026 3:21:32 PM server.util.ServerLogger info
 INFO: Sent packet [ERROR] to /127.0.0.1:51668
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: Database tables verified/created successfully.
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: Default Admin account checked.
+Feb 24, 2026 3:22:26 PM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
+Feb 24, 2026 3:22:31 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:64324
+Feb 24, 2026 3:22:31 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:64324
+Feb 24, 2026 3:22:41 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserApp]
+Feb 24, 2026 3:22:41 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserApp]
+Feb 24, 2026 3:22:41 PM server.util.ServerLogger info
+INFO: Token generated for user: 2222222222
+Feb 24, 2026 3:22:41 PM server.util.ServerLogger info
+INFO: Successful login for user: 2222222222 as REGULAR
+Feb 24, 2026 3:22:41 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:64324
+Feb 24, 2026 3:22:46 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 3:22:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 3:22:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 3:22:46 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:64324
+Feb 24, 2026 3:22:59 PM server.util.ServerLogger info
+INFO: Received packet [SELL_STOCK] from [2222222222]
+Feb 24, 2026 3:22:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [SELL_STOCK] from sender: [2222222222]
+Feb 24, 2026 3:22:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: SELL_STOCK for user: 2222222222
+Feb 24, 2026 3:22:59 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:64324
+Feb 24, 2026 3:23:10 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:59897
+Feb 24, 2026 3:23:10 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:59897
+Feb 24, 2026 3:23:17 PM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 3:23:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 3:23:17 PM server.util.ServerLogger info
+INFO: Token generated for user: 8888888888
+Feb 24, 2026 3:23:17 PM server.util.ServerLogger info
+INFO: Successful login for user: 8888888888 as ADMIN
+Feb 24, 2026 3:23:17 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:59897
+Feb 24, 2026 3:23:20 PM server.util.ServerLogger info
+INFO: Received packet [OPEN_MARKET] from [8888888888]
+Feb 24, 2026 3:23:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [OPEN_MARKET] from sender: [8888888888]
+Feb 24, 2026 3:23:20 PM server.util.ServerLogger info
+INFO: AdminService is processing request: OPEN_MARKET
+Feb 24, 2026 3:23:20 PM server.util.ServerLogger info
+INFO: Market was OPENED by admin: 8888888888
+Feb 24, 2026 3:23:20 PM server.util.ServerLogger info
+INFO: Sent packet [OPEN_MARKET] to /127.0.0.1:59897
+Feb 24, 2026 3:23:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 3:23:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 3:23:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 3:23:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:64324
+Feb 24, 2026 3:23:48 PM server.util.ServerLogger info
+INFO: Received packet [SELL_STOCK] from [2222222222]
+Feb 24, 2026 3:23:48 PM server.util.ServerLogger info
+INFO: Routing packet type: [SELL_STOCK] from sender: [2222222222]
+Feb 24, 2026 3:23:48 PM server.util.ServerLogger info
+INFO: RegularUserService processing: SELL_STOCK for user: 2222222222
+Feb 24, 2026 3:23:48 PM server.util.ServerLogger info
+INFO: SELL request processed for user 2222222222. Pending: 3
+Feb 24, 2026 3:23:48 PM server.util.ServerLogger info
+INFO: Sent packet [SELL_STOCK] to /127.0.0.1:64324
+Feb 24, 2026 3:23:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 3:23:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 3:23:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 3:23:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:64324
+Feb 24, 2026 3:24:09 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:51640
+Feb 24, 2026 3:24:09 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:51640
+Feb 24, 2026 3:24:16 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserApp]
+Feb 24, 2026 3:24:16 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserApp]
+Feb 24, 2026 3:24:16 PM server.util.ServerLogger info
+INFO: Token generated for user: 3333333333
+Feb 24, 2026 3:24:16 PM server.util.ServerLogger info
+INFO: Successful login for user: 3333333333 as REGULAR
+Feb 24, 2026 3:24:16 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:51640
+Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [3333333333]
+Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [3333333333]
+Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 3333333333
+Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:51640
