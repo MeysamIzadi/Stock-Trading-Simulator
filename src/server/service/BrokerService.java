@@ -42,6 +42,8 @@ public class BrokerService {
             case BROKER_VIEW_TRANSACTIONS:
                 return viewUserTransactions(packet);
 
+            case BROKER_VIEW_REGULAR_USERS:
+                return viewRegularUsers();
             default:
                 return new Packet<>(PacketType.ERROR, "Action not fully implemented in BrokerService yet.", "Server");
         }
@@ -240,6 +242,31 @@ public class BrokerService {
         } catch (SQLException e) {
             ServerLogger.severe("Database error viewing transactions for user " + targetUserId, e); // add by copilot
             return new Packet<>(PacketType.ERROR, "Failed to load transactions.", "Server");
+        }
+    }
+
+    private static Packet<?> viewRegularUsers() {
+        java.util.ArrayList<common.dto.UserDTO> usersList = new java.util.ArrayList<>();
+        String sql = "SELECT national_id, name, last_name, role, is_banned FROM users WHERE role = 'REGULAR'";
+
+        try (Connection conn = DatabaseManager.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                common.dto.UserDTO user = new common.dto.UserDTO(
+                        rs.getString("national_id"),
+                        rs.getString("name"),
+                        rs.getString("last_name"),
+                        rs.getString("role"),
+                        rs.getBoolean("is_banned"));
+                usersList.add(user);
+            }
+            return new Packet<>(PacketType.BROKER_VIEW_REGULAR_USERS, usersList, "Server");
+
+        } catch (SQLException e) {
+            ServerLogger.severe("Database error viewing regular users for broker", e);
+            return new Packet<>(PacketType.ERROR, "Failed to load regular users.", "Server");
         }
     }
 }

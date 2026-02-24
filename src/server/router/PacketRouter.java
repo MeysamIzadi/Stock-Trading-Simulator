@@ -60,6 +60,7 @@ public class PacketRouter {
                 case CHANGE_BROKER_PASS:
                 case DEPOSIT_TO_USER:
                 case BROKER_VIEW_TRANSACTIONS:
+                case BROKER_VIEW_REGULAR_USERS:
                     return server.service.BrokerService.handle(packet);
 
                 // ------- Regular / Shared Requests -------

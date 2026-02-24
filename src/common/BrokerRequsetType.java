@@ -8,7 +8,8 @@ public enum BrokerRequsetType {
     CHANGE_PASS(5),
     DEPOSIT_TO_USER(6),
     VIEW_USER_TRANSACTIONS(7),
-    LOGOUT(8);
+    VIEW_REGULAR_USERS(8),
+    LOGOUT(9);
 
     private final int value;
 

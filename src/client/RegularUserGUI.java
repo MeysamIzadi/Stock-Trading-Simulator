@@ -118,7 +118,7 @@ public class RegularUserGUI extends JFrame {
 
         JButton loginBtn = new JButton("Login");
         loginBtn.setBackground(new Color(70, 130, 180));
-        loginBtn.setForeground(Color.WHITE);
+        loginBtn.setForeground(Color.BLACK);
         loginBtn.setFocusPainted(false);
         gbc.gridx = 0;
         gbc.gridy = 3;
@@ -190,6 +190,7 @@ public class RegularUserGUI extends JFrame {
         balanceLabel.setFont(new Font("Arial", Font.BOLD, 14));
 
         JButton logoutBtn = new JButton("Logout");
+        logoutBtn.setForeground(Color.BLACK);
         logoutBtn.addActionListener(e -> logout());
 
         JPanel topLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 0));

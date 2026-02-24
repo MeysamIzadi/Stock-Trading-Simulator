@@ -374,6 +374,7 @@ public class RegularUserApp {
                 //
                 case VIEW_STOCK_LOGS:
                     exportPortfolioData();
+                    break;
                 case LOGOUT:
                     sendPacket(new Packet(PacketType.LOGOUT, null, userId, token));
                     response = receivePacket();

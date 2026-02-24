@@ -89,13 +89,14 @@ public class BrokerUserApp {
         System.out.println("|| 5. Change My Password");
         System.out.println("|| 6. Deposit to an User Wallet");
         System.out.println("|| 7. Monitor User Transactions");
-        System.out.println("|| 8. Logout");
+        System.out.println("|| 8. View Regular Users");
+        System.out.println("|| 9. Logout");
 
         String choice = getUserInput("|| Enter your choice: ");
         try {
             int choiceInt = Integer.parseInt(choice);
-            // انتخاب‌ها بین 1 تا 8 است (گزینه لاگین در تابع قبل هندل شد)
-            if (choiceInt < 1 || choiceInt > 8) {
+            // انتخاب‌ها بین 1 تا 9 است (گزینه لاگین در تابع قبل هندل شد)
+            if (choiceInt < 1 || choiceInt > 9) {
                 throw new NumberFormatException();
             }
             request = BrokerRequsetType.values()[choiceInt - 1];
@@ -297,6 +298,38 @@ public class BrokerUserApp {
                     }
                     break;
                 //
+
+                case VIEW_REGULAR_USERS:
+                    sendPacket(new Packet<>(PacketType.BROKER_VIEW_REGULAR_USERS, null, this.brokerId, token));
+                    Packet<?> rawUsersResponse = receivePacket();
+
+                    if (rawUsersResponse.getType() == PacketType.ERROR) {
+                        System.out.println("|| Error: " + rawUsersResponse.getPayload());
+                    } else if (rawUsersResponse.getPayload() instanceof java.util.ArrayList) {
+                        @SuppressWarnings("unchecked")
+                        java.util.ArrayList<common.dto.UserDTO> users = (java.util.ArrayList<common.dto.UserDTO>) rawUsersResponse
+                                .getPayload();
+
+                        System.out
+                                .println("\n|| =========================== REGULAR USERS ===========================");
+                        System.out.printf("|| %-12s | %-12s | %-15s | %-10s | %-8s\n", "National ID", "Name",
+                                "Last Name", "Role", "Status");
+                        System.out.println("|| --------------------------------------------------------------------");
+
+                        if (users.isEmpty()) {
+                            System.out.println("|| No regular users found in the system.");
+                        } else {
+                            for (common.dto.UserDTO user : users) {
+                                String status = user.isBanned() ? "BANNED" : "ACTIVE";
+                                System.out.printf("|| %-12s | %-12s | %-15s | %-10s | %-8s\n",
+                                        user.getNationalId(), user.getName(), user.getLastName(), user.getRole(),
+                                        status);
+                            }
+                        }
+                        System.out.println("|| ====================================================================\n");
+                    }
+                    break;
+
                 case LOGOUT:
                     sendPacket(new Packet<>(PacketType.LOGOUT, null, this.brokerId, token));
                     response = (Packet<String>) receivePacket();

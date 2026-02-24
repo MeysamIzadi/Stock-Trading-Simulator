@@ -942,3 +942,463 @@ Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
 INFO: RegularUserService processing: VIEW_STOCKS for user: 3333333333
 Feb 24, 2026 3:24:23 PM server.util.ServerLogger info
 INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:51640
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: Database tables verified/created successfully.
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: Default Admin account checked.
+Feb 24, 2026 4:38:19 PM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
+Feb 24, 2026 4:38:43 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:52150
+Feb 24, 2026 4:38:43 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:52150
+Feb 24, 2026 4:38:54 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserApp]
+Feb 24, 2026 4:38:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserApp]
+Feb 24, 2026 4:38:54 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 4:38:54 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 4:38:54 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:52150
+Feb 24, 2026 4:38:58 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:38:58 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:38:58 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:38:58 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52150
+Feb 24, 2026 4:41:56 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:52443
+Feb 24, 2026 4:41:56 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:52443
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserGUI]
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserGUI]
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:30 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:30 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:30 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:39 PM server.util.ServerLogger info
+INFO: Received packet [BAN_REGULAR_USER] from [1111111111]
+Feb 24, 2026 4:42:39 PM server.util.ServerLogger info
+INFO: Routing packet type: [BAN_REGULAR_USER] from sender: [1111111111]
+Feb 24, 2026 4:42:39 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BAN_REGULAR_USER from Broker: 1111111111
+Feb 24, 2026 4:42:39 PM server.util.ServerLogger info
+INFO: User 2222222222 was BANNED by Broker: 1111111111
+Feb 24, 2026 4:42:39 PM server.util.ServerLogger info
+INFO: Sent packet [BAN_REGULAR_USER] to /127.0.0.1:52443
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:42:50 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:42:50 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:42:50 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:42:50 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:00 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:00 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:00 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:00 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:30 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:30 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:30 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:43:50 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:43:50 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:43:50 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:43:50 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:00 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:00 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:00 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:00 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 4:44:17 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 4:44:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:30 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:30 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:30 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:44:50 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:44:50 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:44:50 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:44:50 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:00 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:00 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:00 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:00 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:30 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:30 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:30 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:45:50 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:45:50 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:45:50 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:45:50 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:00 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:00 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:00 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:00 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:20 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:30 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:30 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:30 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:40 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:40 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:40 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:40 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:46:50 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:46:50 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:46:50 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:46:50 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:00 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:00 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:00 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:00 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:10 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:10 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:10 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:10 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:20 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:21 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:21 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:31 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:31 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:31 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:31 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:41 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:41 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:41 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:41 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:47:51 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:47:51 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:47:51 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:47:51 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:48:01 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:48:01 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:48:01 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:48:01 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:48:11 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:48:11 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:48:11 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:48:11 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:48:21 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:48:21 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:48:21 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:48:21 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:48:31 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:48:31 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:48:31 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:48:31 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52443
+Feb 24, 2026 4:48:35 PM server.util.ServerLogger info
+INFO: Received packet [LOGOUT] from [1111111111]
+Feb 24, 2026 4:48:35 PM server.util.ServerLogger info
+INFO: Routing packet type: [LOGOUT] from sender: [1111111111]
+Feb 24, 2026 4:48:35 PM server.util.ServerLogger info
+INFO: Token removed securely.
+Feb 24, 2026 4:48:35 PM server.util.ServerLogger info
+INFO: Sent packet [LOGOUT] to /127.0.0.1:52443
+Feb 24, 2026 4:48:35 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:52443
+Feb 24, 2026 4:48:36 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:52443
+Feb 24, 2026 4:48:39 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:57836
+Feb 24, 2026 4:48:39 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:57836
+Feb 24, 2026 4:48:52 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserGUI]
+Feb 24, 2026 4:48:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserGUI]
+Feb 24, 2026 4:48:52 PM server.util.ServerLogger info
+INFO: Login failed: Wrong password for user 1111111111
+Feb 24, 2026 4:48:52 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:57836
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserGUI]
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserGUI]
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:57836
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 4:49:04 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:57836
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Received packet [LOGOUT] from [1111111111]
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Routing packet type: [LOGOUT] from sender: [1111111111]
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Token removed securely.
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Sent packet [LOGOUT] to /127.0.0.1:57836
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:57836
+Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:57836
