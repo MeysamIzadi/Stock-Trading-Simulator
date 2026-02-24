@@ -3,6 +3,7 @@ package client;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.math.BigDecimal;
 import java.net.Socket;
 import java.util.Scanner;
 
@@ -154,7 +155,7 @@ public class BrokerUserApp {
                     }
                     sendPacket(new Packet<>(PacketType.ADD_REGULAR_USER,
                             new AddRegularUserDTO(regId, regName, regLastName, regPassword, postId,
-                                    Double.parseDouble(initialDepositStr)),
+                                    new BigDecimal(initialDepositStr)),
                             this.brokerId, token));
                     response = (Packet<String>) receivePacket();
                     System.out.println("|| Response from server: " + response.getPayload());
@@ -263,7 +264,7 @@ public class BrokerUserApp {
                 case DEPOSIT_TO_USER:
                     String targetRegId = getUserInput("|| Enter Regular User ID to deposit: ");
                     try {
-                        double depositAmount = Double.parseDouble(getUserInput("|| Enter amount to deposit ($): "));
+                        BigDecimal depositAmount = new BigDecimal(getUserInput("|| Enter amount to deposit ($): "));
                         sendPacket(new Packet<>(PacketType.DEPOSIT_TO_USER,
                                 new common.dto.FinancialDTO(targetRegId, depositAmount), this.brokerId, token));
                         response = receivePacket();

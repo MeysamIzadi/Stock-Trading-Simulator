@@ -11,6 +11,7 @@ import server.model.DatabaseManager;
 import server.model.MarketStatus;
 import server.service.RegularUserService;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
@@ -30,7 +31,7 @@ public class RegularUserServiceTest {
                 pstmt.setString(1, "test_user_999");
                 pstmt.setString(2, "pass");
                 pstmt.setString(3, "REGULAR");
-                pstmt.setDouble(4, 5000.0);
+                pstmt.setBigDecimal(4, BigDecimal.valueOf(5000.0));
                 pstmt.executeUpdate();
             }
 
@@ -39,7 +40,7 @@ public class RegularUserServiceTest {
                     "INSERT OR IGNORE INTO stocks (symbol, name, price, quantity) VALUES (?, ?, ?, ?)")) {
                 pstmt.setString(1, "TEST_STK");
                 pstmt.setString(2, "Test Stock Inc.");
-                pstmt.setDouble(3, 150.0);
+                pstmt.setBigDecimal(3, BigDecimal.valueOf(150.0));
                 pstmt.setInt(4, 100);
                 pstmt.executeUpdate();
             }
@@ -67,7 +68,7 @@ public class RegularUserServiceTest {
     @Test
     public void testBuyStock_Success_HappyPath() {
         // Arrange: valid user buys 10 shares of TEST_STK at 150.0 ($1500 total)
-        BuySellDTO buyDto = new BuySellDTO("TEST_STK", 10, 150.0);
+        BuySellDTO buyDto = new BuySellDTO("TEST_STK", 10, BigDecimal.valueOf(150.0));
         Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK, buyDto, "test_user_999");
 
         // Act
@@ -81,7 +82,7 @@ public class RegularUserServiceTest {
     public void testBuyStock_MarketClosed() {
         MarketStatus.setOpen(false);
         Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK,
-                new BuySellDTO("TEST_STK", 10, 150.0), "test_user_999");
+                new BuySellDTO("TEST_STK", 10, BigDecimal.valueOf(150.0)), "test_user_999");
 
         Packet<?> response = RegularUserService.handle(packet);
 
@@ -92,7 +93,7 @@ public class RegularUserServiceTest {
     @Test
     public void testBuyStock_NegativeQuantity() {
         Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK,
-                new BuySellDTO("TEST_STK", -50, 150.0), "test_user_999");
+                new BuySellDTO("TEST_STK", -50, BigDecimal.valueOf(150.0)), "test_user_999");
 
         Packet<?> response = RegularUserService.handle(packet);
 

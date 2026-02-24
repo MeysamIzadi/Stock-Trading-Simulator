@@ -1,6 +1,7 @@
 package common.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 public class PortfolioDTO implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -8,9 +9,9 @@ public class PortfolioDTO implements Serializable {
     private String stockSymbol;
     private String stockName;
     private int quantity;
-    private double currentPrice;
+    private BigDecimal currentPrice;
 
-    public PortfolioDTO(String stockSymbol, String stockName, int quantity, double currentPrice) {
+    public PortfolioDTO(String stockSymbol, String stockName, int quantity, BigDecimal currentPrice) {
         this.stockSymbol = stockSymbol;
         this.stockName = stockName;
         this.quantity = quantity;
@@ -30,12 +31,12 @@ public class PortfolioDTO implements Serializable {
         return quantity;
     }
 
-    public double getCurrentPrice() {
+    public BigDecimal getCurrentPrice() {
         return currentPrice;
     }
 
     // محاسبه ارزش کل این سهم در پورتفوی
-    public double getTotalValue() {
-        return quantity * currentPrice;
+    public BigDecimal getTotalValue() {
+        return currentPrice.multiply(BigDecimal.valueOf(quantity));
     }
 }

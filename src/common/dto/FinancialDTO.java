@@ -1,17 +1,18 @@
 package common.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 public class FinancialDTO implements Serializable {
     private String targetUserId;
-    private double amount;
+    private BigDecimal amount;
 
-    public FinancialDTO(String targetUserId, double amount) {
+    public FinancialDTO(String targetUserId, BigDecimal amount) {
         this.targetUserId = targetUserId;
         this.amount = amount;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 

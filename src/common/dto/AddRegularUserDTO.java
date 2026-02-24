@@ -1,6 +1,7 @@
 package common.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 public class AddRegularUserDTO implements Serializable {
     private String nationalId;
@@ -8,10 +9,10 @@ public class AddRegularUserDTO implements Serializable {
     private String lastName;
     private String password;
     private String postId;
-    private double initialBalance;
+    private BigDecimal initialBalance;
 
     public AddRegularUserDTO(String nationalId, String name, String lastName, String password, String postId,
-            double initialBalance) {
+                             BigDecimal initialBalance) {
         this.nationalId = nationalId;
         this.name = name;
         this.lastName = lastName;
@@ -40,7 +41,7 @@ public class AddRegularUserDTO implements Serializable {
         return postId;
     }
 
-    public double getInitialBalance() {
+    public BigDecimal getInitialBalance() {
         return initialBalance;
     }
 }

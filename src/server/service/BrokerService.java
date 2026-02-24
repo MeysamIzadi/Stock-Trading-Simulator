@@ -1,5 +1,6 @@
 package server.service;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -70,7 +71,7 @@ public class BrokerService {
             pstmt.setString(3, dto.getLastName());
             pstmt.setString(4, dto.getPassword());
             pstmt.setString(5, dto.getPostId());
-            pstmt.setDouble(6, dto.getInitialBalance());
+            pstmt.setBigDecimal(6, dto.getInitialBalance());
 
             pstmt.executeUpdate();
             ServerLogger.info("New Regular User created: " + dto.getNationalId() + " by Broker: " + packet.getSender());
@@ -191,16 +192,16 @@ public class BrokerService {
     private static Packet<?> depositToUser(Packet<?> packet) {
         common.dto.FinancialDTO dto = (common.dto.FinancialDTO) packet.getPayload();
         String targetId = dto.getTargetUserId();
-        double amount = dto.getAmount();
+        BigDecimal amount = dto.getAmount();
         String brokerId = packet.getSender();
 
-        if (amount <= 0) {
+        if (amount.signum() <= 0) {
             return new Packet<>(PacketType.ERROR, "Deposit amount must be positive.", "Server");
         }
 
         String sql = "UPDATE users SET balance = balance + ? WHERE national_id = ? AND role = 'REGULAR'";
         try (Connection conn = DatabaseManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setDouble(1, amount);
+            pstmt.setBigDecimal(1, amount);
             pstmt.setString(2, targetId);
             if (pstmt.executeUpdate() > 0) {
                 ServerLogger.info("Broker [" + brokerId + "] deposited $" + amount + " to user [" + targetId + "]");
@@ -233,7 +234,7 @@ public class BrokerService {
             ResultSet rsTx = txStmt.executeQuery();
             while (rsTx.next()) {
                 list.add(new common.dto.TransactionDTO(rsTx.getString("type"), rsTx.getString("stock_symbol"),
-                        rsTx.getInt("quantity"), rsTx.getDouble("price"), rsTx.getString("timestamp")));
+                        rsTx.getInt("quantity"), rsTx.getBigDecimal("price"), rsTx.getString("timestamp")));
             }
             return new Packet<>(PacketType.BROKER_VIEW_TRANSACTIONS, list, "Server");
         } catch (SQLException e) {

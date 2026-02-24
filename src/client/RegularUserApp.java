@@ -3,6 +3,7 @@ package client;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.math.BigDecimal;
 import java.net.Socket;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -187,7 +188,7 @@ public class RegularUserApp {
                 case BUY_STOCK:
                     String stockSymbol = getUserInput("Enter stock symbol to buy: ");
                     int quantity = Integer.parseInt(getUserInput("Enter quantity to buy: "));
-                    double price = Double.parseDouble(getUserInput("|| Enter your proposed price ($): "));
+                    BigDecimal price = new BigDecimal(getUserInput("|| Enter your proposed price ($): "));
                     sendPacket(new Packet(PacketType.BUY_STOCK, new BuySellDTO(stockSymbol, quantity, price), userId,
                             token));
                     response = (Packet<String>) receivePacket();
@@ -197,7 +198,7 @@ public class RegularUserApp {
                 case SELL_STOCK:
                     String sellStockSymbol = getUserInput("Enter stock name to sell: ");
                     int sellQuantity = Integer.parseInt(getUserInput("Enter quantity to sell: "));
-                    double sellPrice = Double.parseDouble(getUserInput("|| Enter your proposed price ($): "));
+                    BigDecimal sellPrice = new BigDecimal(getUserInput("|| Enter your proposed price ($): "));
                     sendPacket(new Packet(PacketType.SELL_STOCK,
                             new BuySellDTO(sellStockSymbol, sellQuantity, sellPrice), userId,
                             token));
@@ -231,10 +232,10 @@ public class RegularUserApp {
                         if (portfolio.isEmpty()) {
                             System.out.println("|| Your portfolio is empty.");
                         } else {
-                            double grandTotal = 0;
+                            BigDecimal grandTotal = BigDecimal.ZERO;
                             for (common.dto.PortfolioDTO item : portfolio) {
-                                double totalValue = item.getTotalValue();
-                                grandTotal += totalValue;
+                                BigDecimal totalValue = item.getTotalValue();
+                                grandTotal = grandTotal.add(totalValue);
                                 System.out.printf("|| %-10s | %-15s | %-10d | %-12.2f | %-12.2f\n",
                                         item.getStockSymbol(), item.getStockName(), item.getQuantity(),
                                         item.getCurrentPrice(), totalValue);
@@ -269,14 +270,14 @@ public class RegularUserApp {
                                 // نوشتن تیترهای فایل اکسل
                                 writer.println("Symbol,Name,Quantity,Current Price($),Total Value($)");
 
-                                double grandTotal = 0;
+                                BigDecimal grandTotal = BigDecimal.ZERO;
                                 for (common.dto.PortfolioDTO item : portfolioToExport) {
                                     writer.println(item.getStockSymbol() + "," +
                                             item.getStockName() + "," +
                                             item.getQuantity() + "," +
                                             item.getCurrentPrice() + "," +
                                             item.getTotalValue());
-                                    grandTotal += item.getTotalValue();
+                                    grandTotal = grandTotal.add(item.getTotalValue());
                                 }
                                 writer.println(",,,,"); // چند ستون خالی برای زیبایی
                                 writer.println("GRAND TOTAL,,,," + grandTotal);
@@ -360,7 +361,7 @@ public class RegularUserApp {
 
                 case WITHDRAW_FUNDS:
                     try {
-                        double withdrawAmount = Double.parseDouble(getUserInput("|| Enter amount to withdraw ($): "));
+                        BigDecimal withdrawAmount = new BigDecimal(getUserInput("|| Enter amount to withdraw ($): "));
                         sendPacket(new Packet<>(PacketType.WITHDRAW_FUNDS,
                                 new common.dto.FinancialDTO(userId, withdrawAmount), userId, token));
                         response = receivePacket();

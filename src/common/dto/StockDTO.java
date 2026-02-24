@@ -1,16 +1,17 @@
 package common.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 public class StockDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String symbol;
     private String name;
-    private double price;
+    private BigDecimal price;
     private int quantity;
 
-    public StockDTO(String symbol, String name, double price, int quantity) {
+    public StockDTO(String symbol, String name, BigDecimal price, int quantity) {
         this.symbol = symbol;
         this.name = name;
         this.price = price;
@@ -26,7 +27,7 @@ public class StockDTO implements Serializable {
         return name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 

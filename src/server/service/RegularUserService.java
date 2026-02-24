@@ -1,5 +1,6 @@
 package server.service;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -70,7 +71,7 @@ public class RegularUserService {
 
     private static Packet<?> viewBalance(String userId) {
         try (Connection conn = DatabaseManager.getConnection()) {
-            double balance = getUserBalance(conn, userId);
+            BigDecimal balance = getUserBalance(conn, userId);
             return new Packet<>(PacketType.VIEW_BALANCE, String.format("%.2f", balance), "Server");
         } catch (SQLException e) {
             ServerLogger.severe("Database error viewing balance for " + userId, e);
@@ -81,18 +82,18 @@ public class RegularUserService {
     private static Packet<?> withdrawFunds(Packet<?> packet) {
         common.dto.FinancialDTO dto = (common.dto.FinancialDTO) packet.getPayload();
         String userId = packet.getSender();
-        double amountToWithdraw = dto.getAmount();
+        BigDecimal amountToWithdraw = dto.getAmount();
 
         Connection conn = null;
         try {
             conn = DatabaseManager.getConnection();
             conn.setAutoCommit(false);
 
-            if (getUserBalance(conn, userId) < amountToWithdraw) {
+            if (getUserBalance(conn, userId).compareTo(amountToWithdraw) < 0) {
                 conn.rollback();
                 return new Packet<>(PacketType.ERROR, "Insufficient funds.", "Server");
             }
-            updateUserBalance(conn, userId, -amountToWithdraw);
+            updateUserBalance(conn, userId, amountToWithdraw.negate());
             conn.commit();
             return new Packet<>(PacketType.WITHDRAW_FUNDS, "Successfully withdrew $" + amountToWithdraw, "Server");
         } catch (SQLException e) {
@@ -133,7 +134,7 @@ public class RegularUserService {
                         rs.getString("stock_symbol"),
                         rs.getString("name"),
                         rs.getInt("quantity"),
-                        rs.getDouble("price"));
+                        rs.getBigDecimal("price"));
                 portfolioList.add(item);
             }
 
@@ -160,7 +161,7 @@ public class RegularUserService {
                         rs.getString("type"),
                         rs.getString("stock_symbol"),
                         rs.getInt("quantity"),
-                        rs.getDouble("price"),
+                        rs.getBigDecimal("price"),
                         rs.getString("timestamp"));
                 transactionsList.add(tx);
             }
@@ -186,10 +187,10 @@ public class RegularUserService {
         BuySellDTO dto = (BuySellDTO) packet.getPayload();
         String symbol = dto.getStockSymbol();
         int requestedQty = dto.getQuantity();
-        double proposedPrice = dto.getPrice();
+        BigDecimal proposedPrice = dto.getPrice();
         String buyerId = packet.getSender();
 
-        if (requestedQty <= 0 || proposedPrice <= 0)
+        if (requestedQty <= 0 || proposedPrice.signum() <= 0)
             return new Packet<>(PacketType.ERROR, "Invalid quantity or price.", "Server");
         // ---
         Connection conn = null;
@@ -199,17 +200,17 @@ public class RegularUserService {
             // ۱. اول از همه تراکنش دیتابیس را امن می‌کنیم
             conn.setAutoCommit(false);
 
-            double totalCost = proposedPrice * requestedQty;
-            double currentBalance = getUserBalance(conn, buyerId);
+            BigDecimal totalCost = proposedPrice.multiply(BigDecimal.valueOf(requestedQty));
+            BigDecimal currentBalance = getUserBalance(conn, buyerId);
 
             // ۲. بررسی می‌کنیم کاربر پول کافی دارد یا خیر
-            if (currentBalance < totalCost) {
+            if (currentBalance.compareTo(totalCost) < 0) {
                 conn.rollback();
                 return new Packet<>(PacketType.ERROR, "Insufficient balance.", "Server");
             }
 
             // ۳. پول خریدار را **فقط یک بار** کسر (بلوکه) می‌کنیم
-            updateUserBalance(conn, buyerId, -totalCost);
+            updateUserBalance(conn, buyerId, totalCost.negate());
 
             int remainingQtyToBuy = requestedQty;
             // ----
@@ -219,11 +220,11 @@ public class RegularUserService {
                 pstmt.setString(1, symbol);
                 ResultSet rs = pstmt.executeQuery();
                 if (rs.next()) {
-                    double ipoPrice = rs.getDouble("price");
+                    BigDecimal ipoPrice = rs.getBigDecimal("price");
                     int ipoQty = rs.getInt("quantity");
                     int purchaseLimit = rs.getInt("purchase_limit");
 
-                    if (ipoQty > 0 && proposedPrice >= ipoPrice) {
+                    if (ipoQty > 0 && proposedPrice.compareTo(ipoPrice) >= 0) {
                         int currentOwned = getPortfolioQuantity(conn, buyerId, symbol);
                         int allowedToBuy = purchaseLimit > 0 ? Math.max(0, purchaseLimit - currentOwned) : requestedQty;
                         int qtyToBuyFromIPO = Math.min(remainingQtyToBuy, Math.min(ipoQty, allowedToBuy));
@@ -237,8 +238,9 @@ public class RegularUserService {
                             // در عرضه اولیه، مابه‌التفاوت پولی که خریدار بیشتر پیشنهاد داده بود را
                             // برمی‌گردانیم
                             // خدایا استاد اینو تست کنه دهنش باز بمونه :)
-                            double refundAmount = (proposedPrice - ipoPrice) * qtyToBuyFromIPO;
-                            if (refundAmount > 0) {
+                            BigDecimal refundAmount =
+                                    (proposedPrice.subtract(ipoPrice)).multiply(BigDecimal.valueOf(qtyToBuyFromIPO));
+                            if (refundAmount.signum() > 0) {
                                 updateUserBalance(conn, buyerId, refundAmount);
                             }
                         }
@@ -254,14 +256,14 @@ public class RegularUserService {
                 String matchSql = "SELECT id, national_id, quantity, price FROM orders WHERE type = 'SELL' AND stock_symbol = ? AND price <= ? ORDER BY price ASC, timestamp ASC";
                 try (PreparedStatement pstmt = conn.prepareStatement(matchSql)) {
                     pstmt.setString(1, symbol);
-                    pstmt.setDouble(2, proposedPrice);
+                    pstmt.setBigDecimal(2, proposedPrice);
                     ResultSet rs = pstmt.executeQuery();
 
                     while (rs.next() && remainingQtyToBuy > 0) {
                         int orderId = rs.getInt("id");
                         String sellerId = rs.getString("national_id");
                         int availableSellQty = rs.getInt("quantity");
-                        double tradePrice = rs.getDouble("price");
+                        BigDecimal tradePrice = rs.getBigDecimal("price");
 
                         if (sellerId.equals(buyerId))
                             continue;
@@ -276,12 +278,13 @@ public class RegularUserService {
                         recordTransaction(conn, sellerId, "SELL", symbol, tradeQty, tradePrice);
 
                         // واریز پول به حساب فروشنده
-                        double tradeValue = tradePrice * tradeQty;
+                        BigDecimal tradeValue = tradePrice.multiply(BigDecimal.valueOf(tradeQty));
                         updateUserBalance(conn, sellerId, tradeValue);
 
                         // بازگرداندن مابه‌التفاوت به خریدار (اگر سهم را ارزان‌تر از پیشنهادش خرید)
-                        double buyerRefund = (proposedPrice - tradePrice) * tradeQty;
-                        if (buyerRefund > 0) {
+                        BigDecimal buyerRefund =
+                                (proposedPrice.subtract(tradePrice)).multiply(BigDecimal.valueOf(tradeQty));
+                        if (buyerRefund.signum() > 0) {
                             updateUserBalance(conn, buyerId, buyerRefund);
                         }
 
@@ -331,10 +334,10 @@ public class RegularUserService {
         BuySellDTO dto = (BuySellDTO) packet.getPayload();
         String symbol = dto.getStockSymbol();
         int requestedQty = dto.getQuantity();
-        double proposedPrice = dto.getPrice();
+        BigDecimal proposedPrice = dto.getPrice();
         String sellerId = packet.getSender();
 
-        if (requestedQty <= 0 || proposedPrice <= 0)
+        if (requestedQty <= 0 || proposedPrice.signum() <= 0)
             return new Packet<>(PacketType.ERROR, "Invalid quantity or price.", "Server");
 
         Connection conn = null;
@@ -356,7 +359,7 @@ public class RegularUserService {
             String matchSql = "SELECT id, national_id, quantity, price FROM orders WHERE type = 'BUY' AND stock_symbol = ? AND price >= ? ORDER BY price DESC, timestamp ASC";
             try (PreparedStatement pstmt = conn.prepareStatement(matchSql)) {
                 pstmt.setString(1, symbol);
-                pstmt.setDouble(2, proposedPrice);
+                pstmt.setBigDecimal(2, proposedPrice);
                 ResultSet rs = pstmt.executeQuery();
 
                 while (rs.next() && remainingQtyToSell > 0) {
@@ -367,7 +370,7 @@ public class RegularUserService {
                     if (buyerId.equals(sellerId))
                         continue;
 
-                    double tradePrice = rs.getDouble("price");
+                    BigDecimal tradePrice = rs.getBigDecimal("price");
                     int tradeQty = Math.min(remainingQtyToSell, availableBuyQty);
 
                     // انجام معامله
@@ -378,7 +381,7 @@ public class RegularUserService {
                     recordTransaction(conn, buyerId, "BUY", symbol, tradeQty, tradePrice);
 
                     // واریز پول به حساب فروشنده پس از موفقیت معامله
-                    double tradeValue = tradePrice * tradeQty;
+                    BigDecimal tradeValue = tradePrice.multiply(BigDecimal.valueOf(tradeQty));
                     updateUserBalance(conn, sellerId, tradeValue);
 
                     remainingQtyToSell -= tradeQty;
@@ -439,13 +442,13 @@ public class RegularUserService {
                     String type = rs.getString("type");
                     int qty = rs.getInt("quantity");
                     String symbol = rs.getString("stock_symbol");
-                    double price = rs.getDouble("price");
+                    BigDecimal price = rs.getBigDecimal("price");
 
                     if (type.equals("SELL")) {
                         addStockToPortfolio(conn, userId, symbol, qty);
                     } else if (type.equals("BUY")) {
                         // برگشت پولی که بلوکه شده بود
-                        updateUserBalance(conn, userId, price * qty);
+                        updateUserBalance(conn, userId, price.multiply(BigDecimal.valueOf(qty)));
                     }
 
                     try (PreparedStatement delStmt = conn.prepareStatement("DELETE FROM orders WHERE id = ?")) {
@@ -485,18 +488,18 @@ public class RegularUserService {
     // می‌شوند)
     // ==========================================================
 
-    private static double getUserBalance(Connection conn, String userId) throws SQLException {
+    private static BigDecimal getUserBalance(Connection conn, String userId) throws SQLException {
         try (PreparedStatement pstmt = conn.prepareStatement("SELECT balance FROM users WHERE national_id = ?")) {
             pstmt.setString(1, userId);
             ResultSet rs = pstmt.executeQuery();
-            return rs.next() ? rs.getDouble("balance") : 0.0;
+            return rs.next() ? rs.getBigDecimal("balance") : BigDecimal.valueOf(0.0);
         }
     }
 
-    private static void updateUserBalance(Connection conn, String userId, double amountDelta) throws SQLException {
+    private static void updateUserBalance(Connection conn, String userId, BigDecimal amountDelta) throws SQLException {
         try (PreparedStatement pstmt = conn
                 .prepareStatement("UPDATE users SET balance = balance + ? WHERE national_id = ?")) {
-            pstmt.setDouble(1, amountDelta);
+            pstmt.setBigDecimal(1, amountDelta);
             pstmt.setString(2, userId);
             pstmt.executeUpdate();
         }
@@ -545,7 +548,7 @@ public class RegularUserService {
         }
     }
 
-    private static void insertOrder(Connection conn, String userId, String type, String symbol, int qty, double price)
+    private static void insertOrder(Connection conn, String userId, String type, String symbol, int qty, BigDecimal price)
             throws SQLException {
         try (PreparedStatement pstmt = conn.prepareStatement(
                 "INSERT INTO orders (national_id, type, stock_symbol, quantity, price) VALUES (?, ?, ?, ?, ?)")) {
@@ -553,20 +556,20 @@ public class RegularUserService {
             pstmt.setString(2, type);
             pstmt.setString(3, symbol);
             pstmt.setInt(4, qty);
-            pstmt.setDouble(5, price);
+            pstmt.setBigDecimal(5, price);
             pstmt.executeUpdate();
         }
     }
 
     private static void recordTransaction(Connection conn, String userId, String type, String symbol, int qty,
-            double price) throws SQLException {
+                                          BigDecimal price) throws SQLException {
         String sql = "INSERT INTO transactions (national_id, type, stock_symbol, quantity, price) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, userId);
             pstmt.setString(2, type);
             pstmt.setString(3, symbol);
             pstmt.setInt(4, qty);
-            pstmt.setDouble(5, price);
+            pstmt.setBigDecimal(5, price);
             pstmt.executeUpdate();
         }
     }
@@ -611,7 +614,7 @@ public class RegularUserService {
                 StockDTO stock = new StockDTO(
                         rs.getString("symbol"),
                         rs.getString("name"),
-                        rs.getDouble("price"),
+                        rs.getBigDecimal("price"),
                         rs.getInt("quantity"));
                 stocksList.add(stock);
             }
@@ -640,7 +643,7 @@ public class RegularUserService {
                         rs.getString("type"),
                         rs.getString("stock_symbol"),
                         rs.getInt("quantity"),
-                        rs.getDouble("price"),
+                        rs.getBigDecimal("price"),
                         rs.getString("timestamp"));
                 ordersList.add(order);
             }

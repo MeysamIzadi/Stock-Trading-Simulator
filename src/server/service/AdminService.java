@@ -134,7 +134,7 @@ public class AdminService {
             pstmt.setString(1, dto.getStockSymbol()); // بر اساس کلاس DTO شما
             pstmt.setString(2, dto.getStockName());
             // تبدیل BigDecimal به String یا Double برای ذخیره در SQLite
-            pstmt.setDouble(3, dto.getStockPrice().doubleValue());
+            pstmt.setBigDecimal(3, dto.getStockPrice());
             pstmt.setInt(4, Integer.parseInt(dto.getStockQuantity()));
             pstmt.setInt(5, dto.getPurchaseLimit());
 
@@ -223,7 +223,7 @@ public class AdminService {
                         rs.getString("type"),
                         rs.getString("stock_symbol"),
                         rs.getInt("quantity"),
-                        rs.getDouble("price"),
+                        rs.getBigDecimal("price"),
                         rs.getString("timestamp")));
             }
             return new Packet<>(PacketType.ADMIN_VIEW_TRANSACTIONS, list, "Server");
