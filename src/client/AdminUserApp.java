@@ -107,7 +107,7 @@ public class AdminUserApp {
         System.out.println("|| 10. View Stocks");
         System.out.println("|| 11. View Transactions");
         System.out.println("|| 12. View Market Status");
-        System.out.println("|| 13. Get logs");
+        System.out.println("|| 13. Export Stocks Data (CSV/JSON)");
         System.out.println("|| 14. Logout");
 
         String choice = getUserInput("|| Enter your choice: ");
@@ -483,10 +483,8 @@ public class AdminUserApp {
                     response = (Packet<String>) receivePacket();
                     System.out.println("|| Response from server: " + response.getPayload());
                     break;
-                case GET_LOGS:
-                    sendPacket(new Packet<>(PacketType.GET_LOGS, null, this.adminId, token));
-                    response = (Packet<String>) receivePacket();
-                    System.out.println("|| Response from server: " + response.getPayload());
+                case GET_STOCK_LOGS:
+                    exportStocksData();
                     break;
                 case LOGOUT:
                     sendPacket(new Packet<>(PacketType.LOGOUT, null, this.adminId, token));
@@ -544,6 +542,94 @@ public class AdminUserApp {
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
             return null;
+        }
+    }
+
+    private void exportStocksData() {
+        // ۱. دریافت لیست سهام‌ها از سرور
+        sendPacket(new Packet<>(PacketType.VIEW_STOCKS, null, this.adminId, token));
+        Packet<?> response = receivePacket();
+
+        if (response.getType() == PacketType.ERROR) {
+            System.out.println("|| Error fetching stocks: " + response.getPayload());
+            return;
+        }
+
+        if (!(response.getPayload() instanceof java.util.ArrayList)) {
+            System.out.println("|| Error: Unexpected response format from server.");
+            return;
+        }
+
+        @SuppressWarnings("unchecked")
+        java.util.ArrayList<common.dto.StockDTO> stocks = (java.util.ArrayList<common.dto.StockDTO>) response
+                .getPayload();
+
+        if (stocks.isEmpty()) {
+            System.out.println("|| No stocks available in the market to export.");
+            return;
+        }
+
+        // ۲. پرسش از کاربر برای نوع فرمت
+        System.out.println("|| Select Export Format:");
+        System.out.println("|| 1. CSV (Excel Supported)");
+        System.out.println("|| 2. JSON");
+        String formatChoice = getUserInput("|| Enter your choice (1 or 2): ");
+
+        if (!formatChoice.equals("1") && !formatChoice.equals("2")) {
+            System.out.println("|| Invalid choice. Operation cancelled.");
+            return;
+        }
+        boolean isJson = formatChoice.equals("2");
+
+        // ۳. پرسش برای مسیر ذخیره‌سازی و مدیریت خودکار تفاوت‌های ویندوز/لینوکس
+        String dirPath = getUserInput(
+                "|| Enter the directory path to save the file (e.g., C:\\exports or /home/user/exports): ");
+        java.io.File dir = new java.io.File(dirPath);
+
+        if (!dir.exists()) {
+            System.out.println("|| Directory does not exist. Attempting to create it...");
+            if (!dir.mkdirs()) { // ساخت پوشه‌های تو در تو در صورت نیاز
+                System.out.println(
+                        "|| Error: Could not create directory. Please check your path format and write permissions.");
+                return;
+            }
+        }
+
+        String fileName = isJson ? "stocks_export.json" : "stocks_export.csv";
+        java.io.File file = new java.io.File(dir, fileName);
+
+        // ۴. ایجاد فایل با مدیریت امن استریم‌ها (try-with-resources)
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter(file))) {
+            if (isJson) {
+                // ساختار دستی و ایمن JSON
+                writer.println("[");
+                for (int i = 0; i < stocks.size(); i++) {
+                    common.dto.StockDTO s = stocks.get(i);
+                    writer.println("  {");
+                    writer.println("    \"symbol\": \"" + s.getSymbol() + "\",");
+                    writer.println("    \"name\": \"" + s.getName() + "\",");
+                    writer.println("    \"price\": " + s.getPrice() + ",");
+                    writer.println("    \"quantity\": " + s.getQuantity());
+                    writer.print("  }");
+                    if (i < stocks.size() - 1) {
+                        writer.println(",");
+                    } else {
+                        writer.println();
+                    }
+                }
+                writer.println("]");
+            } else {
+                // ساختار استاندارد CSV
+                writer.println("Symbol,Name,Price,Quantity");
+                for (common.dto.StockDTO s : stocks) {
+                    writer.println(s.getSymbol() + "," + s.getName() + "," + s.getPrice() + "," + s.getQuantity());
+                }
+            }
+            System.out.println("|| Success! File successfully saved at: " + file.getAbsolutePath());
+        } catch (java.io.IOException e) {
+            System.out.println("|| CRASH PREVENTED: Error writing to file: " + e.getMessage());
+            System.out.println(
+                    "|| Hint: Make sure the file is not currently open in another program and you have write access.");
         }
     }
 }

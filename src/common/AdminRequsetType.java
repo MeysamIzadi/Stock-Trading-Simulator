@@ -15,8 +15,8 @@ public enum AdminRequsetType {
     VIEW_STOCKS(10),
     VIEW_TRANSACTIONS(11),
     VIEW_MARKET_STATUS(12),
-    LOGOUT(13),
-    GET_LOGS(14);
+    GET_STOCK_LOGS(13),
+    LOGOUT(14);
 
     private final int value;
 

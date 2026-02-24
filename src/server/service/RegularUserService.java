@@ -134,7 +134,7 @@ public class RegularUserService {
                         rs.getString("stock_symbol"),
                         rs.getString("name"),
                         rs.getInt("quantity"),
-                        rs.getBigDecimal("price"));
+                        rs.getDouble("price"));
                 portfolioList.add(item);
             }
 
@@ -238,8 +238,8 @@ public class RegularUserService {
                             // در عرضه اولیه، مابه‌التفاوت پولی که خریدار بیشتر پیشنهاد داده بود را
                             // برمی‌گردانیم
                             // خدایا استاد اینو تست کنه دهنش باز بمونه :)
-                            BigDecimal refundAmount =
-                                    (proposedPrice.subtract(ipoPrice)).multiply(BigDecimal.valueOf(qtyToBuyFromIPO));
+                            BigDecimal refundAmount = (proposedPrice.subtract(ipoPrice))
+                                    .multiply(BigDecimal.valueOf(qtyToBuyFromIPO));
                             if (refundAmount.signum() > 0) {
                                 updateUserBalance(conn, buyerId, refundAmount);
                             }
@@ -282,8 +282,8 @@ public class RegularUserService {
                         updateUserBalance(conn, sellerId, tradeValue);
 
                         // بازگرداندن مابه‌التفاوت به خریدار (اگر سهم را ارزان‌تر از پیشنهادش خرید)
-                        BigDecimal buyerRefund =
-                                (proposedPrice.subtract(tradePrice)).multiply(BigDecimal.valueOf(tradeQty));
+                        BigDecimal buyerRefund = (proposedPrice.subtract(tradePrice))
+                                .multiply(BigDecimal.valueOf(tradeQty));
                         if (buyerRefund.signum() > 0) {
                             updateUserBalance(conn, buyerId, buyerRefund);
                         }
@@ -548,7 +548,8 @@ public class RegularUserService {
         }
     }
 
-    private static void insertOrder(Connection conn, String userId, String type, String symbol, int qty, BigDecimal price)
+    private static void insertOrder(Connection conn, String userId, String type, String symbol, int qty,
+            BigDecimal price)
             throws SQLException {
         try (PreparedStatement pstmt = conn.prepareStatement(
                 "INSERT INTO orders (national_id, type, stock_symbol, quantity, price) VALUES (?, ?, ?, ?, ?)")) {
@@ -562,7 +563,7 @@ public class RegularUserService {
     }
 
     private static void recordTransaction(Connection conn, String userId, String type, String symbol, int qty,
-                                          BigDecimal price) throws SQLException {
+            BigDecimal price) throws SQLException {
         String sql = "INSERT INTO transactions (national_id, type, stock_symbol, quantity, price) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, userId);
