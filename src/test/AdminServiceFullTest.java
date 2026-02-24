@@ -239,4 +239,20 @@ public class AdminServiceFullTest {
 
         assertNotNull(r.getPayload());
     }
+
+    @Test
+    @Order(14)
+    void testAddStock_NegativePrice() {
+        AddStockDTO dto = new AddStockDTO(
+                "Bad Stock",
+                "BAD",
+                new BigDecimal("-50.0"),
+                "100",
+                5);
+
+        Packet<?> p = new Packet<>(PacketType.ADD_STOCK, dto, ADMIN_ID);
+        Packet<?> r = AdminService.handle(p);
+
+        assertEquals(PacketType.ERROR, r.getType(), "Admin should not be able to add a stock with negative price.");
+    }
 }

@@ -142,4 +142,32 @@ public class RegularUserServiceTest {
         Packet<?> response = RegularUserService.handle(packet);
         assertEquals(PacketType.ERROR, response.getType(), "Must block negative withdrawal amount.");
     }
+
+    @Test
+    public void testSellStock_MarketClosed() {
+        MarketStatus.setOpen(false);
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.SELL_STOCK,
+                new BuySellDTO("TEST_STK", 10, BigDecimal.valueOf(150.0)), "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Service must reject sell requests when market is closed.");
+    }
+
+    @Test
+    public void testSellStock_NegativeQuantity() {
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.SELL_STOCK,
+                new BuySellDTO("TEST_STK", -10, BigDecimal.valueOf(150.0)), "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Service must block negative quantity in sell requests.");
+    }
+
+    @Test
+    public void testWithdrawFunds_ZeroAmount() {
+        common.dto.FinancialDTO dto = new common.dto.FinancialDTO("test_user_999", BigDecimal.ZERO);
+        Packet<common.dto.FinancialDTO> packet = new Packet<>(PacketType.WITHDRAW_FUNDS, dto, "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Must block withdrawal of EXACTLY zero amount.");
+    }
 }

@@ -126,6 +126,25 @@ public class AdminService {
         }
 
         AddStockDTO dto = (AddStockDTO) packet.getPayload();
+
+        if (dto.getStockPrice().signum() <= 0) {
+            return new Packet<>(PacketType.ERROR, "Stock price must be strictly positive.", "Server");
+        }
+
+        try {
+            int quantity = Integer.parseInt(dto.getStockQuantity());
+            if (quantity <= 0) {
+                return new Packet<>(PacketType.ERROR,
+                        "Stock quantity must be greater than zero.", "Server");
+            }
+        } catch (NumberFormatException e) {
+            return new Packet<>(PacketType.ERROR, "Invalid quantity format.", "Server");
+        }
+
+        if (dto.getPurchaseLimit() < 0) {
+            return new Packet<>(PacketType.ERROR, "Purchase limit cannot be negative.", "Server");
+        }
+
         String sql = "INSERT INTO stocks (symbol, name, price, quantity, purchase_limit) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseManager.getConnection();
