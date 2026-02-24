@@ -232,10 +232,10 @@ public class RegularUserApp {
                         if (portfolio.isEmpty()) {
                             System.out.println("|| Your portfolio is empty.");
                         } else {
-                            BigDecimal grandTotal = BigDecimal.ZERO;
+                            double grandTotal = 0.0;
                             for (common.dto.PortfolioDTO item : portfolio) {
-                                BigDecimal totalValue = item.getTotalValue();
-                                grandTotal = grandTotal.add(totalValue);
+                                double totalValue = item.getTotalValue();
+                                grandTotal += totalValue;
                                 System.out.printf("|| %-10s | %-15s | %-10d | %-12.2f | %-12.2f\n",
                                         item.getStockSymbol(), item.getStockName(), item.getQuantity(),
                                         item.getCurrentPrice(), totalValue);
@@ -270,14 +270,14 @@ public class RegularUserApp {
                                 // نوشتن تیترهای فایل اکسل
                                 writer.println("Symbol,Name,Quantity,Current Price($),Total Value($)");
 
-                                BigDecimal grandTotal = BigDecimal.ZERO;
+                                double grandTotal = 0.0;
                                 for (common.dto.PortfolioDTO item : portfolioToExport) {
                                     writer.println(item.getStockSymbol() + "," +
                                             item.getStockName() + "," +
                                             item.getQuantity() + "," +
                                             item.getCurrentPrice() + "," +
                                             item.getTotalValue());
-                                    grandTotal = grandTotal.add(item.getTotalValue());
+                                    grandTotal += item.getTotalValue();
                                 }
                                 writer.println(",,,,"); // چند ستون خالی برای زیبایی
                                 writer.println("GRAND TOTAL,,,," + grandTotal);
