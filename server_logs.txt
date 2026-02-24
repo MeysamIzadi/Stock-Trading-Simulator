@@ -1402,3 +1402,2785 @@ Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
 INFO: Client disconnected: /127.0.0.1:57836
 Feb 24, 2026 4:49:13 PM server.util.ServerLogger info
 INFO: Resources cleaned up successfully for: /127.0.0.1:57836
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: Database tables verified/created successfully.
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: Default Admin account checked.
+Feb 24, 2026 6:06:15 PM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
+Feb 24, 2026 6:06:22 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:56068
+Feb 24, 2026 6:06:22 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:56068
+Feb 24, 2026 6:06:36 PM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 6:06:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 6:06:36 PM server.util.ServerLogger info
+INFO: Login failed: Wrong password for user 8888888888
+Feb 24, 2026 6:06:36 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:56068
+Feb 24, 2026 6:06:44 PM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 6:06:44 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 6:06:44 PM server.util.ServerLogger info
+INFO: Token generated for user: 8888888888
+Feb 24, 2026 6:06:44 PM server.util.ServerLogger info
+INFO: Successful login for user: 8888888888 as ADMIN
+Feb 24, 2026 6:06:44 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:56068
+Feb 24, 2026 6:06:57 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_USERS] from [8888888888]
+Feb 24, 2026 6:06:57 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_USERS] from sender: [8888888888]
+Feb 24, 2026 6:06:58 PM server.util.ServerLogger info
+INFO: AdminService is processing request: VIEW_USERS
+Feb 24, 2026 6:06:58 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_USERS] to /127.0.0.1:56068
+Feb 24, 2026 6:07:09 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [8888888888]
+Feb 24, 2026 6:07:09 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [8888888888]
+Feb 24, 2026 6:07:09 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 8888888888
+Feb 24, 2026 6:07:09 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:56068
+Feb 24, 2026 6:07:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [8888888888]
+Feb 24, 2026 6:07:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [8888888888]
+Feb 24, 2026 6:07:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 8888888888
+Feb 24, 2026 6:07:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:56068
+Feb 24, 2026 6:07:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_USERS] from [8888888888]
+Feb 24, 2026 6:07:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_USERS] from sender: [8888888888]
+Feb 24, 2026 6:07:46 PM server.util.ServerLogger info
+INFO: AdminService is processing request: VIEW_USERS
+Feb 24, 2026 6:07:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_USERS] to /127.0.0.1:56068
+Feb 24, 2026 6:07:59 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:64576
+Feb 24, 2026 6:07:59 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:64576
+Feb 24, 2026 6:08:07 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserApp]
+Feb 24, 2026 6:08:07 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserApp]
+Feb 24, 2026 6:08:08 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 6:08:08 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 6:08:08 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:64576
+Feb 24, 2026 6:08:52 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 6:08:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 6:08:52 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 6:08:52 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:64576
+Feb 24, 2026 6:09:01 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:09:01 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:09:01 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:09:01 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:64576
+Feb 24, 2026 6:09:15 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:64071
+Feb 24, 2026 6:09:15 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:64071
+Feb 24, 2026 6:09:25 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserApp]
+Feb 24, 2026 6:09:25 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserApp]
+Feb 24, 2026 6:09:25 PM server.util.ServerLogger info
+INFO: Login blocked: Banned user attempted to login (2222222222)
+Feb 24, 2026 6:09:25 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:64071
+Feb 24, 2026 6:09:33 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserApp]
+Feb 24, 2026 6:09:33 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserApp]
+Feb 24, 2026 6:09:33 PM server.util.ServerLogger info
+INFO: Login blocked: Banned user attempted to login (2222222222)
+Feb 24, 2026 6:09:33 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:64071
+Feb 24, 2026 6:10:05 PM server.util.ServerLogger info
+INFO: Received packet [UNBAN_REGULAR_USER] from [1111111111]
+Feb 24, 2026 6:10:05 PM server.util.ServerLogger info
+INFO: Routing packet type: [UNBAN_REGULAR_USER] from sender: [1111111111]
+Feb 24, 2026 6:10:05 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: UNBAN_REGULAR_USER from Broker: 1111111111
+Feb 24, 2026 6:10:05 PM server.util.ServerLogger info
+INFO: User 2222222222 was UNBANNED by Broker: 1111111111
+Feb 24, 2026 6:10:05 PM server.util.ServerLogger info
+INFO: Sent packet [UNBAN_REGULAR_USER] to /127.0.0.1:64576
+Feb 24, 2026 6:10:16 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserApp]
+Feb 24, 2026 6:10:16 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserApp]
+Feb 24, 2026 6:10:16 PM server.util.ServerLogger info
+INFO: Token generated for user: 2222222222
+Feb 24, 2026 6:10:16 PM server.util.ServerLogger info
+INFO: Successful login for user: 2222222222 as REGULAR
+Feb 24, 2026 6:10:16 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:64071
+Feb 24, 2026 6:10:30 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:10:30 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:10:30 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:10:30 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:64071
+Feb 24, 2026 6:10:39 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:10:39 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:10:39 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:10:39 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:64071
+Feb 24, 2026 6:11:20 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:11:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:11:20 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:11:20 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:64071
+Feb 24, 2026 6:11:28 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:11:28 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:11:28 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:11:28 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:64071
+Feb 24, 2026 6:12:45 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [8888888888]
+Feb 24, 2026 6:12:45 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [8888888888]
+Feb 24, 2026 6:12:45 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 8888888888
+Feb 24, 2026 6:12:45 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:56068
+Feb 24, 2026 6:14:38 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:49382
+Feb 24, 2026 6:14:38 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:49382
+Feb 24, 2026 6:14:43 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:49382
+Feb 24, 2026 6:14:43 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:49382
+Feb 24, 2026 6:14:44 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:64071
+Feb 24, 2026 6:14:44 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:64071
+Feb 24, 2026 6:14:45 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:64576
+Feb 24, 2026 6:14:45 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:64576
+Feb 24, 2026 6:14:45 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:56068
+Feb 24, 2026 6:14:45 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:56068
+Feb 24, 2026 6:14:54 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:58062
+Feb 24, 2026 6:14:54 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [REGULAR_AUTHENTICATION] from [RegularUserGUI]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [REGULAR_AUTHENTICATION] from sender: [RegularUserGUI]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Token generated for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Successful login for user: 2222222222 as REGULAR
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:53 PM server.util.ServerLogger info
+INFO: Received packet [BUY_STOCK] from [2222222222]
+Feb 24, 2026 6:15:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [BUY_STOCK] from sender: [2222222222]
+Feb 24, 2026 6:15:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: BUY_STOCK for user: 2222222222
+Feb 24, 2026 6:15:53 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:15:54 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:09 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:55529
+Feb 24, 2026 6:16:09 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:55529
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:19 PM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 6:16:19 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 6:16:19 PM server.util.ServerLogger info
+INFO: Token generated for user: 8888888888
+Feb 24, 2026 6:16:19 PM server.util.ServerLogger info
+INFO: Successful login for user: 8888888888 as ADMIN
+Feb 24, 2026 6:16:19 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:55529
+Feb 24, 2026 6:16:20 PM server.util.ServerLogger info
+INFO: Received packet [OPEN_MARKET] from [8888888888]
+Feb 24, 2026 6:16:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [OPEN_MARKET] from sender: [8888888888]
+Feb 24, 2026 6:16:20 PM server.util.ServerLogger info
+INFO: AdminService is processing request: OPEN_MARKET
+Feb 24, 2026 6:16:20 PM server.util.ServerLogger info
+INFO: Market was OPENED by admin: 8888888888
+Feb 24, 2026 6:16:20 PM server.util.ServerLogger info
+INFO: Sent packet [OPEN_MARKET] to /127.0.0.1:55529
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [BUY_STOCK] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [BUY_STOCK] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: BUY_STOCK for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: BUY request processed for user 2222222222. Pending: 19
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [BUY_STOCK] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:36 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:16:53 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:49 PM server.util.ServerLogger info
+INFO: Received packet [ADD_STOCK] from [8888888888]
+Feb 24, 2026 6:17:49 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADD_STOCK] from sender: [8888888888]
+Feb 24, 2026 6:17:49 PM server.util.ServerLogger info
+INFO: AdminService is processing request: ADD_STOCK
+Feb 24, 2026 6:17:49 PM server.util.ServerLogger info
+INFO: New Stock added: FMM
+Feb 24, 2026 6:17:49 PM server.util.ServerLogger info
+INFO: Sent packet [ADD_STOCK] to /127.0.0.1:55529
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:17:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:44 PM server.util.ServerLogger info
+INFO: Received packet [BUY_STOCK] from [2222222222]
+Feb 24, 2026 6:18:44 PM server.util.ServerLogger info
+INFO: Routing packet type: [BUY_STOCK] from sender: [2222222222]
+Feb 24, 2026 6:18:44 PM server.util.ServerLogger info
+INFO: RegularUserService processing: BUY_STOCK for user: 2222222222
+Feb 24, 2026 6:18:44 PM server.util.ServerLogger info
+INFO: BUY request processed for user 2222222222. Pending: 0
+Feb 24, 2026 6:18:44 PM server.util.ServerLogger info
+INFO: Sent packet [BUY_STOCK] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:46 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:18:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:13 PM server.util.ServerLogger info
+INFO: Received packet [BUY_STOCK] from [2222222222]
+Feb 24, 2026 6:19:13 PM server.util.ServerLogger info
+INFO: Routing packet type: [BUY_STOCK] from sender: [2222222222]
+Feb 24, 2026 6:19:13 PM server.util.ServerLogger info
+INFO: RegularUserService processing: BUY_STOCK for user: 2222222222
+Feb 24, 2026 6:19:13 PM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:15 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:33 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:50966
+Feb 24, 2026 6:19:33 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:50966
+Feb 24, 2026 6:19:41 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserApp]
+Feb 24, 2026 6:19:41 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserApp]
+Feb 24, 2026 6:19:41 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 6:19:41 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 6:19:41 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:50966
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Received packet [DEPOSIT_TO_USER] from [1111111111]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [DEPOSIT_TO_USER] from sender: [1111111111]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: DEPOSIT_TO_USER from Broker: 1111111111
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Broker [1111111111] deposited $100000 to user [2222222222]
+Feb 24, 2026 6:19:52 PM server.util.ServerLogger info
+INFO: Sent packet [DEPOSIT_TO_USER] to /127.0.0.1:50966
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:19:59 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:15 PM server.util.ServerLogger info
+INFO: Received packet [BUY_STOCK] from [2222222222]
+Feb 24, 2026 6:20:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [BUY_STOCK] from sender: [2222222222]
+Feb 24, 2026 6:20:15 PM server.util.ServerLogger info
+INFO: RegularUserService processing: BUY_STOCK for user: 2222222222
+Feb 24, 2026 6:20:15 PM server.util.ServerLogger info
+INFO: BUY request processed for user 2222222222. Pending: 12
+Feb 24, 2026 6:20:15 PM server.util.ServerLogger info
+INFO: Sent packet [BUY_STOCK] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:17 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:22 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:32 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:42 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:52 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:54 PM server.util.ServerLogger info
+INFO: Received packet [CANCEL_ORDER] from [2222222222]
+Feb 24, 2026 6:20:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [CANCEL_ORDER] from sender: [2222222222]
+Feb 24, 2026 6:20:54 PM server.util.ServerLogger info
+INFO: RegularUserService processing: CANCEL_ORDER for user: 2222222222
+Feb 24, 2026 6:20:54 PM server.util.ServerLogger info
+INFO: Order 7 cancelled by user 2222222222
+Feb 24, 2026 6:20:54 PM server.util.ServerLogger info
+INFO: Sent packet [CANCEL_ORDER] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:20:55 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:21:02 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_STOCKS] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_STOCKS] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_STOCKS for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_STOCKS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [PORTFOLIO] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [PORTFOLIO] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: PORTFOLIO for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [PORTFOLIO] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_TRANSACTIONS] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_TRANSACTIONS] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_TRANSACTIONS for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_TRANSACTIONS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_ORDERS] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_ORDERS] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_ORDERS for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_ORDERS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_BALANCE] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_BALANCE] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_BALANCE for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_BALANCE] to /127.0.0.1:58062
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Received packet [VIEW_MARKET_STATUS] from [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_MARKET_STATUS] from sender: [2222222222]
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: RegularUserService processing: VIEW_MARKET_STATUS for user: 2222222222
+Feb 24, 2026 6:21:12 PM server.util.ServerLogger info
+INFO: Sent packet [VIEW_MARKET_STATUS] to /127.0.0.1:58062
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Received packet [LOGOUT] from [2222222222]
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Routing packet type: [LOGOUT] from sender: [2222222222]
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Token removed securely.
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Sent packet [LOGOUT] to /127.0.0.1:58062
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:58062
+Feb 24, 2026 6:21:15 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:58062
+Feb 24, 2026 6:21:25 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:52357
+Feb 24, 2026 6:21:25 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:52357
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_AUTH] from [BrokerUserGUI]
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_AUTH] from sender: [BrokerUserGUI]
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Token generated for user: 1111111111
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Successful login for user: 1111111111 as BROKER
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:52357
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:21:34 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:21:44 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:21:44 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:21:44 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:21:44 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:21:54 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:21:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:21:54 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:21:54 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:04 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:04 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:04 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:04 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:14 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:14 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:14 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:14 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:20 PM server.util.ServerLogger info
+INFO: Received packet [ADD_REGULAR_USER] from [1111111111]
+Feb 24, 2026 6:22:20 PM server.util.ServerLogger info
+INFO: Routing packet type: [ADD_REGULAR_USER] from sender: [1111111111]
+Feb 24, 2026 6:22:20 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: ADD_REGULAR_USER from Broker: 1111111111
+Feb 24, 2026 6:22:20 PM server.util.ServerLogger info
+INFO: New Regular User created: 4444444444 by Broker: 1111111111
+Feb 24, 2026 6:22:20 PM server.util.ServerLogger info
+INFO: Sent packet [ADD_REGULAR_USER] to /127.0.0.1:52357
+Feb 24, 2026 6:22:22 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:22 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:22 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:22 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:24 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:24 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:24 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:24 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:34 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:34 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:34 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:34 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 6:22:35 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 6:22:44 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_REGULAR_USERS] from [1111111111]
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_REGULAR_USERS] from sender: [1111111111]
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_REGULAR_USERS from Broker: 1111111111
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_REGULAR_USERS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Received packet [BROKER_VIEW_TRANSACTIONS] from [1111111111]
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Routing packet type: [BROKER_VIEW_TRANSACTIONS] from sender: [1111111111]
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: BROKER_VIEW_TRANSACTIONS from Broker: 1111111111
+Feb 24, 2026 6:22:54 PM server.util.ServerLogger info
+INFO: Sent packet [BROKER_VIEW_TRANSACTIONS] to /127.0.0.1:52357
+Feb 24, 2026 6:22:59 PM server.util.ServerLogger info
+INFO: Received packet [DEPOSIT_TO_USER] from [1111111111]
+Feb 24, 2026 6:22:59 PM server.util.ServerLogger info
+INFO: Routing packet type: [DEPOSIT_TO_USER] from sender: [1111111111]
+Feb 24, 2026 6:22:59 PM server.util.ServerLogger info
+INFO: BrokerService is processing request: DEPOSIT_TO_USER from Broker: 1111111111
+Feb 24, 2026 6:22:59 PM server.util.ServerLogger info
+INFO: Broker [1111111111] deposited $500 to user [2222222222]
+Feb 24, 2026 6:22:59 PM server.util.ServerLogger info
+INFO: Sent packet [DEPOSIT_TO_USER] to /127.0.0.1:52357
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Received packet [LOGOUT] from [1111111111]
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Routing packet type: [LOGOUT] from sender: [1111111111]
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Token removed securely.
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Sent packet [LOGOUT] to /127.0.0.1:52357
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:52357
+Feb 24, 2026 6:23:03 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:52357
+Feb 24, 2026 6:26:47 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:55529
+Feb 24, 2026 6:26:47 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:55529
+Feb 24, 2026 6:26:51 PM server.util.ServerLogger info
+INFO: Client disconnected: /127.0.0.1:50966
+Feb 24, 2026 6:26:51 PM server.util.ServerLogger info
+INFO: Resources cleaned up successfully for: /127.0.0.1:50966
+Feb 24, 2026 6:26:56 PM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:55152
+Feb 24, 2026 6:26:56 PM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:55152
+Feb 24, 2026 6:29:33 PM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 6:29:33 PM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 6:29:33 PM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 6:29:33 PM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 6:29:33 PM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 6:29:34 PM server.util.ServerLogger info
+INFO: Database tables verified/created successfully.
+Feb 24, 2026 6:29:34 PM server.util.ServerLogger info
+INFO: Default Admin account checked.
+Feb 24, 2026 6:29:34 PM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
