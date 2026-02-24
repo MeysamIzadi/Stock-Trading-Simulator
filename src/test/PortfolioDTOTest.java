@@ -29,4 +29,20 @@ public class PortfolioDTOTest {
         PortfolioDTO p = new PortfolioDTO("BRK.A", "Berkshire", 1000, 500000.0);
         assertEquals(500000000.0, p.getTotalValue(), 0.0001);
     }
+
+    @Test
+    public void testGetTotalValue_NegativeQuantity() {
+        PortfolioDTO p = new PortfolioDTO("BUG", "Buggy Stock", -5, 100.0);
+        assertEquals(-500.0, p.getTotalValue(), 0.0001);
+    }
+
+    @Test
+    public void testDtoGetters_ShouldReturnExactValues() {
+        PortfolioDTO p = new PortfolioDTO("AAPL", "Apple Inc.", 50, 150.25);
+
+        assertEquals("AAPL", p.getStockSymbol(), "Symbol mismatch");
+        assertEquals("Apple Inc.", p.getStockName(), "Name mismatch");
+        assertEquals(50, p.getQuantity(), "Quantity mismatch");
+        assertEquals(150.25, p.getCurrentPrice(), 0.0001, "Price mismatch");
+    }
 }

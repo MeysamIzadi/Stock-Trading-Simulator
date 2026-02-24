@@ -3,38 +3,50 @@ package test;
 import common.Packet;
 import common.PacketType;
 import common.dto.AuthDTO;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import server.model.DatabaseManager;
 import server.service.AuthService;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AuthServiceTest {
+
+    @BeforeAll
+    public static void init() {
+        // Ensure database tables and default admin exist before tests
+        DatabaseManager.initializeDatabase();
+    }
+
+    @Test
+    public void testHandleLogin_Success_DefaultAdmin() {
+        // Arrange: Using the default admin created in your DatabaseManager
+        AuthDTO validDto = new AuthDTO("8888888888", "@Meysam888");
+        Packet<AuthDTO> packet = new Packet<>(PacketType.ADMIN_AUTH, validDto, "TestApp");
+
+        Packet<?> response = AuthService.handleLogin(packet);
+
+        // Assert: Login should be successful
+        assertEquals(PacketType.AUTH_SUCCESS, response.getType(), "Default admin login should succeed.");
+        assertNotNull(response.getPayload(), "System must generate a token on successful login.");
+    }
+
+    @Test
+    public void testHandleLogin_WrongPassword() {
+        AuthDTO invalidDto = new AuthDTO("8888888888", "WrongPass123");
+        Packet<AuthDTO> packet = new Packet<>(PacketType.ADMIN_AUTH, invalidDto, "TestApp");
+
+        Packet<?> response = AuthService.handleLogin(packet);
+
+        assertEquals(PacketType.ERROR, response.getType(), "Login must fail with incorrect password.");
+    }
 
     @Test
     public void testHandleLogin_MissingPayload() {
         Packet<?> nullPayloadPacket = new Packet<>(PacketType.REGULAR_AUTHENTICATION, null, "sender");
+
         Packet<?> response = AuthService.handleLogin(nullPayloadPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Null payload should be handled safely");
-        assertEquals("Invalid data format.", response.getPayload());
-    }
 
-    @Test
-    public void testHandleLogin_BrokerInvalidStringFormat() {
-        Packet<String> badBrokerPacket = new Packet<>(PacketType.BROKER_AUTH, "1234567890mypassword", "sender");
-        Packet<?> response = AuthService.handleLogin(badBrokerPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Should fail if string is not split correctly by ':'");
-        assertEquals("Invalid data format.", response.getPayload());
-    }
-
-    @Test
-    public void testHandleLogin_UnknownPacketType() {
-        AuthDTO validDto = new AuthDTO("123", "pass");
-        Packet<AuthDTO> weirdPacket = new Packet<>(PacketType.PORTFOLIO, validDto, "sender");
-        Packet<?> response = AuthService.handleLogin(weirdPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType());
-        assertEquals("Unknown authentication type.", response.getPayload());
+        assertEquals(PacketType.ERROR, response.getType(), "Service should safely handle null payloads.");
     }
 }

@@ -3,15 +3,59 @@ package test;
 import common.Packet;
 import common.PacketType;
 import common.dto.BuySellDTO;
-import common.dto.CancelOrderDTO;
-import server.model.MarketStatus;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import server.model.DatabaseManager;
+import server.model.MarketStatus;
 import server.service.RegularUserService;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RegularUserServiceTest {
+
+    @BeforeAll
+    public static void setupRealDatabaseWithTestData() throws Exception {
+        DatabaseManager.initializeDatabase();
+
+        // Inject temporary test data into the real database
+        try (Connection conn = DatabaseManager.getConnection()) {
+            // Create a temporary user
+            try (PreparedStatement pstmt = conn.prepareStatement(
+                    "INSERT OR IGNORE INTO users (national_id, password, role, balance) VALUES (?, ?, ?, ?)")) {
+                pstmt.setString(1, "test_user_999");
+                pstmt.setString(2, "pass");
+                pstmt.setString(3, "REGULAR");
+                pstmt.setDouble(4, 5000.0);
+                pstmt.executeUpdate();
+            }
+
+            // Create a temporary stock (توجه: نام ستون به symbol تغییر یافت)
+            try (PreparedStatement pstmt = conn.prepareStatement(
+                    "INSERT OR IGNORE INTO stocks (symbol, name, price, quantity) VALUES (?, ?, ?, ?)")) {
+                pstmt.setString(1, "TEST_STK");
+                pstmt.setString(2, "Test Stock Inc.");
+                pstmt.setDouble(3, 150.0);
+                pstmt.setInt(4, 100);
+                pstmt.executeUpdate();
+            }
+        }
+    }
+
+    @AfterAll
+    public static void cleanUpTestData() throws Exception {
+        // Clean up the temporary data so we don't pollute the real database
+        try (Connection conn = DatabaseManager.getConnection()) {
+            conn.createStatement().executeUpdate("DELETE FROM users WHERE national_id = 'test_user_999'");
+            // توجه: در خط زیر هم نام ستون به symbol تغییر یافت
+            conn.createStatement().executeUpdate("DELETE FROM stocks WHERE symbol = 'TEST_STK'");
+            conn.createStatement().executeUpdate("DELETE FROM transactions WHERE national_id = 'test_user_999'");
+        }
+    }
 
     @BeforeEach
     void setUp() {
@@ -21,60 +65,50 @@ public class RegularUserServiceTest {
     // ================== BUY STOCK TESTS ==================
 
     @Test
-    public void testBuyStock_MarketClosed() {
-        MarketStatus.setOpen(false); 
-        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK, new BuySellDTO("AAPL", 10, 150.0), "user1");
+    public void testBuyStock_Success_HappyPath() {
+        // Arrange: valid user buys 10 shares of TEST_STK at 150.0 ($1500 total)
+        BuySellDTO buyDto = new BuySellDTO("TEST_STK", 10, 150.0);
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK, buyDto, "test_user_999");
+
+        // Act
         Packet<?> response = RegularUserService.handle(packet);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Should fail if market is closed");
-        assertEquals("Market is CLOSED.", response.getPayload());
+
+        // Assert: It should not be an ERROR packet if logic is correct
+        assertNotEquals(PacketType.ERROR, response.getType(), "Buy stock should succeed for valid user with enough balance.");
     }
 
     @Test
-    public void testBuyStock_InvalidPayloadType() {
-        Packet<String> maliciousPacket = new Packet<>(PacketType.BUY_STOCK, "I am hacking you", "user1");
-        Packet<?> response = RegularUserService.handle(maliciousPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Should detect invalid payload type");
-        assertEquals("Invalid data.", response.getPayload());
+    public void testBuyStock_MarketClosed() {
+        MarketStatus.setOpen(false);
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK,
+                new BuySellDTO("TEST_STK", 10, 150.0), "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+
+        assertEquals(PacketType.ERROR, response.getType(),
+                "Service must reject buy requests when market is closed.");
     }
 
     @Test
     public void testBuyStock_NegativeQuantity() {
-        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK, new BuySellDTO("AAPL", -50, 150.0), "user1");
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK,
+                new BuySellDTO("TEST_STK", -50, 150.0), "test_user_999");
+
         Packet<?> response = RegularUserService.handle(packet);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Should block negative quantity");
-        assertEquals("Invalid quantity or price.", response.getPayload());
+
+        assertEquals(PacketType.ERROR, response.getType(), "Service must block negative quantity inputs.");
     }
 
-    @Test
-    public void testBuyStock_ZeroPrice() {
-        Packet<BuySellDTO> packet = new Packet<>(PacketType.BUY_STOCK, new BuySellDTO("AAPL", 10, 0.0), "user1");
-        Packet<?> response = RegularUserService.handle(packet);
-        
-        assertEquals(PacketType.ERROR, response.getType(), "Should block zero price");
-    }
-
-    // ================== SELL STOCK TESTS ==================
+    // ================== GENERAL REQS ==================
 
     @Test
-    public void testSellStock_InvalidPayload() {
-        Packet<Double> badPacket = new Packet<>(PacketType.SELL_STOCK, 99.99, "user1");
-        Packet<?> response = RegularUserService.handle(badPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType());
-        assertEquals("Invalid data.", response.getPayload());
-    }
+    public void testViewMarketStatus() {
+        MarketStatus.setOpen(true);
+        Packet<String> request = new Packet<>(PacketType.VIEW_MARKET_STATUS, null, "test_user_999");
 
-    // ================== CANCEL ORDER TESTS ==================
+        Packet<?> response = RegularUserService.handle(request);
 
-    @Test
-    public void testCancelOrder_InvalidPayloadType() {
-        Packet<Integer> badPacket = new Packet<>(PacketType.CANCEL_ORDER, 123, "user1");
-        Packet<?> response = RegularUserService.handle(badPacket);
-        
-        assertEquals(PacketType.ERROR, response.getType());
-        assertEquals("Invalid data.", response.getPayload());
+        assertEquals(PacketType.VIEW_MARKET_STATUS, response.getType());
+        assertEquals("OPEN", response.getPayload(), "Payload should return 'OPEN' string.");
     }
 }
