@@ -13,7 +13,8 @@ public enum RegularRequsetType {
     CANCEL_ORDER(10),
     VIEW_BALANCE(11),
     WITHDRAW_FUNDS(12),
-    LOGOUT(13);
+    VIEW_STOCK_LOGS(13),
+    LOGOUT(14);
 
     private final int value;
 

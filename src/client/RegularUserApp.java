@@ -96,13 +96,14 @@ public class RegularUserApp {
         System.out.println("|| 10. Cancel an Order");
         System.out.println("|| 11. View Wallet Balance");
         System.out.println("|| 12. Withdraw Funds");
-        System.out.println("|| 13. Logout");
+        System.out.println("|| 13. View Stock Logs");
+        System.out.println("|| 14. Logout");
 
         String choice = getUserInput("|| Enter your choice: ");
         try {
             int choiceNum = Integer.parseInt(choice);
-            if (choiceNum < 1 || choiceNum > 13) {
-                System.out.println("Invalid choice. Please enter a number between 1 and 9.");
+            if (choiceNum < 1 || choiceNum > 14) {
+                System.out.println("Invalid choice. Please enter a number between 1 and 14.");
                 getRequest();
                 return;
             }
@@ -371,6 +372,8 @@ public class RegularUserApp {
                     }
                     break;
                 //
+                case VIEW_STOCK_LOGS:
+                    exportPortfolioData();
                 case LOGOUT:
                     sendPacket(new Packet(PacketType.LOGOUT, null, userId, token));
                     response = receivePacket();
@@ -429,4 +432,98 @@ public class RegularUserApp {
             return null;
         }
     }
+
+    private void exportPortfolioData() {
+        // ۱. دریافت لیست پورتفوی از سرور
+        sendPacket(new Packet<>(PacketType.EXPORT_PORTFOLIO, null, this.userId, token));
+        Packet<?> response = receivePacket();
+
+        if (response.getType() == PacketType.ERROR) {
+            System.out.println("|| Error fetching portfolio: " + response.getPayload());
+            return;
+        }
+
+        if (!(response.getPayload() instanceof java.util.ArrayList)) {
+            System.out.println("|| Error: Unexpected response format from server.");
+            return;
+        }
+
+        @SuppressWarnings("unchecked")
+        java.util.ArrayList<common.dto.PortfolioDTO> portfolio = (java.util.ArrayList<common.dto.PortfolioDTO>) response
+                .getPayload();
+
+        if (portfolio.isEmpty()) {
+            System.out.println("|| Your portfolio is empty. Nothing to export.");
+            return;
+        }
+
+        // ۲. انتخاب فرمت توسط کاربر
+        System.out.println("|| Select Export Format:");
+        System.out.println("|| 1. CSV (Excel Supported)");
+        System.out.println("|| 2. JSON");
+        String formatChoice = getUserInput("|| Enter your choice (1 or 2): ");
+
+        if (!formatChoice.equals("1") && !formatChoice.equals("2")) {
+            System.out.println("|| Invalid choice. Operation cancelled.");
+            return;
+        }
+        boolean isJson = formatChoice.equals("2");
+
+        // ۳. دریافت مسیر و ایجاد ایمن پوشه‌ها
+        String dirPath = getUserInput(
+                "|| Enter the directory path to save the file (e.g., C:\\exports or /home/user/exports): ");
+        java.io.File dir = new java.io.File(dirPath);
+
+        if (!dir.exists()) {
+            System.out.println("|| Directory does not exist. Attempting to create it...");
+            if (!dir.mkdirs()) {
+                System.out.println(
+                        "|| Error: Could not create directory. Please check your path format and write permissions.");
+                return;
+            }
+        }
+
+        String fileName = isJson ? "portfolio_export_" + this.userId + ".json"
+                : "portfolio_export_" + this.userId + ".csv";
+        java.io.File file = new java.io.File(dir, fileName);
+
+        // ۴. استریم امن برای نوشتن داده‌ها
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter(file))) {
+            if (isJson) {
+                writer.println("[");
+                for (int i = 0; i < portfolio.size(); i++) {
+                    common.dto.PortfolioDTO p = portfolio.get(i);
+                    writer.println("  {");
+                    writer.println("    \"symbol\": \"" + p.getStockSymbol() + "\",");
+                    writer.println("    \"name\": \"" + p.getStockName() + "\",");
+                    writer.println("    \"quantity\": " + p.getQuantity() + ",");
+                    writer.println("    \"currentPrice\": " + p.getCurrentPrice() + ",");
+                    writer.println("    \"totalValue\": " + p.getTotalValue());
+                    writer.print("  }");
+                    if (i < portfolio.size() - 1) {
+                        writer.println(",");
+                    } else {
+                        writer.println();
+                    }
+                }
+                writer.println("]");
+            } else {
+                writer.println("Symbol,Name,Quantity,Current Price($),Total Value($)");
+                double grandTotal = 0;
+                for (common.dto.PortfolioDTO p : portfolio) {
+                    writer.println(p.getStockSymbol() + "," + p.getStockName() + "," + p.getQuantity() + ","
+                            + p.getCurrentPrice() + "," + p.getTotalValue());
+                    grandTotal += p.getTotalValue();
+                }
+                writer.println(",,,,");
+                writer.println("GRAND TOTAL,,,," + grandTotal);
+            }
+            System.out.println("|| Success! Portfolio successfully saved at: " + file.getAbsolutePath());
+        } catch (java.io.IOException e) {
+            System.out.println("|| CRASH PREVENTED: Error writing to file: " + e.getMessage());
+            System.out.println(
+                    "|| Hint: Make sure the file is not currently open in another program and you have write access.");
+        }
+    }
+
 }
