@@ -79,7 +79,7 @@ public class RegularUserService {
         }
     }
 
-    private static Packet<?> withdrawFunds(Packet<?> packet) {
+    private static synchronized Packet<?> withdrawFunds(Packet<?> packet) {
         common.dto.FinancialDTO dto = (common.dto.FinancialDTO) packet.getPayload();
         String userId = packet.getSender();
         BigDecimal amountToWithdraw = dto.getAmount();
@@ -178,7 +178,7 @@ public class RegularUserService {
     // متدهای تراکنشی دیتابیس (موتور تطبیق معاملات)
     // ==========================================================
 
-    private static Packet<?> buyStock(Packet<?> packet) {
+    private static synchronized Packet<?> buyStock(Packet<?> packet) {
         if (!MarketStatus.isOpen())
             return new Packet<>(PacketType.ERROR, "Market is CLOSED.", "Server");
         if (!(packet.getPayload() instanceof BuySellDTO))
@@ -325,7 +325,7 @@ public class RegularUserService {
         }
     }
 
-    private static Packet<?> sellStock(Packet<?> packet) {
+    private static synchronized Packet<?> sellStock(Packet<?> packet) {
         if (!MarketStatus.isOpen())
             return new Packet<>(PacketType.ERROR, "Market is CLOSED.", "Server");
         if (!(packet.getPayload() instanceof BuySellDTO))
