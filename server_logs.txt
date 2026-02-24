@@ -1,0 +1,92 @@
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger severe
+SEVERE: Failed to initialize database!
+java.sql.SQLException: No suitable driver found for jdbc:sqlite:stock_market.db
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:638)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:222)
+	at server.model.DatabaseManager.getConnection(DatabaseManager.java:16)
+	at server.model.DatabaseManager.initializeDatabase(DatabaseManager.java:74)
+	at server.core.MainServer.main(MainServer.java:22)
+
+Feb 24, 2026 12:36:12 AM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
+Feb 24, 2026 12:36:29 AM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:59325
+Feb 24, 2026 12:36:29 AM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:59325
+Feb 24, 2026 12:36:44 AM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 12:36:44 AM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 12:36:44 AM server.util.ServerLogger severe
+SEVERE: Database error during authentication for ID: 8888888888
+java.sql.SQLException: No suitable driver found for jdbc:sqlite:stock_market.db
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:638)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:222)
+	at server.model.DatabaseManager.getConnection(DatabaseManager.java:16)
+	at server.service.AuthService.handleLogin(AuthService.java:52)
+	at server.router.PacketRouter.route(PacketRouter.java:28)
+	at server.core.ClientHandler.run(ClientHandler.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+Feb 24, 2026 12:36:44 AM server.util.ServerLogger info
+INFO: Sent packet [ERROR] to /127.0.0.1:59325
+Feb 24, 2026 12:40:30 AM server.util.ServerLogger <clinit>
+INFO: ========================================
+Feb 24, 2026 12:40:30 AM server.util.ServerLogger <clinit>
+INFO: Server Logger Initialized Successfully.
+Feb 24, 2026 12:40:30 AM server.util.ServerLogger info
+INFO: ====================================
+Feb 24, 2026 12:40:30 AM server.util.ServerLogger info
+INFO: Initializing Stock Market Server...
+Feb 24, 2026 12:40:30 AM server.util.ServerLogger info
+INFO: Initializing database tables...
+Feb 24, 2026 12:40:31 AM server.util.ServerLogger info
+INFO: Database tables verified/created successfully.
+Feb 24, 2026 12:40:31 AM server.util.ServerLogger info
+INFO: Default Admin account checked.
+Feb 24, 2026 12:40:31 AM server.util.ServerLogger info
+INFO: Server is successfully running and listening on port 12345
+Feb 24, 2026 12:40:45 AM server.util.ServerLogger info
+INFO: New connection attempt from: /127.0.0.1:59522
+Feb 24, 2026 12:40:45 AM server.util.ServerLogger info
+INFO: I/O Streams established for client: /127.0.0.1:59522
+Feb 24, 2026 12:40:52 AM server.util.ServerLogger info
+INFO: Received packet [ADMIN_AUTH] from [AdminApp]
+Feb 24, 2026 12:40:52 AM server.util.ServerLogger info
+INFO: Routing packet type: [ADMIN_AUTH] from sender: [AdminApp]
+Feb 24, 2026 12:40:52 AM server.util.ServerLogger info
+INFO: Token generated for user: 8888888888
+Feb 24, 2026 12:40:52 AM server.util.ServerLogger info
+INFO: Successful login for user: 8888888888 as ADMIN
+Feb 24, 2026 12:40:52 AM server.util.ServerLogger info
+INFO: Sent packet [AUTH_SUCCESS] to /127.0.0.1:59522
+Feb 24, 2026 12:41:50 AM server.util.ServerLogger info
+INFO: Received packet [ADD_BROKER_USER] from [8888888888]
+Feb 24, 2026 12:41:50 AM server.util.ServerLogger info
+INFO: Routing packet type: [ADD_BROKER_USER] from sender: [8888888888]
+Feb 24, 2026 12:41:50 AM server.util.ServerLogger info
+INFO: AdminService is processing request: ADD_BROKER_USER
+Feb 24, 2026 12:41:50 AM server.util.ServerLogger info
+INFO: New Broker created: 1111111111
+Feb 24, 2026 12:41:50 AM server.util.ServerLogger info
+INFO: Sent packet [ADD_BROKER_USER] to /127.0.0.1:59522
+Feb 24, 2026 12:41:58 AM server.util.ServerLogger info
+INFO: Received packet [VIEW_USERS] from [8888888888]
+Feb 24, 2026 12:41:58 AM server.util.ServerLogger info
+INFO: Routing packet type: [VIEW_USERS] from sender: [8888888888]
+Feb 24, 2026 12:41:58 AM server.util.ServerLogger info
+INFO: AdminService is processing request: VIEW_USERS
+Feb 24, 2026 12:41:58 AM server.util.ServerLogger info
+INFO: Sent packet [VIEW_USERS] to /127.0.0.1:59522
