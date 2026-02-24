@@ -84,6 +84,10 @@ public class RegularUserService {
         String userId = packet.getSender();
         BigDecimal amountToWithdraw = dto.getAmount();
 
+        if (amountToWithdraw.signum() <= 0) {
+            return new Packet<>(PacketType.ERROR, "Withdrawal amount must be strictly positive.", "Server");
+        }
+
         Connection conn = null;
         try {
             conn = DatabaseManager.getConnection();

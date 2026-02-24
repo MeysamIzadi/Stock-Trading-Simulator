@@ -112,4 +112,34 @@ public class RegularUserServiceTest {
         assertEquals(PacketType.VIEW_MARKET_STATUS, response.getType());
         assertEquals("OPEN", response.getPayload(), "Payload should return 'OPEN' string.");
     }
+
+    // ================== SELL STOCK TESTS ==================
+    @Test
+    public void testSellStock_NotEnoughQuantity() {
+        // کاربر می‌خواهد ۵۰ سهم بفروشد در حالی که در پورتفوی خود ندارد
+        Packet<BuySellDTO> packet = new Packet<>(PacketType.SELL_STOCK,
+                new BuySellDTO("TEST_STK", 50, BigDecimal.valueOf(150.0)), "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Should prevent selling more stocks than owned.");
+    }
+
+    // ================== WITHDRAW TESTS ==================
+    @Test
+    public void testWithdrawFunds_InsufficientBalance() {
+        common.dto.FinancialDTO dto = new common.dto.FinancialDTO("test_user_999", BigDecimal.valueOf(10000.0));
+        Packet<common.dto.FinancialDTO> packet = new Packet<>(PacketType.WITHDRAW_FUNDS, dto, "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Must block withdrawal if balance is insufficient.");
+    }
+
+    @Test
+    public void testWithdrawFunds_NegativeAmount() {
+        common.dto.FinancialDTO dto = new common.dto.FinancialDTO("test_user_999", BigDecimal.valueOf(-100.0));
+        Packet<common.dto.FinancialDTO> packet = new Packet<>(PacketType.WITHDRAW_FUNDS, dto, "test_user_999");
+
+        Packet<?> response = RegularUserService.handle(packet);
+        assertEquals(PacketType.ERROR, response.getType(), "Must block negative withdrawal amount.");
+    }
 }
